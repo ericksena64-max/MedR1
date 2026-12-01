@@ -43,6 +43,17 @@ import {
   type FirstAttemptTrackerState,
 } from '../lib/difficultyCalibration';
 import {
+  ScheduleStorageFacade,
+  sanitizeScheduleConfigV2,
+  toScheduleConfigSyncPayload,
+  toTheoryCompletionSyncPayloads,
+  type AnnualSchedulePersistedState,
+  type DateHoursOverride,
+  type ScheduleConfigV2,
+  type TheoryCompletion,
+} from '../lib/annualStudyPlan';
+import { WEEKLY_SCHEDULE_UPDATED_EVENT } from '../lib/weeklySchedule';
+import {
   buildFlashcardFromQuestion,
   computeNextFsrsState,
   isCardDueToday,
@@ -1718,6 +1729,9 @@ export function useMedR1Store(options?: {
         .filter(Boolean);
 
       return allQuestions.filter((item) => {
+        if (filters.arenaBoard && !filters.arenaBoard.questionIds.has(item.id)) {
+          return false;
+        }
         if (filters.excluirAnuladasDesatualizadas && (item.anulada || item.desatualizada)) {
           return false;
         }
@@ -2284,6 +2298,7 @@ export function useMedR1Store(options?: {
         }
       }
 
+      const { state: localScheduleState } = await ScheduleStorageFacade.loadState();
       const nowIso = new Date().toISOString();
       const payload: SyncBootstrapRequest = {
         studentId: targetStudentId,
@@ -2336,12 +2351,49 @@ export function useMedR1Store(options?: {
           clientUpdatedAt: nowIso,
         })),
         mockExams: [],
+        scheduleConfig: toScheduleConfigSyncPayload(localScheduleState.config),
+        theoryCompletions: toTheoryCompletionSyncPayloads(
+          localScheduleState.theoryCompletions
+        ),
       };
 
       await syncEngine.flushNow();
       const snapshot = await syncEngine.bootstrapSync(payload);
       if (snapshot && snapshot.mode === 'postgres') {
         applyRemoteSyncSnapshot(snapshot);
+        if (snapshot.scheduleConfig || (snapshot.theoryCompletions && snapshot.theoryCompletions.length > 0)) {
+          const mergedConfig: ScheduleConfigV2 = snapshot.scheduleConfig
+            ? sanitizeScheduleConfigV2(
+                snapshot.scheduleConfig as unknown as Partial<ScheduleConfigV2>
+              )
+            : localScheduleState.config;
+          const mergedOverrides: Record<string, DateHoursOverride> = {
+            ...localScheduleState.config.dateOverrides,
+            ...mergedConfig.dateOverrides,
+          };
+          const mergedCompletions: Record<string, TheoryCompletion> = {
+            ...localScheduleState.theoryCompletions,
+          };
+          for (const item of snapshot.theoryCompletions ?? []) {
+            mergedCompletions[item.subtemaSlug] = {
+              subtemaSlug: item.subtemaSlug,
+              temaSlug: item.temaSlug,
+              grandeAreaId: item.grandeAreaId as GrandeAreaId,
+              completedAt: item.completedAt,
+              rating: item.rating,
+              clientUpdatedAt: item.clientUpdatedAt,
+            };
+          }
+          const nextPersisted: AnnualSchedulePersistedState = {
+            schemaVersion: 2,
+            config: { ...mergedConfig, dateOverrides: mergedOverrides },
+            theoryCompletions: mergedCompletions,
+          };
+          await ScheduleStorageFacade.saveState(nextPersisted);
+          if (typeof window !== 'undefined') {
+            window.dispatchEvent(new Event(WEEKLY_SCHEDULE_UPDATED_EVENT));
+          }
+        }
       }
       return snapshot;
     },

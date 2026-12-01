@@ -12,7 +12,7 @@ Depois de responder uma questão, o aluno do MedR1 hoje vê o gabarito, o coment
 1. **Uma síntese curta do que a banca quis cobrar.** O comentário geral mistura conceito, conduta e referências em um único parágrafo. O aluno não consegue ver em poucos segundos qual era o conceito central, qual raciocínio leva ao gabarito e qual pegadinha a banca usou.
 2. **Uma resposta direta para "por que a minha alternativa está errada".** Quando o aluno erra, a explicação da alternativa escolhida fica escondida atrás de um botão "Ver comentário" e costuma ser longa.
 
-Gerar esse conteúdo sob demanda com um modelo de linguagem durante o estudo traria latência de vários segundos por questão, custo por chamada e dependência de uma chave de API ativa. O projeto também definiu que esta fase não pode usar a API externa do Gemini (`@google/genai`).
+Gerar esse conteúdo sob demanda com um modelo de linguagem durante o estudo traria latência de vários segundos por questão, custo por chamada e dependência de uma chave de API ativa. O projeto também definiu que esta fase não faz chamadas HTTP externas via SDK `@google/genai` nem usa `GEMINI_API_KEY`: a geração em lote foi feita offline por subagentes internos do ambiente Antigravity (`run_workflow`), consumindo a cota do próprio ambiente em vez de chamadas em tempo de execução.
 
 ## 2. Objetivos
 
@@ -56,21 +56,24 @@ No PostgreSQL, a migration [005_edugpt_multiagent_tutor.sql](../db/migrations/00
 ```mermaid
 flowchart LR
   A["Banco atual: src/data/*Questions.ts + questions.ts"] --> B["Digest compacto das 1.135 válidas"]
-  B --> C["Workflow local: lotes de 30, ondas de 8 agentes em paralelo"]
+  B --> C["Workflow local (Antigravity): lotes de 30, ondas de 8 agentes"]
   C --> D["Validação por questão + nova tentativa das faltantes"]
   D --> E["data/classification/examiner_v1.json"]
   E --> F["Script de aplicação com checagem antes/depois"]
   F --> G["src/data/*Questions.ts"]
   F --> H["data/provas/*.jsonl"]
   F --> I["src/data/questions.ts"]
-  G --> J["QuestionCard.tsx"]
+  G --> J["QuestionCard.tsx (modo local / bundle)"]
   I --> J
+  G --> K["scripts/seed_questions_postgres.ts"]
+  I --> K
+  K --> L["PostgreSQL (questions) -> server/questionsService.ts -> /api/questions"]
 ```
 
 ### 5.1 Geração em lote (offline)
 
-1. Um script exporta um **digest** de cada questão válida: `id`, área, tema, subtema, enunciado (até 750 caracteres), gabarito, alternativas com texto (até 260) e explicação existente (até 280), e comentário geral (até 450).
-2. Um workflow local (`run_workflow`) divide as 1.135 questões em lotes de 30 e executa ondas de 8 agentes de pesquisa em paralelo. Os agentes recebem apenas o JSON do lote e devolvem `analiseBanca` e `mapaDistratores` para cada questão.
+1. Um script exporta um **digest** de cada questão válida (1.135 válidas de 1.174 totais; 39 anuladas — 38 oficiais e 1 curada — ficam de fora): `id`, área, tema, subtema, enunciado (até 750 caracteres), gabarito, alternativas com texto (até 260 por opção) e explicação existente (até 280 por opção), e comentário geral (até 450).
+2. Um workflow local (`run_workflow` do ambiente Antigravity, sem SDK `@google/genai` nem `GEMINI_API_KEY`) divide as 1.135 questões em lotes de 30 e executa ondas de 8 subagentes internos (`type_name="research"`, tier `flash`) em paralelo. Os agentes recebem apenas o JSON do lote e devolvem `analiseBanca` e `mapaDistratores` para cada questão. O processo consome cota do ambiente de execução (não gera custo em runtime para o aluno).
 3. Cada resposta passa por um validador que exige:
    - `id` igual ao da questão enviada;
    - `conceitoCentral` com pelo menos 6 caracteres e `raciocinioChave` com pelo menos 12;
@@ -104,17 +107,19 @@ Seguindo as regras visuais Apple HIG do projeto:
 
 ### 5.4 Banco de dados e importação futura
 
-- `server/questionsService.ts` passa a ler `analise_banca` e `mapa_distratores` e os valida antes de devolver: descarta valores que não são objetos, `analiseBanca` sem conceito ou raciocínio, e chaves de `mapaDistratores` fora de `A–E`.
-- `server.ts`: o schema de resposta da IA e as instruções de `/api/import/enrich-batch` passam a pedir os dois campos. O formatador de importação descarta a letra do gabarito e letras inexistentes em `mapaDistratores`.
-- `merge_and_audit.py` e `export_medr1.py` (pipeline em lote) repassam os dois campos para a saída final, com a mesma filtragem.
+- `scripts/seed_questions_postgres.ts` faz upsert de `analise_banca` e `mapa_distratores` em PostgreSQL (gravando `NULL` para questões anuladas). **Ordem obrigatória de deploy:** aplicar `db/migrations/005_edugpt_multiagent_tutor.sql` antes de subir o backend atualizado, porque `server/questionsService.ts` seleciona ambas as colunas diretamente.
+- `server/questionsService.ts` lê `analise_banca` e `mapa_distratores` e os valida antes de devolver: descarta valores que não são objetos, `analiseBanca` sem conceito ou raciocínio, e chaves de `mapaDistratores` fora de `A–E`, ausentes em `options` ou iguais a `correct_option`.
+- `server.ts`: o schema de resposta da IA e as instruções de `/api/import/enrich-batch` e `/api/import/extract-exam` (quando `generateComments` está ativo) pedem os dois campos. O formatador de importação descarta a letra do gabarito e letras inexistentes em `mapaDistratores`.
+- `.agents/skills/medr1-batch-pipeline/scripts/batch_gemini.py`, `references/response_schema.json`, `merge_and_audit.py` e `export_medr1.py` (pipeline em lote) solicitam e repassam os dois campos para a saída final, com a mesma filtragem.
+- `.agents/skills/auditor-integridade-medr1/scripts/audit_integrity.py` audita a presença, a validade, a ausência do gabarito em `mapaDistratores`, a omissão em anuladas e a paridade exata entre `src/data/*Questions.ts`, `data/provas/*.jsonl` e `data/classification/examiner_v1.json`.
 
 ## 6. Riscos e Pontos em Aberto
 
-1. **Precisão médica sem revisão humana.** O conteúdo foi gerado por agentes de linguagem a partir das explicações já existentes. O validador confere formato e completude, não correção clínica. Uma frase errada em `mapaDistratores` aparece justamente no momento em que o aluno está mais atento. Não há amostragem de revisão por médico definida.
-2. **Contradição com a explicação existente.** A frase de `mapaDistratores` e a `alternativas[].explanation` da mesma letra foram escritas em momentos diferentes e podem discordar. Nenhuma checagem compara as duas.
-3. **Digest truncado.** Enunciados acima de 750 caracteres foram cortados no digest. Em questões longas, dados decisivos no fim do enunciado (exames, tempo de evolução) podem não ter chegado ao agente.
-4. **Tamanho dos módulos de dados.** Cada questão válida ganhou cerca de 4 a 6 frases. Os módulos `*Questions.ts` são carregados sob demanda por prova, mas o peso de cada prova aumentou e não foi medido.
-5. **Auditoria não cobre os novos campos.** `audit_integrity.py` e `merge_and_audit.py --audit-jsonl` não verificam se `analiseBanca`/`mapaDistratores` existem, se coincidem entre `.ts` e `.jsonl`, ou se `mapaDistratores` contém a letra do gabarito. A paridade hoje depende apenas do script de aplicação.
+1. **Precisão médica e protocolo de amostragem.** O conteúdo foi gerado por agentes de linguagem a partir das explicações já existentes. O validador confere formato e completude, não correção clínica. Para mitigar o risco de erro no alerta vermelho de distrator, a revisão médica por amostragem deve priorizar: (a) as 207 questões cujo enunciado foi truncado no digest e (b) as 20 questões de explicação curta/genérica (`ieppa2026Questions.ts` e `uepa2022Questions.ts`).
+2. **Contradição com a explicação existente.** A frase de `mapaDistratores` e a `alternativas[].explanation` da mesma letra foram escritas em momentos diferentes e podem discordar. Nenhuma checagem semântica automática compara as duas.
+3. **Digest truncado (medição real).** Na geração inicial de 1.135 questões válidas, os cortes atingiram: **207 (18,2%)** enunciados em 750 caracteres, **734 (64,7%)** `comentarioGeral` em 450 caracteres, **36** textos de alternativas em 260 caracteres e **870 (76,7%)** explicações de alternativas em 280 caracteres. Em futuras regenerações, o digest deve enviar o texto completo de enunciado e alternativas sem truncamento agressivo.
+4. **Tamanho dos módulos de dados.** `data/classification/examiner_v1.json` ocupa `1.496,4 KB` e os 12 módulos `*Questions.ts` somam `6.489,0 KB` (carregados sob demanda por prova).
+5. **Auditoria das 17 questões curadas.** `audit_integrity.py` agora valida paridade e invariantes de `analiseBanca` e `mapaDistratores` nas 1.156 questões oficiais; a validação das 17 curadas em `src/data/questions.ts` ainda depende de checagem dedicada.
 6. **Instruções de geração fora do repositório.** O workflow e o script de aplicação ficaram no diretório temporário da conversa, não em `scripts/` ou `.agents/skills/`. Regenerar ou estender o `examiner_v1.json` exige reescrevê-los.
 7. **Colunas sem uso.** `error_category`, `error_diagnosis`, `tutor_feedback` e `study_plans` foram criadas antes de existir código que as use. A lista fixa de categorias de erro em `error_category` pode não servir para a Fase 2.
 

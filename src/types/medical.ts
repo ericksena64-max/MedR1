@@ -93,6 +93,7 @@ export interface MedicalQuestion {
   regiao: string;
   ano: number;
   tipoProva: ExamType;
+  provaId?: string;
   anulada: boolean;
   desatualizada: boolean;
   enunciado: string;
@@ -142,6 +143,7 @@ export interface QuestionFilters {
   banca: string;
   instituicao: string;
   instituicoes?: string[];
+  arenaBoard?: { label: string; questionIds: ReadonlySet<string> };
   regiao: string;
   ano: string;
   dificuldade: string;

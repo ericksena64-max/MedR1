@@ -164,6 +164,7 @@ def main() -> int:
     tax_path = root / "src" / "data" / "taxonomy" / "medr1_taxonomy_v1.json"
     cls_path = root / "data" / "classification" / "classification_v1.json"
     diff_path = root / "data" / "classification" / "difficulty_v1.json"
+    examiner_path = root / "data" / "classification" / "examiner_v1.json"
     catalog_path = root / "src" / "data" / "examCatalog.ts"
     curated_path = root / "src" / "data" / "questions.ts"
 
@@ -179,6 +180,11 @@ def main() -> int:
 
     cls_map: Dict[str, dict] = json.loads(cls_path.read_text(encoding="utf-8"))
     diff_map: Dict[str, dict] = json.loads(diff_path.read_text(encoding="utf-8"))
+    examiner_map: Dict[str, dict] = {}
+    if examiner_path.exists():
+        examiner_map = json.loads(examiner_path.read_text(encoding="utf-8")).get("items") or {}
+    else:
+        failures.append(f"EXAMINER_V1_AUSENTE: {examiner_path}")
 
     jsonl_files = sorted((root / "data" / "provas").glob("*.jsonl"))
     ts_files = sorted((root / "src" / "data").glob("*Questions.ts"))
@@ -301,6 +307,35 @@ def main() -> int:
             failures.append(f"GABARITO_OU_ANULADA_DIVERGENTE: {qid}")
         if not anulada and gab_t not in t_letters:
             failures.append(f"GABARITO_FORA_DAS_ALTERNATIVAS: {qid} gab={gab_t} letters={t_letters}")
+
+        # Examiner v1 parity & mapaDistratores invariants
+        t_ab, j_ab = tq.get("analiseBanca"), jq.get("analiseBanca")
+        t_md, j_md = tq.get("mapaDistratores"), jq.get("mapaDistratores")
+        if anulada:
+            if t_ab is not None or j_ab is not None or t_md is not None or j_md is not None:
+                failures.append(f"ANULADA_COM_EXAMINER_FIELDS: {qid}")
+        else:
+            ex = examiner_map.get(qid)
+            if not ex:
+                failures.append(f"EXAMINER_V1_FALTANDO_QUESTAO: {qid}")
+            else:
+                if t_ab != j_ab or t_ab != ex.get("analiseBanca"):
+                    failures.append(f"PARIDADE_ANALISE_BANCA: {qid}")
+                if t_md != j_md or t_md != ex.get("mapaDistratores"):
+                    failures.append(f"PARIDADE_MAPA_DISTRATORES: {qid}")
+            if not isinstance(t_ab, dict) or not str(t_ab.get("conceitoCentral", "")).strip() or not str(t_ab.get("raciocinioChave", "")).strip():
+                failures.append(f"ANALISE_BANCA_INVALIDA: {qid}")
+            expected_wrong = sorted(l for l in t_letters if l != gab_t)
+            if not isinstance(t_md, dict):
+                failures.append(f"MAPA_DISTRATORES_AUSENTE: {qid}")
+            else:
+                if gab_t in t_md:
+                    failures.append(f"MAPA_DISTRATORES_CONTEM_GABARITO: {qid} gab={gab_t}")
+                actual_keys = sorted(str(k).upper() for k in t_md.keys())
+                if actual_keys != expected_wrong:
+                    failures.append(
+                        f"MAPA_DISTRATORES_LETRAS_INCOERENTES: {qid} esperado={expected_wrong} atual={actual_keys}"
+                    )
 
         # Stats & boundary check
         area_counts[tq["grandeAreaId"]] += 1

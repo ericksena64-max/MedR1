@@ -43,3 +43,9 @@ Camada de lógica pura, estatística, persistência local-first e utilitários d
 ## Verification
 - Run: `npm test`
 - Cobertura unitária dedicada nesta pasta (`vitest`): `analyticsCalculations.test.ts`, `commandPalette.test.ts`, `examCalendar.test.ts`, `examRoadmap.test.ts`, `flashcardShortcuts.test.ts`, `gamificationChallenges.test.ts`, `gamificationEngine.test.ts`, `homeIntelligence.test.ts`, `medicalSpecialties.test.ts`, `navigationState.test.ts`, `navigationUrl.test.ts`, `questionBankStore.test.ts`, `rankingPeriods.test.ts`, `storageAdapter.test.ts` e `weeklySchedule.test.ts`.
+
+### Cronograma Anual v2 (`annualStudyPlan.ts`, `scheduleMetrics.ts`, `weeklySchedule.ts`, `examCalendar.ts`, `examRoadmap.ts`)
+- **Camada 1 (`annualStudyPlan.ts`)**: `ScheduleStorageFacade` (`idbGet`/`idbSet` sem apagar `medr1_weekly_schedule_v1`), `migrateScheduleV1ToV2` (com `clientUpdatedAt` em epoch 0), `resolveDayBudget`, `evaluateTemaGraduation` (poda nos 44 temas com `card.reps >= 2` e fallback sem cards maduros) e `projectAnnualMacroPlan` (compressão reversível protegendo Pareto 80% + diluição pós-falta em 7–10 dias).
+- **Camada 2 (`weeklySchedule.ts`)**: `buildWeeklyScheduleV2` (blocos híbridos com 4–8 questões inéditas por subtema + fallback no tema pai, `reviewCap` por fase, bloqueio de inéditos na `semana_prova` e adaptadores `@deprecated` somente leitura).
+- **Telemetria (`scheduleMetrics.ts`)**: `computeScheduleHealthMetrics` (aderência semanal, pressão de revisão, recuperação pós-ausência <= 48h e cobertura Pareto).
+- **Cobertura de testes**: `annualStudyPlan.test.ts`, `scheduleMetrics.test.ts`, `examCalendar.test.ts`, `examRoadmap.test.ts` e `weeklySchedule.test.ts`.

@@ -29,3 +29,6 @@ React state management and client-to-Postgres synchronization hooks for MedR1 (`
 
 ## Verification
 - Run: `npm test`
+
+### Cronograma Anual v2 (`useStudySchedule.ts`)
+- Hook dedicado `useStudySchedule` que hidrata `ScheduleConfigV2` + `TheoryCompletion` do IndexedDB via `ScheduleStorageFacade` (gate `planHydrated`), dispara `SCHEDULE_CONFIG_UPSERT` apenas em edições reais ou migração com dados reais de `v1` (epoch 0), e `SCHEDULE_STATE_UPSERT` ao concluir teoria por subtema. Integrado ao `syncWithCloud` de `useMedR1Store.ts`.

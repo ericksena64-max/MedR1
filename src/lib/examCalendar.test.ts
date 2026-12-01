@@ -4,6 +4,7 @@ import {
   computeExamCalendarSummary,
   computeUrgencyAdjustedExamWeights,
   parseIsoDateLocal,
+  resolveExamWeekTaperMultiplier,
 } from './examCalendar';
 
 describe('examCalendar', () => {
@@ -59,5 +60,21 @@ describe('examCalendar', () => {
     expect(summary.nextExam).toBeNull();
     expect(summary.activePhase.id).toBe('sem_data');
     expect(summary.activeExams).toEqual(['UEPA']);
+  });
+
+  it('expõe reviewCap por fase, blockNewContent na semana_prova e taper progressivo em D-2/D-1/D-0', () => {
+    expect(classifyStudyPhase(100).reviewCap).toBe(0.35);
+    expect(classifyStudyPhase(56).reviewCap).toBe(0.45);
+    expect(classifyStudyPhase(21).reviewCap).toBe(0.65);
+    expect(classifyStudyPhase(null).reviewCap).toBe(0.4);
+    expect(classifyStudyPhase(5).reviewCap).toBe(0.85);
+    expect(classifyStudyPhase(5).blockNewContent).toBe(true);
+    expect(classifyStudyPhase(21).blockNewContent).toBe(false);
+
+    expect(resolveExamWeekTaperMultiplier(10)).toBe(1.0);
+    expect(resolveExamWeekTaperMultiplier(5)).toBe(0.6);
+    expect(resolveExamWeekTaperMultiplier(2)).toBe(0.4);
+    expect(resolveExamWeekTaperMultiplier(1)).toBe(0);
+    expect(resolveExamWeekTaperMultiplier(0)).toBe(0);
   });
 });

@@ -36,6 +36,10 @@ export interface ExamRoadmapWeekItem {
   hasSimulado: boolean;
   examEvents: TargetExamBoard[];
   isCurrentWeek: boolean;
+  /** Gross scheduled hours for the week (when hoursByWeekday is supplied). */
+  weeklyGrossHours?: number;
+  /** Net hours available for new content after phase reviewCap & taper. */
+  weeklyNetHours?: number;
 }
 
 export interface ExamWeeksRoadmapInput {
@@ -43,6 +47,9 @@ export interface ExamWeeksRoadmapInput {
   examDates: ExamDateMap | undefined;
   referenceDate?: Date;
   maxWeeks?: number;
+  activationDate?: string;
+  hoursByWeekday?: Record<number, number>;
+  dateOverrides?: Record<string, { hours: number; deleted?: boolean }>;
 }
 
 const QUESTIONS_PER_PARETO_TOPIC = 25;
@@ -113,9 +120,12 @@ export function computeParetoFeasibility(
     };
   }
 
-  const safeHours = Math.max(1, Math.min(8, Math.round(input.hoursPerDay)));
+  const safeHours = Math.max(0.5, Math.min(12, Math.round(input.hoursPerDay * 2) / 2));
   const ratioNeeded = paretoCoreTargetQuestions / Math.max(1, totalCapacityQuestions);
-  const recommendedHoursPerDay = Math.min(8, Math.max(safeHours + 1, Math.ceil(safeHours * ratioNeeded)));
+  const recommendedHoursPerDay = Math.min(
+    12,
+    Math.max(Math.ceil(safeHours + 0.5), Math.ceil(safeHours * ratioNeeded))
+  );
 
   if (coveragePct >= 65) {
     return {
@@ -144,7 +154,7 @@ export function buildExamWeeksRoadmap(
   input: ExamWeeksRoadmapInput
 ): ExamRoadmapWeekItem[] {
   const ref = normalizeLocalMidnight(input.referenceDate ?? new Date());
-  const maxWeeks = Math.max(1, Math.min(36, input.maxWeeks ?? 24));
+  const maxWeeks = Math.max(1, Math.min(56, input.maxWeeks ?? 24));
   const summary = computeExamCalendarSummary(input.targetExams, input.examDates, ref);
 
   // Sunday of current week
@@ -198,6 +208,42 @@ export function buildExamWeeksRoadmap(
     const startMonth = MONTH_SHORT_PT[sunday.getMonth()] ?? '';
     const label = `${String(startDay).padStart(2, '0')} ${startMonth}`;
 
+    let weeklyGrossHours: number | undefined;
+    let weeklyNetHours: number | undefined;
+    if (input.hoursByWeekday) {
+      let gross = 0;
+      let net = 0;
+      for (let dIdx = 0; dIdx < 7; dIdx += 1) {
+        const dayDate = new Date(sunday);
+        dayDate.setDate(sunday.getDate() + dIdx);
+        const iso = toIsoLocal(dayDate);
+        const override = input.dateOverrides?.[iso];
+        const baseHours =
+          override && !override.deleted
+            ? Math.max(0, Number(override.hours) || 0)
+            : Math.max(0, Number(input.hoursByWeekday[dIdx]) || 0);
+        const daySummary = computeExamCalendarSummary(
+          input.targetExams,
+          input.examDates,
+          dayDate
+        );
+        const dayPhase = daySummary.activePhase;
+        const mult =
+          dayPhase.id === 'semana_prova'
+            ? daySummary.nextExam && daySummary.nextExam.daysRemaining <= 1
+              ? 0
+              : daySummary.nextExam && daySummary.nextExam.daysRemaining === 2
+              ? 0.4
+              : 0.6
+            : dayPhase.loadMultiplier;
+        const eff = baseHours * mult;
+        gross += eff;
+        net += dayPhase.blockNewContent ? 0 : eff * (1 - dayPhase.reviewCap);
+      }
+      weeklyGrossHours = Number(gross.toFixed(1));
+      weeklyNetHours = Number(net.toFixed(1));
+    }
+
     items.push({
       weekOffset: offset,
       weekNumber: offset + 1,
@@ -207,6 +253,7 @@ export function buildExamWeeksRoadmap(
       hasSimulado,
       examEvents,
       isCurrentWeek: offset === 0,
+      ...(weeklyGrossHours !== undefined ? { weeklyGrossHours, weeklyNetHours } : {}),
     });
   }
 

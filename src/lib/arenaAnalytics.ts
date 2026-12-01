@@ -1,9 +1,9 @@
 import type {
   GrandeAreaId,
   MedicalQuestion,
+  QuestionFilters,
   UserAnswerRecord,
 } from '../types/medical';
-import { OFFICIAL_EXAM_CATALOG } from '../data/examCatalog';
 import { computeTaxonomyBreakdown } from './taxonomyAnalytics';
 
 export interface WeeklyOfficialSimuladoConfig {
@@ -26,53 +26,13 @@ export const WEEKLY_OFFICIAL_SIMULADO: WeeklyOfficialSimuladoConfig = {
   participantsCount: 1284,
 };
 
-export interface ArenaBoardGroupConfig {
-  id: 'uepa' | 'enare_enamed' | 'usp' | 'unifesp_sus_sp';
-  label: string;
-  subtitle: string;
-  institutions: string[];
-  catalogFallbackTotal: number;
-  badge: string;
-  communityAvgPct: number;
-}
-
-export const ARENA_BOARD_GROUPS: ArenaBoardGroupConfig[] = [
-  {
-    id: 'uepa',
-    label: 'UEPA',
-    subtitle: '2022–2026 • 5 edições',
-    institutions: ['UEPA'],
-    catalogFallbackTotal: 500,
-    badge: 'Foco Principal',
-    communityAvgPct: 65.4,
-  },
-  {
-    id: 'enare_enamed',
-    label: 'ENARE / ENAMED',
-    subtitle: '2024–2025 • Nacional',
-    institutions: ['ENARE', 'ENAMED'],
-    catalogFallbackTotal: 187,
-    badge: 'Alta Convergência',
-    communityAvgPct: 68.1,
-  },
-  {
-    id: 'usp',
-    label: 'USP-SP / USP-RP',
-    subtitle: '2023 • Alta Complexidade',
-    institutions: ['USP-SP', 'USP-RP'],
-    catalogFallbackTotal: 220,
-    badge: 'Casos Clínicos',
-    communityAvgPct: 61.9,
-  },
-  {
-    id: 'unifesp_sus_sp',
-    label: 'UNIFESP / SUS-SP',
-    subtitle: '2023 • São Paulo',
-    institutions: ['UNIFESP', 'SUS-SP'],
-    catalogFallbackTotal: 200,
-    badge: 'Direto ao Ponto',
-    communityAvgPct: 64.5,
-  },
+// These aliases control presentation and order. Only questions create cards.
+const PRIMARY_BOARDS = [
+  { id: 'uepa', label: 'UEPA', institutions: ['UEPA'], badge: 'Foco Principal' },
+  { id: 'enare_enamed', label: 'ENARE / ENAMED', institutions: ['ENARE', 'ENAMED'], badge: 'Provas Nacionais' },
+  { id: 'ieppa', label: 'IEPPA', institutions: ['IEPPA'], badge: 'Pará' },
+  { id: 'usp', label: 'USP-SP / USP-RP', institutions: ['USP-SP', 'USP-RP'], badge: 'Casos Clínicos' },
+  { id: 'unifesp_sus_sp', label: 'UNIFESP / SUS-SP', institutions: ['UNIFESP', 'SUS-SP'], badge: 'São Paulo' },
 ];
 
 export interface ArenaBoardMetric {
@@ -80,6 +40,7 @@ export interface ArenaBoardMetric {
   label: string;
   subtitle: string;
   institutions: string[];
+  filter: NonNullable<QuestionFilters['arenaBoard']>;
   badge: string;
   isPrimary: boolean;
   editionCount: number;
@@ -88,7 +49,7 @@ export interface ArenaBoardMetric {
   answeredCount: number;
   correctCount: number;
   userAccuracyPct: number | null;
-  communityAvgPct: number;
+  communityAvgPct: number | null;
   deltaVsCommunity: number | null;
 }
 
@@ -205,255 +166,112 @@ export function resolveArenaTargetSpecialty(rawSpecialty?: string): string {
   return match ?? 'Psiquiatria';
 }
 
-export function formatBoardEditionSubtitle(
-  years: number[],
-  suffix?: string
-): string {
-  const cleanYears = Array.from(
-    new Set(years.filter((y) => Number.isFinite(y) && y > 0))
-  ).sort((a, b) => a - b);
-
-  if (cleanYears.length === 0) {
-    return suffix ?? 'Edições oficiais';
-  }
-  const yearLabel =
-    cleanYears.length === 1
-      ? `${cleanYears[0]} • 1 edição`
-      : `${cleanYears[0]}–${cleanYears[cleanYears.length - 1]} • ${cleanYears.length} edições`;
-
-  return suffix ? `${yearLabel} • ${suffix}` : yearLabel;
+function normalizeInstitution(value: string): string {
+  return value
+    .normalize('NFKC')
+    .trim()
+    .replace(/\s*[-–—]\s*/g, '-')
+    .replace(/(?:[\s-]+(?:19|20)\d{2}|\s*\((?:19|20)\d{2}\))$/, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLocaleUpperCase('pt-BR');
 }
-
-const PRIMARY_BOARD_SUFFIX: Record<ArenaBoardGroupConfig['id'], string | undefined> = {
-  uepa: undefined,
-  enare_enamed: 'Nacional',
-  usp: 'Alta Complexidade',
-  unifesp_sus_sp: 'São Paulo',
-};
 
 export function computeArenaBoardMetrics(
   questions: MedicalQuestion[],
   answers: Record<string, UserAnswerRecord>
 ): ArenaBoardMetric[] {
-  const primaryMetrics: ArenaBoardMetric[] = ARENA_BOARD_GROUPS.map((group) => {
-    const instSet = new Set(group.institutions);
-    const matchingQuestions = questions.filter((q) => instSet.has(q.instituicao));
-    const catalogMatches = OFFICIAL_EXAM_CATALOG.filter((e) =>
-      instSet.has(e.instituicao)
-    );
+  const buckets = new Map<string, {
+    label: string;
+    badge: string;
+    priority: number;
+    institutions: Set<string>;
+    editions: Set<string>;
+    years: Set<number>;
+    questions: MedicalQuestion[];
+  }>();
 
-    const years =
-      matchingQuestions.length > 0
-        ? Array.from(new Set(matchingQuestions.map((q) => q.ano))).sort(
-            (a, b) => a - b
-          )
-        : Array.from(new Set(catalogMatches.map((e) => e.ano))).sort(
-            (a, b) => a - b
-          );
-
-    const totalQuestions =
-      matchingQuestions.length > 0
-        ? matchingQuestions.length
-        : catalogMatches.length > 0
-        ? catalogMatches.reduce((acc, e) => acc + e.questionCount, 0)
-        : group.catalogFallbackTotal;
-
-    const subtitle = formatBoardEditionSubtitle(
-      years,
-      PRIMARY_BOARD_SUFFIX[group.id]
-    );
-
-    let answeredCount = 0;
-    let correctCount = 0;
-    for (const q of matchingQuestions) {
-      const ans = answers[q.id];
-      if (!ans) continue;
-      answeredCount += 1;
-      if (ans.isCorrect) correctCount += 1;
-    }
-
-    const userAccuracyPct =
-      answeredCount > 0 ? (correctCount / answeredCount) * 100 : null;
-    const deltaVsCommunity =
-      userAccuracyPct !== null ? userAccuracyPct - group.communityAvgPct : null;
-
-    return {
-      id: group.id,
-      label: group.label,
-      subtitle,
-      institutions: group.institutions,
-      badge: group.badge,
-      isPrimary: true,
-      editionCount: years.length,
-      years,
-      totalQuestions,
-      answeredCount,
-      correctCount,
-      userAccuracyPct,
-      communityAvgPct: group.communityAvgPct,
-      deltaVsCommunity,
-    };
-  });
-
-  // Auto-detect any additional institutions/boards outside the 4 primary groups
-  const primaryInstSet = new Set(
-    ARENA_BOARD_GROUPS.flatMap((g) => g.institutions)
-  );
-
-  const dynamicBuckets = new Map<
-    string,
-    {
-      questions: MedicalQuestion[];
-      catalogTotal: number;
-      years: Set<number>;
-      regionOrEstado: string;
-    }
-  >();
-
-  for (const q of questions) {
-    const inst = (q.instituicao || '').trim();
-    if (!inst || primaryInstSet.has(inst)) continue;
-    let bucket = dynamicBuckets.get(inst);
+  for (const question of questions) {
+    const institution = [question.instituicao, question.banca, question.provaId]
+      .map((value) => normalizeInstitution(value ?? ''))
+      .find(Boolean) ?? 'Instituição não informada';
+    const priority = PRIMARY_BOARDS.findIndex((board) => board.institutions.includes(institution));
+    const primary = PRIMARY_BOARDS[priority];
+    const id = primary?.id ?? `dynamic:${institution}`;
+    let bucket = buckets.get(id);
     if (!bucket) {
       bucket = {
+        label: primary?.label ?? institution,
+        badge: primary?.badge ?? 'Nova Banca',
+        priority: primary ? priority : PRIMARY_BOARDS.length,
+        institutions: new Set(),
+        editions: new Set(),
+        years: new Set(),
         questions: [],
-        catalogTotal: 0,
-        years: new Set<number>(),
-        regionOrEstado: q.estado && q.estado !== 'BR' ? q.estado : q.regiao || '',
       };
-      dynamicBuckets.set(inst, bucket);
+      buckets.set(id, bucket);
     }
-    bucket.questions.push(q);
-    if (Number.isFinite(q.ano) && q.ano > 0) bucket.years.add(q.ano);
+
+    bucket.questions.push(question);
+    bucket.institutions.add(institution);
+    const year = Number.isInteger(question.ano) && question.ano > 0 ? question.ano : null;
+    if (year !== null) bucket.years.add(year);
+    bucket.editions.add(
+      JSON.stringify([institution, question.provaId?.trim().toUpperCase() || year, question.tipoProva])
+    );
   }
 
-  for (const entry of OFFICIAL_EXAM_CATALOG) {
-    const inst = (entry.instituicao || '').trim();
-    if (!inst || primaryInstSet.has(inst)) continue;
-    let bucket = dynamicBuckets.get(inst);
-    if (!bucket) {
-      bucket = {
-        questions: [],
-        catalogTotal: 0,
-        years: new Set<number>(),
-        regionOrEstado:
-          entry.estado && entry.estado !== 'BR'
-            ? entry.estado
-            : entry.regiao || '',
-      };
-      dynamicBuckets.set(inst, bucket);
-    }
-    bucket.catalogTotal += entry.questionCount;
-    if (Number.isFinite(entry.ano) && entry.ano > 0) bucket.years.add(entry.ano);
-  }
+  return [...buckets.entries()]
+    .sort(([, a], [, b]) =>
+      a.priority - b.priority ||
+      b.questions.length - a.questions.length ||
+      a.label.localeCompare(b.label, 'pt-BR')
+    )
+    .map(([id, bucket]) => {
+      const validQuestions = bucket.questions.filter((q) => !q.anulada && !q.desatualizada);
+      const answered = validQuestions.map((q) => answers[q.id]).filter(Boolean);
+      const correctCount = answered.filter((answer) => answer.isCorrect).length;
+      const userAccuracyPct = answered.length ? (correctCount / answered.length) * 100 : null;
+      const rated = validQuestions.filter((q) => Number.isFinite(q.taxaAcertoGlobal));
+      const communityAvgPct = rated.length
+        ? rated.reduce((sum, q) => sum + q.taxaAcertoGlobal, 0) / rated.length
+        : null;
 
-  const dynamicMetrics: ArenaBoardMetric[] = Array.from(dynamicBuckets.entries())
-    .map(([inst, bucket]) => {
-      const years = Array.from(bucket.years).sort((a, b) => a - b);
-      const totalQuestions =
-        bucket.questions.length > 0 ? bucket.questions.length : bucket.catalogTotal;
-
-      const rated = bucket.questions.filter(
-        (q) => !q.anulada && q.taxaAcertoGlobal > 0
-      );
-      const communityAvgPct =
-        rated.length > 0
-          ? Number(
-              (
-                rated.reduce((acc, q) => acc + q.taxaAcertoGlobal, 0) /
-                rated.length
-              ).toFixed(1)
-            )
-          : 64.0;
-
-      let answeredCount = 0;
-      let correctCount = 0;
-      for (const q of bucket.questions) {
-        const ans = answers[q.id];
-        if (!ans) continue;
-        answeredCount += 1;
-        if (ans.isCorrect) correctCount += 1;
-      }
-
-      const userAccuracyPct =
-        answeredCount > 0 ? (correctCount / answeredCount) * 100 : null;
-      const deltaVsCommunity =
-        userAccuracyPct !== null ? userAccuracyPct - communityAvgPct : null;
-
-      const slug = inst
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
-
+      const years = [...bucket.years].sort((a, b) => a - b);
+      const yearRange = years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : years[0];
+      const editionCount = bucket.editions.size;
+      const editions = `${editionCount} ${editionCount === 1 ? 'edição' : 'edições'}`;
       return {
-        id: `dynamic:${slug}`,
-        label: inst,
-        subtitle: formatBoardEditionSubtitle(
-          years,
-          bucket.regionOrEstado || undefined
-        ),
-        institutions: [inst],
-        badge: 'Nova Banca',
-        isPrimary: false,
-        editionCount: years.length,
+        id,
+        label: bucket.label,
+        subtitle: yearRange ? `${yearRange} • ${editions}` : editions,
+        institutions: [...bucket.institutions],
+        filter: { label: bucket.label, questionIds: new Set(bucket.questions.map((q) => q.id)) },
+        badge: bucket.badge,
+        isPrimary: bucket.priority < PRIMARY_BOARDS.length,
+        editionCount,
         years,
-        totalQuestions,
-        answeredCount,
+        totalQuestions: bucket.questions.length,
+        answeredCount: answered.length,
         correctCount,
         userAccuracyPct,
         communityAvgPct,
-        deltaVsCommunity,
+        deltaVsCommunity: userAccuracyPct === null || communityAvgPct === null
+          ? null
+          : userAccuracyPct - communityAvgPct,
       };
-    })
-    .sort((a, b) =>
-      b.totalQuestions !== a.totalQuestions
-        ? b.totalQuestions - a.totalQuestions
-        : a.label.localeCompare(b.label, 'pt-BR')
-    );
-
-  return [...primaryMetrics, ...dynamicMetrics];
+    });
 }
 
-export function computeArenaBankSummary(
-  questions: MedicalQuestion[],
-  boardMetrics?: ArenaBoardMetric[]
-): ArenaBankSummary {
-  const metrics = boardMetrics ?? computeArenaBoardMetrics(questions, {});
-  const primaryBoardsCount = metrics.filter((b) => b.isPrimary).length;
-  const dynamicBoardsCount = metrics.filter((b) => !b.isPrimary).length;
-
-  if (questions.length > 0) {
-    const institutions = new Set(
-      questions.map((q) => q.instituicao.trim()).filter(Boolean)
-    );
-    const editions = new Set(
-      questions
-        .filter((q) => q.instituicao.trim() && q.ano > 0)
-        .map((q) => `${q.instituicao.trim()}::${q.ano}`)
-    );
-    return {
-      totalQuestions: questions.length,
-      totalInstitutions: institutions.size,
-      totalEditions: editions.size,
-      totalBoards: metrics.length,
-      primaryBoardsCount,
-      dynamicBoardsCount,
-    };
-  }
-
-  const catalogInstitutions = new Set(
-    OFFICIAL_EXAM_CATALOG.map((e) => e.instituicao)
-  );
+export function computeArenaBankSummary(metrics: ArenaBoardMetric[]): ArenaBankSummary {
+  const primaryBoardsCount = metrics.filter((board) => board.isPrimary).length;
   return {
-    totalQuestions: OFFICIAL_EXAM_CATALOG.reduce(
-      (acc, e) => acc + e.questionCount,
-      0
-    ),
-    totalInstitutions: catalogInstitutions.size,
-    totalEditions: OFFICIAL_EXAM_CATALOG.length,
+    totalQuestions: metrics.reduce((sum, board) => sum + board.totalQuestions, 0),
+    totalInstitutions: metrics.reduce((sum, board) => sum + board.institutions.length, 0),
+    totalEditions: metrics.reduce((sum, board) => sum + board.editionCount, 0),
     totalBoards: metrics.length,
     primaryBoardsCount,
-    dynamicBoardsCount,
+    dynamicBoardsCount: metrics.length - primaryBoardsCount,
   };
 }
 

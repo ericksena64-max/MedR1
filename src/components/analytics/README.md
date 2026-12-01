@@ -37,3 +37,7 @@ Camada visual de inteligência acadêmica e página inicial do MedR1. Entrega a 
 ## Verification
 - Run: `npm test`
 - A lógica subjacente consumida por esta pasta é verificada por `src/lib/weeklySchedule.test.ts` e `src/lib/homeIntelligence.test.ts` (e a checagem de tipos por `npm run lint`).
+
+### Cronograma Anual v2 (`ArenaHomeView.tsx`, `RoutineConfigModal.tsx`, `WeeklyStudyScheduleCard.tsx`)
+- `ArenaHomeView.tsx` (rota ativa `inicio` em `src/App.tsx`) exibe o card do Cronograma Anual v2 com faixa de 7 dias, blocos híbridos (`estudo_novo` com check manual de teoria Fácil/Médio/Difícil + 4–8 questões, `revisao_ativa`, `revisao_leve` e `simulado`) e `reviewCap` por fase.
+- `RoutineConfigModal.tsx` edita `hoursByWeekday` (Seg–Dom, `tabular-nums`) e exceções pontuais `dateOverrides` (plantão `0h` / dia livre `+h`) roteadas via `useStudySchedule`.

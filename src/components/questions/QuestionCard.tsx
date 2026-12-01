@@ -188,6 +188,18 @@ export function QuestionCard({
     );
   }, [question]);
 
+  const validDistractorAlternatives = useMemo(
+    () =>
+      question.mapaDistratores
+        ? question.alternativas.filter(
+            (alt) =>
+              alt.letter !== question.gabaritoOficial &&
+              Boolean(question.mapaDistratores?.[alt.letter])
+          )
+        : [],
+    [question.alternativas, question.gabaritoOficial, question.mapaDistratores]
+  );
+
   const toggleEliminate = (letter: AlternativeLetter, e?: React.MouseEvent) => {
     e?.stopPropagation();
     if (isRevealed) return;
@@ -1330,18 +1342,17 @@ export function QuestionCard({
                           Análise da Banca
                         </h4>
                       </div>
-                      {question.mapaDistratores &&
-                        Object.keys(question.mapaDistratores).length > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => setShowDistractorMap((v) => !v)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[#007AFF] hover:bg-[#007AFF]/10 transition cursor-pointer"
-                          >
-                            {showDistractorMap
-                              ? 'Ocultar mapa de distratores'
-                              : `Ver mapa de distratores (${Object.keys(question.mapaDistratores).length})`}
-                          </button>
-                        )}
+                      {validDistractorAlternatives.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setShowDistractorMap((v) => !v)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium text-[#007AFF] hover:bg-[#007AFF]/10 transition cursor-pointer"
+                        >
+                          {showDistractorMap
+                            ? 'Ocultar mapa de distratores'
+                            : `Ver mapa de distratores (${validDistractorAlternatives.length})`}
+                        </button>
+                      )}
                     </div>
 
                     <div className="space-y-2.5 text-sm leading-relaxed text-[#1D1D1F] dark:text-slate-200">
@@ -1374,34 +1385,26 @@ export function QuestionCard({
                       )}
                     </div>
 
-                    {showDistractorMap &&
-                      question.mapaDistratores &&
-                      Object.keys(question.mapaDistratores).length > 0 && (
-                        <div className="pt-2 border-t border-black/5 dark:border-slate-800 space-y-2">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-[#86868B] dark:text-slate-400">
-                            Mapa dos Distratores (Ordem Oficial)
-                          </p>
-                          <div className="space-y-1.5">
-                            {question.alternativas
-                              .filter(
-                                (alt) =>
-                                  alt.letter !== question.gabaritoOficial &&
-                                  Boolean(question.mapaDistratores?.[alt.letter])
-                              )
-                              .map((alt) => (
-                                <div
-                                  key={alt.letter}
-                                  className="flex items-start gap-2.5 rounded-lg bg-[#F5F5F7] dark:bg-slate-800/70 px-3 py-2 text-xs leading-relaxed text-[#1D1D1F] dark:text-slate-200"
-                                >
-                                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white dark:bg-slate-900 border border-black/10 dark:border-slate-700 font-semibold text-[#86868B] dark:text-slate-300 tabular-nums">
-                                    {alt.letter}
-                                  </span>
-                                  <span>{question.mapaDistratores![alt.letter]}</span>
-                                </div>
-                              ))}
-                          </div>
+                    {showDistractorMap && validDistractorAlternatives.length > 0 && (
+                      <div className="pt-2 border-t border-black/5 dark:border-slate-800 space-y-2">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#86868B] dark:text-slate-400">
+                          Mapa dos Distratores (Ordem Oficial)
+                        </p>
+                        <div className="space-y-1.5">
+                          {validDistractorAlternatives.map((alt) => (
+                            <div
+                              key={alt.letter}
+                              className="flex items-start gap-2.5 rounded-lg bg-[#F5F5F7] dark:bg-slate-800/70 px-3 py-2 text-xs leading-relaxed text-[#1D1D1F] dark:text-slate-200"
+                            >
+                              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-white dark:bg-slate-900 border border-black/10 dark:border-slate-700 font-semibold text-[#86868B] dark:text-slate-300 tabular-nums">
+                                {alt.letter}
+                              </span>
+                              <span>{question.mapaDistratores![alt.letter]}</span>
+                            </div>
+                          ))}
                         </div>
-                      )}
+                      </div>
+                    )}
                   </div>
                 )}
                 {(question.needsAiCommentary || !question.comentarioGeral) &&

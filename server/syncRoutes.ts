@@ -134,6 +134,10 @@ export function registerCoreRoutes(
           reviewLogs: Array.isArray(body.reviewLogs) ? body.reviewLogs : [],
           bookmarks: Array.isArray(body.bookmarks) ? body.bookmarks : [],
           mockExams: Array.isArray(body.mockExams) ? body.mockExams : [],
+          scheduleConfig: body.scheduleConfig ?? null,
+          theoryCompletions: Array.isArray(body.theoryCompletions)
+            ? body.theoryCompletions
+            : [],
         };
 
         const result = await bootstrapSyncState(normalized, syncDeps);

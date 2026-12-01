@@ -61,6 +61,7 @@ export function countActiveQuestionFilters(filters: QuestionFilters): number {
   else if (filters.tema) count++;
   if (filters.subtema) count++;
   if (filters.banca) count++;
+  if (filters.arenaBoard) count++;
   if (filters.instituicoes && filters.instituicoes.length > 0) count++;
   else if (filters.instituicao) count++;
   if (filters.regiao) count++;
@@ -379,7 +380,7 @@ export function FilterPanel({
                 value={filters.instituicao}
                 options={instituicaoOptions}
                 onChange={(val) =>
-                  onChange({ ...filters, instituicao: val, instituicoes: [] })
+                  onChange({ ...filters, instituicao: val, instituicoes: [], arenaBoard: undefined })
                 }
               />
               <Select
@@ -514,6 +515,13 @@ export function FilterPanel({
       key: 'subtema',
       label: filters.subtema,
       onRemove: () => onChange({ ...filters, subtema: '' }),
+    });
+  }
+  if (filters.arenaBoard) {
+    activeChips.push({
+      key: 'arenaBoard',
+      label: filters.arenaBoard.label,
+      onRemove: () => onChange({ ...filters, arenaBoard: undefined }),
     });
   }
   if (filters.instituicoes && filters.instituicoes.length > 0) {
@@ -688,7 +696,7 @@ export function FilterPanel({
               placeholder="Todas as Instituições"
               options={instituicaoOptions}
               onChange={(val) =>
-                onChange({ ...filters, instituicao: val, instituicoes: [] })
+                onChange({ ...filters, instituicao: val, instituicoes: [], arenaBoard: undefined })
               }
             />
 

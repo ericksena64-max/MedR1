@@ -4,19 +4,25 @@ import {
   Award,
   BarChart3,
   BookOpen,
+  CalendarDays,
+  CheckCircle2,
   ClipboardCheck,
   Filter,
   Loader2,
   Play,
+  Settings2,
   Trophy,
   Users,
 } from 'lucide-react';
 import type {
   GrandeAreaId,
   MedicalQuestion,
+  QuestionFilters,
   StudentFilterStatus,
   UserAnswerRecord,
 } from '../../types/medical';
+import type { TheorySelfRating } from '../../lib/annualStudyPlan';
+import type { WeeklyScheduleResultV2 } from '../../lib/weeklySchedule';
 import {
   ARENA_SPECIALTY_DISTRIBUTIONS,
   WEEKLY_OFFICIAL_SIMULADO,
@@ -30,10 +36,21 @@ import { cn } from '../../lib/utils';
 
 interface ArenaHomeViewProps {
   questions: MedicalQuestion[];
+  boardQuestions: MedicalQuestion[];
   answers: Record<string, UserAnswerRecord>;
   defaultTargetSpecialty?: string;
+  scheduleV2?: WeeklyScheduleResultV2;
+  planHydrated?: boolean;
+  onOpenRoutineConfig?: () => void;
+  onRecordTheoryCompletion?: (input: {
+    subtemaSlug: string;
+    temaSlug: string;
+    grandeAreaId: GrandeAreaId;
+    rating: TheorySelfRating;
+  }) => void;
+  onGoToFlashcards?: () => void;
   onStartOfficialWeeklySimulado: () => void | Promise<void>;
-  onFilterBoard: (institutions: string[]) => void;
+  onFilterBoard: (filter: NonNullable<QuestionFilters['arenaBoard']>) => void;
   onPracticeSubtema: (payload: {
     topicLabel: string;
     matchedTema?: string;
@@ -50,8 +67,14 @@ const SPECIALTY_OPTIONS = Object.keys(ARENA_SPECIALTY_DISTRIBUTIONS);
 
 export function ArenaHomeView({
   questions,
+  boardQuestions,
   answers,
   defaultTargetSpecialty,
+  scheduleV2,
+  planHydrated = true,
+  onOpenRoutineConfig,
+  onRecordTheoryCompletion,
+  onGoToFlashcards,
   onStartOfficialWeeklySimulado,
   onFilterBoard,
   onPracticeSubtema,
@@ -60,19 +83,20 @@ export function ArenaHomeView({
   onGoToPerformance,
 }: ArenaHomeViewProps) {
   const [launchingWeekly, setLaunchingWeekly] = useState(false);
+  const [selectedDayKey, setSelectedDayKey] = useState<string | null>(null);
   const [boardFilter, setBoardFilter] = useState<'todas' | 'principais' | 'novas'>('todas');
   const [selectedSpecialty, setSelectedSpecialty] = useState<string>(() =>
     resolveArenaTargetSpecialty(defaultTargetSpecialty)
   );
 
   const boardMetrics = useMemo(
-    () => computeArenaBoardMetrics(questions, answers),
-    [questions, answers]
+    () => computeArenaBoardMetrics(boardQuestions, answers),
+    [boardQuestions, answers]
   );
 
   const bankSummary = useMemo(
-    () => computeArenaBankSummary(questions, boardMetrics),
-    [questions, boardMetrics]
+    () => computeArenaBankSummary(boardMetrics),
+    [boardMetrics]
   );
 
   const visibleBoards = useMemo(() => {
@@ -114,7 +138,7 @@ export function ArenaHomeView({
           </h1>
           <p className="text-xs text-[#86868B] dark:text-slate-400 tabular-nums">
             {bankSummary.totalQuestions > 0
-              ? `${bankSummary.totalQuestions.toLocaleString('pt-BR')} questões oficiais • ${bankSummary.totalInstitutions} bancas/instituições (${bankSummary.totalEditions} provas) na Taxonomia v1`
+              ? `${bankSummary.totalInstitutions} instituições • ${bankSummary.totalEditions} provas`
               : 'Carregando banco oficial de questões...'}
           </p>
         </div>
@@ -218,7 +242,10 @@ export function ArenaHomeView({
               Desempenho Comparativo por Banca
             </h2>
             <p className="text-xs text-[#86868B] dark:text-slate-400 tabular-nums">
-              Sua acurácia em tempo real vs. média da comunidade MedR1
+              {bankSummary.totalBoards} {bankSummary.totalBoards === 1 ? 'banca' : 'bancas'}
+              {' • '}
+              {bankSummary.totalQuestions.toLocaleString('pt-BR')}{' '}
+              {bankSummary.totalQuestions === 1 ? 'questão' : 'questões'}
             </p>
           </div>
 
@@ -263,23 +290,14 @@ export function ArenaHomeView({
         {visibleBoards.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-black/10 bg-white/70 p-6 text-center dark:border-white/10 dark:bg-[#131926]/70 space-y-1.5">
             <p className="text-sm font-medium text-[#1D1D1F] dark:text-slate-200">
-              Nenhuma nova banca além das 4 principais carregada ainda
-            </p>
-            <p className="text-xs text-[#86868B] dark:text-slate-400 max-w-xl mx-auto">
-              Ao incorporar novas provas (ex.: PSU-MG, UNICAMP, SES-PE, AMRIGS ou SURCE) via pipeline ou importador, cards adicionais aparecem aqui automaticamente com contagem de questões e acurácia.
+              {boardFilter === 'novas' ? 'Nenhuma banca adicional no banco' : 'Nenhuma banca disponível neste recorte'}
             </p>
           </div>
         ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visibleBoards.map((card) => {
-            const hasUserAnswers = card.userAccuracyPct !== null;
-            const userWidth = hasUserAnswers
-              ? Math.max(2, Math.min(100, card.userAccuracyPct!))
-              : 0;
-            const communityWidth = Math.max(
-              2,
-              Math.min(100, card.communityAvgPct)
-            );
+            const userWidth = card.userAccuracyPct ?? 0;
+            const communityWidth = card.communityAvgPct ?? 0;
             const deltaPositive =
               card.deltaVsCommunity !== null && card.deltaVsCommunity >= 0;
 
@@ -323,8 +341,8 @@ export function ArenaHomeView({
                         Sua Acurácia
                       </span>
                       <span className="font-mono font-semibold tabular-nums text-[#1D1D1F] dark:text-white">
-                        {hasUserAnswers
-                          ? `${card.userAccuracyPct!.toFixed(1)}%`
+                        {card.userAccuracyPct !== null
+                          ? `${card.userAccuracyPct.toFixed(1)}%`
                           : '—'}
                       </span>
                     </div>
@@ -342,7 +360,7 @@ export function ArenaHomeView({
                         Média MedR1
                       </span>
                       <span className="font-mono font-medium tabular-nums text-[#86868B] dark:text-slate-300">
-                        {card.communityAvgPct.toFixed(1)}%
+                        {card.communityAvgPct === null ? '—' : `${card.communityAvgPct.toFixed(1)}%`}
                       </span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[#F5F5F7] dark:bg-slate-800">
@@ -355,12 +373,12 @@ export function ArenaHomeView({
                 </div>
 
                 {/* Footer: Differential + Filter CTA */}
-                <div className="flex items-center justify-between gap-2 border-t border-black/5 pt-3 dark:border-white/[0.06]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/5 pt-3 dark:border-white/[0.06]">
                   <div className="min-w-0">
                     {card.deltaVsCommunity !== null ? (
                       <p
                         className={cn(
-                          'font-mono text-xs font-semibold tabular-nums truncate',
+                          'font-mono text-xs font-semibold tabular-nums',
                           deltaPositive
                             ? 'text-emerald-600 dark:text-emerald-400'
                             : 'text-[#D70015] dark:text-red-400'
@@ -371,10 +389,10 @@ export function ArenaHomeView({
                       </p>
                     ) : (
                       <p className="text-xs text-[#86868B] dark:text-slate-400 tabular-nums">
-                        0 respondidas
+                        {card.answeredCount} respondidas
                       </p>
                     )}
-                    {hasUserAnswers && (
+                    {card.answeredCount > 0 && (
                       <p className="text-[11px] text-[#86868B] dark:text-slate-400 tabular-nums">
                         {card.correctCount}/{card.answeredCount} acertos
                       </p>
@@ -383,7 +401,7 @@ export function ArenaHomeView({
 
                   <button
                     type="button"
-                    onClick={() => onFilterBoard(card.institutions)}
+                    onClick={() => onFilterBoard(card.filter)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-[#F5F5F7] px-3 py-1.5 text-xs font-medium text-[#1D1D1F] hover:bg-[#007AFF] hover:border-[#007AFF] hover:text-white dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:bg-[#007AFF] dark:hover:text-white transition cursor-pointer shrink-0"
                   >
                     <Filter size={14} strokeWidth={1.5} />
@@ -590,6 +608,222 @@ export function ArenaHomeView({
           </div>
         </section>
       </div>
+
+      {/* Cronograma Dinâmico Anual v2 */}
+      {scheduleV2 && (
+        <section className="rounded-2xl border border-black/5 bg-white p-5 shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#131926] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <CalendarDays size={16} strokeWidth={1.5} className="text-[#007AFF]" />
+                <h2 className="text-sm font-semibold text-[#1D1D1F] dark:text-white">
+                  Cronograma Anual · {scheduleV2.targetExamsLabel}
+                </h2>
+                <span className="rounded-full bg-[#007AFF]/10 px-2.5 py-0.5 text-[11px] font-medium text-[#007AFF]">
+                  {scheduleV2.weekPhase.shortLabel}
+                </span>
+              </div>
+              <p className="text-xs text-[#86868B] tabular-nums">
+                {scheduleV2.weekLabel} · {scheduleV2.totalWeeklyHours}h/sem · Teto de revisão{' '}
+                {Math.round(scheduleV2.weekPhase.reviewCap * 100)}% ·{' '}
+                {scheduleV2.macroPlan.graduatedTemaSlugs.size} temas graduados
+              </p>
+            </div>
+            {onOpenRoutineConfig && (
+              <button
+                type="button"
+                onClick={onOpenRoutineConfig}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-[#1D1D1F] hover:bg-[#F5F5F7] dark:border-white/10 dark:bg-[#0B0F17] dark:text-white transition cursor-pointer"
+              >
+                <Settings2 size={14} strokeWidth={1.5} className="text-[#86868B]" />
+                <span>Ajustar Rotina &amp; Plantões</span>
+              </button>
+            )}
+          </div>
+
+          {!planHydrated ? (
+            <div className="h-24 animate-pulse rounded-xl bg-[#F5F5F7] dark:bg-white/[0.04]" />
+          ) : (
+            <>
+              <div className="grid grid-cols-7 gap-1.5">
+                {scheduleV2.days.map((day) => {
+                  const activeKey = selectedDayKey ?? scheduleV2.todayPlan?.dateKey ?? scheduleV2.days[0]?.dateKey;
+                  const isSelected = day.dateKey === activeKey;
+                  return (
+                    <button
+                      key={day.dateKey}
+                      type="button"
+                      onClick={() => setSelectedDayKey(day.dateKey)}
+                      className={cn(
+                        'flex flex-col items-center rounded-xl border px-2 py-2 text-center transition cursor-pointer',
+                        isSelected
+                          ? 'border-[#007AFF] bg-[#007AFF]/10 text-[#007AFF]'
+                          : 'border-black/5 bg-[#F5F5F7]/70 text-[#1D1D1F] hover:bg-[#F5F5F7] dark:border-white/[0.06] dark:bg-[#0B0F17] dark:text-slate-200'
+                      )}
+                    >
+                      <span className="text-[11px] font-medium text-[#86868B]">
+                        {day.shortLabel}
+                      </span>
+                      <span className="text-xs font-semibold tabular-nums">
+                        {day.dayNumber}
+                      </span>
+                      <span className="mt-0.5 font-mono text-[10px] tabular-nums text-[#86868B]">
+                        {day.isExamDay
+                          ? 'Prova'
+                          : day.isExamEve
+                          ? 'Véspera'
+                          : day.hours > 0
+                          ? `${day.hours}h`
+                          : day.isOverridden
+                          ? 'Plantão'
+                          : 'Off'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(() => {
+                const activeKey =
+                  selectedDayKey ?? scheduleV2.todayPlan?.dateKey ?? scheduleV2.days[0]?.dateKey;
+                const currentDay =
+                  scheduleV2.days.find((d) => d.dateKey === activeKey) ?? scheduleV2.days[0];
+                if (!currentDay) return null;
+
+                if (!currentDay.isActive || currentDay.blocks.length === 0) {
+                  return (
+                    <div className="rounded-xl border border-black/5 bg-[#F5F5F7] px-4 py-3 text-xs text-[#86868B] dark:border-white/[0.06] dark:bg-[#0B0F17]">
+                      {currentDay.isExamDay
+                        ? 'Dia de prova: descanso e foco total no exame.'
+                        : currentDay.isExamEve
+                        ? 'Véspera de prova: descanso programado (0h).'
+                        : currentDay.isOverridden
+                        ? 'Dia marcado como indisponível/plantão (0h). O cronograma rebalanceou automaticamente.'
+                        : 'Dia de descanso na sua grade semanal.'}
+                    </div>
+                  );
+                }
+
+                return (
+                  <div className="space-y-2.5">
+                    {currentDay.blocks.map((block) => (
+                      <div
+                        key={block.id}
+                        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-black/5 bg-[#F5F5F7]/60 px-4 py-3 dark:border-white/[0.07] dark:bg-[#0B0F17]"
+                      >
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#86868B] border border-black/5 dark:bg-[#131926]">
+                              {block.kind === 'estudo_novo'
+                                ? 'Estudo Novo'
+                                : block.kind === 'revisao_ativa'
+                                ? 'Revisão Ativa'
+                                : block.kind === 'revisao_leve'
+                                ? 'Revisão Leve'
+                                : 'Simulado'}
+                            </span>
+                            <span className="text-xs font-semibold text-[#1D1D1F] dark:text-white truncate">
+                              {block.subtemaLabel ?? block.temaLabel}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-[#86868B] tabular-nums">
+                            {block.temaLabel} · {block.plannedMinutes} min
+                            {block.estimatedQuestions > 0
+                              ? ` · ${block.estimatedQuestions} questões`
+                              : ''}
+                            {block.flashcardsAllocated > 0
+                              ? ` · ${block.flashcardsAllocated} flashcards FSRS`
+                              : ''}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          {block.kind === 'estudo_novo' &&
+                            block.subtemaSlug &&
+                            block.temaSlug &&
+                            onRecordTheoryCompletion && (
+                              <div className="inline-flex items-center gap-1 rounded-lg bg-[#E5E5EA]/70 p-0.5 dark:bg-white/[0.06]">
+                                {(['facil', 'medio', 'dificil'] as TheorySelfRating[]).map(
+                                  (rating) => (
+                                    <button
+                                      key={rating}
+                                      type="button"
+                                      onClick={() =>
+                                        onRecordTheoryCompletion({
+                                          subtemaSlug: block.subtemaSlug!,
+                                          temaSlug: block.temaSlug!,
+                                          grandeAreaId: block.grandeAreaId,
+                                          rating,
+                                        })
+                                      }
+                                      className={cn(
+                                        'inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium transition cursor-pointer',
+                                        block.theoryRating === rating
+                                          ? 'bg-white text-[#1D1D1F] shadow-xs dark:bg-[#182030] dark:text-white'
+                                          : 'text-[#86868B] hover:text-[#1D1D1F]'
+                                      )}
+                                    >
+                                      {block.theoryRating === rating && (
+                                        <CheckCircle2 size={12} strokeWidth={1.5} className="text-[#007AFF]" />
+                                      )}
+                                      <span>
+                                        {rating === 'facil'
+                                          ? 'Fácil'
+                                          : rating === 'medio'
+                                          ? 'Médio'
+                                          : 'Difícil'}
+                                      </span>
+                                    </button>
+                                  )
+                                )}
+                              </div>
+                            )}
+
+                          {block.kind === 'revisao_ativa' || block.kind === 'revisao_leve' ? (
+                            onGoToFlashcards && (
+                              <button
+                                type="button"
+                                onClick={onGoToFlashcards}
+                                className="rounded-lg bg-[#007AFF] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0066D6] shadow-sm transition cursor-pointer"
+                              >
+                                Revisar
+                              </button>
+                            )
+                          ) : block.kind === 'simulado' ? (
+                            <button
+                              type="button"
+                              onClick={onGoToSimulados}
+                              className="rounded-lg bg-[#007AFF] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0066D6] shadow-sm transition cursor-pointer"
+                            >
+                              Iniciar Simulado
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onPracticeSubtema({
+                                  topicLabel: block.subtemaLabel ?? block.temaLabel,
+                                  matchedTema: block.temaLabel,
+                                  matchedSubtema: block.subtemaLabel,
+                                  grandeAreaId: block.grandeAreaId,
+                                  status: 'nao_resolvidas',
+                                })
+                              }
+                              className="rounded-lg bg-[#007AFF] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0066D6] shadow-sm transition cursor-pointer"
+                            >
+                              Praticar
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

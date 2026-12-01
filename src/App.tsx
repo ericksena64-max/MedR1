@@ -25,6 +25,7 @@ import {
 import { Sidebar } from './components/layout/Sidebar';
 import { TopBar } from './components/layout/TopBar';
 import { useAuthSession } from './hooks/useAuthSession';
+import { useStudySchedule } from './hooks/useStudySchedule';
 import { AuthModal } from './components/auth/AuthModal';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import type { CommandPaletteAction } from './lib/commandPalette';
@@ -39,6 +40,7 @@ import {
   type BatchFinishSummary,
 } from './components/questions/BatchFinishModal';
 import { ArenaHomeView } from './components/analytics/ArenaHomeView';
+import { MEDICAL_QUESTIONS } from './data/questions';
 import { RoutineConfigModal } from './components/analytics/RoutineConfigModal';
 import { AchievementToast } from './components/gamification/AchievementToast';
 import { GamificationHubModal } from './components/gamification/GamificationHubModal';
@@ -47,6 +49,8 @@ import { Button } from './components/ui/Button';
 import { shouldConfirmLeaveSimulado } from './lib/navigationState';
 import { buildNavigationUrl, parseNavigationUrl } from './lib/navigationUrl';
 import { cn } from './lib/utils';
+
+const CURATED_QUESTION_IDS = new Set(MEDICAL_QUESTIONS.map((question) => question.id));
 
 // Lazy-loaded heavy views & modals so the initial bundle stays fast
 const QuestionCard = lazy(() =>
@@ -135,6 +139,13 @@ export default function App() {
   const store = useMedR1Store({
     liveRankingEnabled: activeTab === 'ranking' && rankingPulseOn,
     studentId: auth.student?.id,
+  });
+
+  const answersList = useMemo(() => Object.values(store.answers), [store.answers]);
+  const studySchedule = useStudySchedule({
+    answers: answersList,
+    flashcards: store.flashcards,
+    questions: store.allQuestions,
   });
 
   // Hydrate / converge cloud history once when an authenticated session is active
@@ -812,7 +823,7 @@ export default function App() {
     setActiveTab('questoes');
   };
 
-  const handleFilterArenaBoard = (institutions: string[]) => {
+  const handleFilterArenaBoard = (arenaBoard: NonNullable<QuestionFilters['arenaBoard']>) => {
     setMode('estudo');
     setSimuladoActive(false);
     setSimuladoFinished(false);
@@ -820,9 +831,7 @@ export default function App() {
     setCustomSimuladoTopics([]);
     setFilters({
       ...DEFAULT_FILTERS,
-      instituicao: institutions.length === 1 ? institutions[0] : '',
-      instituicoes: institutions.length > 1 ? institutions : [],
-      status: 'todas',
+      arenaBoard,
       excluirAnuladasDesatualizadas: false,
     });
     setCurrentIndex(0);
@@ -830,6 +839,10 @@ export default function App() {
   };
 
   const activeQuestion = filteredQuestions[currentIndex];
+  const arenaBoardQuestions = useMemo(
+    () => store.allQuestions.filter((question) => !CURATED_QUESTION_IDS.has(question.id)),
+    [store.allQuestions]
+  );
 
   const navigateToTab = useCallback(
     (nextTab: ActiveTab, opts?: { mode?: StudyMode }) => {
@@ -1504,8 +1517,14 @@ export default function App() {
               {activeTab === 'inicio' && (
                 <ArenaHomeView
                   questions={store.allQuestions}
+                  boardQuestions={arenaBoardQuestions}
                   answers={store.answers}
                   defaultTargetSpecialty={store.profile.targetSpecialty}
+                  scheduleV2={studySchedule.scheduleV2}
+                  planHydrated={studySchedule.planHydrated}
+                  onOpenRoutineConfig={() => setRoutineModalOpen(true)}
+                  onRecordTheoryCompletion={studySchedule.recordTheoryCompletion}
+                  onGoToFlashcards={() => navigateToTab('flashcards')}
                   onStartOfficialWeeklySimulado={handleStartOfficialWeeklySimulado}
                   onFilterBoard={handleFilterArenaBoard}
                   onPracticeSubtema={handleFilterQuestionsFromPareto}
@@ -1664,6 +1683,10 @@ export default function App() {
         onClose={() => setRoutineModalOpen(false)}
         flashcards={store.flashcards}
         questions={store.allQuestions}
+        configV2={studySchedule.config}
+        onUpdateConfigV2={studySchedule.updateScheduleConfigV2}
+        onSetDateOverride={studySchedule.setScheduleDateOverride}
+        onRemoveDateOverride={studySchedule.removeScheduleDateOverride}
       />
       <GamificationHubModal
         open={gamificationHubOpen}

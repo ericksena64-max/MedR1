@@ -31,3 +31,6 @@ Server-side PostgreSQL access, local-first bidirectional synchronization, and li
 
 ## Verification
 - Run: `npm test`
+
+### Cronograma Anual v2 (`syncService.ts`, `syncRoutes.ts`)
+- `applySyncEvent` processa `SCHEDULE_CONFIG_UPSERT` (com merge granular por `dateKey` em `dateOverrides` e guarda LWW protegendo contra migração epoch 0) e `SCHEDULE_STATE_UPSERT` (`student_theory_completions`), mantendo isolamento multi-tenant via `resolveAuthorizedStudentId` e delta pull por `server_updated_at > $2`.

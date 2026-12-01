@@ -297,4 +297,67 @@ describe('P2 Escala — /api/questions (Paginação por cursor + FTS PostgreSQL)
     );
     expect(notFoundRes.status).toBe(404);
   });
+
+  it('mapeia analise_banca e filtra gabarito/letras inválidas em mapa_distratores (omitindo em anuladas)', async () => {
+    const validRow = {
+      ...makeDbRow('q-uepa-2026-01', 2026),
+      analise_banca: {
+        conceitoCentral: 'Reperfusão precoce no IAMCSST.',
+        raciocinioChave: 'Dor típica e supra de ST exigem angioplastia primária.',
+        armadilhaBanca: 'Confundir com dor atípica de baixo risco.',
+      },
+      mapa_distratores: {
+        A: 'Deveria ser removida por ser o gabarito oficial.',
+        B: 'Alta hospitalar atrasa reperfusão e eleva mortalidade.',
+        E: 'Letra inexistente em options (apenas A e B).',
+      },
+    };
+    const annulledRow = {
+      ...makeDbRow('q-uepa-2026-99', 2026),
+      is_annulled: true,
+      analise_banca: {
+        conceitoCentral: 'Não deve aparecer em anulada.',
+        raciocinioChave: 'Não deve aparecer em anulada.',
+      },
+      mapa_distratores: {
+        B: 'Não deve aparecer em anulada.',
+      },
+    };
+
+    const mockQuery = vi.fn(async <T extends QueryResultRow = QueryResultRow>(
+      _sql: string,
+      params: unknown[] = []
+    ): Promise<QueryResult<T>> => {
+      const id = String(params[0] || '');
+      const row = id === 'q-uepa-2026-99' ? annulledRow : validRow;
+      return {
+        rows: [row] as unknown as T[],
+        rowCount: 1,
+        command: 'SELECT',
+        oid: 0,
+        fields: [],
+      };
+    });
+
+    const srv = await startTestServer({
+      questionsDepsOverride: {
+        query: mockQuery as unknown as QuestionsServiceDeps['query'],
+      },
+    });
+    closers.push(srv.close);
+
+    const validRes = await fetch(`${srv.baseUrl}/api/questions/q-uepa-2026-01`);
+    expect(validRes.status).toBe(200);
+    const validBody = (await validRes.json()) as { item: Record<string, unknown> };
+    expect(validBody.item.analiseBanca).toEqual(validRow.analise_banca);
+    expect(validBody.item.mapaDistratores).toEqual({
+      B: 'Alta hospitalar atrasa reperfusão e eleva mortalidade.',
+    });
+
+    const annulledRes = await fetch(`${srv.baseUrl}/api/questions/q-uepa-2026-99`);
+    expect(annulledRes.status).toBe(200);
+    const annulledBody = (await annulledRes.json()) as { item: Record<string, unknown> };
+    expect(annulledBody.item.analiseBanca).toBeUndefined();
+    expect(annulledBody.item.mapaDistratores).toBeUndefined();
+  });
 });

@@ -8,7 +8,6 @@ import { OFFICIAL_EXAM_CATALOG } from '../data/examCatalog';
 import { matchesExamCatalogFilters } from './questionBankStore';
 import { matchesNonTaxonomyFilters } from './taxonomyAnalytics';
 import {
-  ARENA_BOARD_GROUPS,
   computeArenaBankSummary,
   computeArenaBoardMetrics,
   computeArenaPercentileThermometer,
@@ -160,14 +159,38 @@ const ARENA_SAMPLE: MedicalQuestion[] = [
   }),
 ];
 
-describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
-  it('groups all 11 official exams summing to 1,107 fallback questions across 4 comparative cards', () => {
-    const sumFallback = ARENA_BOARD_GROUPS.reduce(
-      (acc, g) => acc + g.catalogFallbackTotal,
-      0
+describe('computeArenaBoardMetrics', () => {
+  it('covers the 1,156 official questions, including all 49 IEPPA questions', async () => {
+    const questions = (await Promise.all(OFFICIAL_EXAM_CATALOG.map((exam) => exam.loader()))).flat();
+    const metrics = computeArenaBoardMetrics(questions, {});
+    expect(metrics.map(({ label, totalQuestions }) => [label, totalQuestions])).toEqual([
+      ['UEPA', 500],
+      ['ENARE / ENAMED', 187],
+      ['IEPPA', 49],
+      ['USP-SP / USP-RP', 220],
+      ['UNIFESP / SUS-SP', 200],
+    ]);
+    expect(computeArenaBankSummary(metrics)).toMatchObject({
+      totalQuestions: 1156,
+      totalBoards: 5,
+      totalEditions: 12,
+    });
+    expect(metrics.find((board) => board.id === 'usp')?.subtitle).toBe('2023 • 2 edições');
+
+    const ieppa = metrics.find((board) => board.id === 'ieppa')!;
+    expect(ieppa.subtitle).toBe('2026 • 1 edição');
+    expect(questions.filter((q) => matchesNonTaxonomyFilters(q, {
+      ...BASE_FILTERS,
+      arenaBoard: ieppa.filter,
+    })).map((q) => q.id)).toEqual(
+      questions.filter((q) => q.instituicao === 'IEPPA' && q.ano === 2026).map((q) => q.id)
     );
-    expect(ARENA_BOARD_GROUPS.length).toBe(4);
-    expect(sumFallback).toBe(1107);
+    expect(ieppa.filter.questionIds.size).toBe(49);
+  });
+
+  it('creates cards only for supplied questions', () => {
+    expect(computeArenaBoardMetrics([], {})).toEqual([]);
+    expect(computeArenaBoardMetrics([ARENA_SAMPLE[0]], {}).map((board) => board.id)).toEqual(['uepa']);
   });
 
   it('computes real-time accuracy and delta per board and returns null when unanswered', () => {
@@ -206,19 +229,19 @@ describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
     expect(uepa.totalQuestions).toBe(3);
     expect(uepa.answeredCount).toBe(2);
     expect(uepa.userAccuracyPct).toBeCloseTo(100, 1);
-    expect(uepa.deltaVsCommunity).toBeCloseTo(100 - 65.4, 1);
+    expect(uepa.deltaVsCommunity).toBeCloseTo(100 - 65, 1);
 
     expect(enare.totalQuestions).toBe(2);
     expect(enare.answeredCount).toBe(1);
     expect(enare.userAccuracyPct).toBeCloseTo(0, 1);
-    expect(enare.deltaVsCommunity).toBeCloseTo(-68.1, 1);
+    expect(enare.deltaVsCommunity).toBeCloseTo(-65, 1);
 
     expect(usp.answeredCount).toBe(0);
     expect(usp.userAccuracyPct).toBeNull();
     expect(usp.deltaVsCommunity).toBeNull();
   });
 
-  it('auto-detects new boards outside the 4 primary groups and scales editions dynamically', () => {
+  it('auto-detects new boards from the supplied questions and scales editions dynamically', () => {
     const expandedBank: MedicalQuestion[] = [
       ...ARENA_SAMPLE,
       makeQuestion({
@@ -228,18 +251,18 @@ describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
         ano: 2027,
       }),
       makeQuestion({
-        id: 'q-psumg-2025-1',
-        instituicao: 'PSU-MG',
+        id: 'q-psumg-2026-1',
+        instituicao: 'PSU-MG 2026',
         banca: 'AREMG',
         estado: 'MG',
         regiao: 'Sudeste',
-        ano: 2025,
+        ano: 2026,
         taxaAcertoGlobal: 72,
       }),
       makeQuestion({
         id: 'q-psumg-2024-1',
-        instituicao: 'PSU-MG',
-        banca: 'AREMG',
+        instituicao: '',
+        banca: 'psu – mg',
         estado: 'MG',
         regiao: 'Sudeste',
         ano: 2024,
@@ -257,8 +280,8 @@ describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
     ];
 
     const answers: Record<string, UserAnswerRecord> = {
-      'q-psumg-2025-1': {
-        questionId: 'q-psumg-2025-1',
+      'q-psumg-2026-1': {
+        questionId: 'q-psumg-2026-1',
         selectedLetter: 'A',
         isCorrect: true,
         answeredAt: '2026-11-27T12:00:00Z',
@@ -279,7 +302,7 @@ describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
     expect(psuMg.isPrimary).toBe(false);
     expect(psuMg.badge).toBe('Nova Banca');
     expect(psuMg.totalQuestions).toBe(2);
-    expect(psuMg.subtitle).toBe('2024–2025 • 2 edições • MG');
+    expect(psuMg.subtitle).toBe('2024–2026 • 2 edições');
     expect(psuMg.communityAvgPct).toBeCloseTo(70.0, 1);
     expect(psuMg.userAccuracyPct).toBeCloseTo(100.0, 1);
     expect(psuMg.deltaVsCommunity).toBeCloseTo(30.0, 1);
@@ -287,20 +310,30 @@ describe('ARENA_BOARD_GROUPS & computeArenaBoardMetrics', () => {
     expect(unicamp).toBeDefined();
     expect(unicamp.isPrimary).toBe(false);
     expect(unicamp.totalQuestions).toBe(1);
-    expect(unicamp.subtitle).toBe('2025 • 1 edição • SP');
+    expect(unicamp.subtitle).toBe('2025 • 1 edição');
 
-    const summary = computeArenaBankSummary(expandedBank, metrics);
+    const summary = computeArenaBankSummary(metrics);
     expect(summary.totalQuestions).toBe(expandedBank.length);
     expect(summary.totalInstitutions).toBe(9);
     expect(summary.primaryBoardsCount).toBe(4);
-    expect(summary.dynamicBoardsCount).toBe(3); // PSU-MG, UNICAMP, and IEPPA from catalog
-    expect(summary.totalBoards).toBe(7);
+    expect(summary.dynamicBoardsCount).toBe(2);
+    expect(summary.totalBoards).toBe(6);
+    expect(metrics.filter((board) => !board.isPrimary).map((board) => board.label)).toEqual(['PSU-MG', 'UNICAMP']);
+    expect([...psuMg.filter.questionIds]).toEqual(['q-psumg-2026-1', 'q-psumg-2024-1']);
+  });
 
-    const ieppa = metrics.find((m) => m.label === 'IEPPA')!;
-    expect(ieppa).toBeDefined();
-    expect(ieppa.isPrimary).toBe(false);
-    expect(ieppa.totalQuestions).toBe(49);
-    expect(ieppa.subtitle).toBe('2026 • 1 edição • PA');
+  it('includes annulled and outdated questions in the count while averaging valid rates', () => {
+    const questions = [
+      makeQuestion({ id: 'valid-a', taxaAcertoGlobal: 72 }),
+      makeQuestion({ id: 'valid-b', taxaAcertoGlobal: 48 }),
+      makeQuestion({ id: 'annulled', taxaAcertoGlobal: 0, anulada: true }),
+      makeQuestion({ id: 'outdated', taxaAcertoGlobal: 81, desatualizada: true }),
+    ];
+    const [uepa] = computeArenaBoardMetrics(questions, {});
+    expect(uepa.totalQuestions).toBe(4);
+    expect(uepa.communityAvgPct).toBe(60);
+    expect(uepa.filter.questionIds.size).toBe(4);
+    expect(computeArenaBoardMetrics(questions.slice(2), {})[0].communityAvgPct).toBeNull();
   });
 });
 

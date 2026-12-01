@@ -16,6 +16,10 @@ export interface StudyPhaseMeta {
   description: string;
   simuladoCadence: 'quinzenal' | 'semanal' | 'nenhum';
   loadMultiplier: number;
+  /** Maximum share (0..1) of daily study minutes allocated to active review. */
+  reviewCap: number;
+  /** When true (semana_prova), new unseen subtopics are strictly blocked (0%). */
+  blockNewContent: boolean;
 }
 
 export interface ExamCountdownEntry {
@@ -45,14 +49,18 @@ const PHASE_CATALOG: Record<StudyPhaseId, StudyPhaseMeta> = {
     description: 'Foco em cobertura ampla do Núcleo Pareto 80/20 e construção de base sólida.',
     simuladoCadence: 'quinzenal',
     loadMultiplier: 1.0,
+    reviewCap: 0.35,
+    blockNewContent: false,
   },
   aprofundamento: {
     id: 'aprofundamento',
-    label: 'Fase 2 · Lacunas & Aprofundamento',
-    shortLabel: 'Aprofundamento',
+    label: 'Fase 2 · Consolidação & Lacunas',
+    shortLabel: 'Consolidação',
     description: 'Prioridade máxima em lacunas reais (alto Pareto × menor acurácia) + simulado semanal.',
     simuladoCadence: 'semanal',
     loadMultiplier: 1.0,
+    reviewCap: 0.45,
+    blockNewContent: false,
   },
   reta_final: {
     id: 'reta_final',
@@ -61,14 +69,18 @@ const PHASE_CATALOG: Record<StudyPhaseId, StudyPhaseMeta> = {
     description: 'Provas na íntegra da banca, revisão cirúrgica do Caderno de Erros e FSRS.',
     simuladoCadence: 'semanal',
     loadMultiplier: 1.0,
+    reviewCap: 0.65,
+    blockNewContent: false,
   },
   semana_prova: {
     id: 'semana_prova',
     label: 'Fase 4 · Semana da Prova (Taper)',
     shortLabel: 'Semana da Prova',
-    description: 'Redução de carga (-40%), revisão leve de pérolas/FSRS e descanso na véspera.',
+    description: 'Bloqueio total de conteúdo inédito, revisão leve de flashcards/erros e descanso na véspera.',
     simuladoCadence: 'nenhum',
     loadMultiplier: 0.6,
+    reviewCap: 0.85,
+    blockNewContent: true,
   },
   sem_data: {
     id: 'sem_data',
@@ -77,8 +89,27 @@ const PHASE_CATALOG: Record<StudyPhaseId, StudyPhaseMeta> = {
     description: 'Defina a data da sua prova na rotina para ativar a periodização automática até o Dia D.',
     simuladoCadence: 'quinzenal',
     loadMultiplier: 1.0,
+    reviewCap: 0.4,
+    blockNewContent: false,
   },
 };
+
+/**
+ * Computes the day-level load multiplier during the final exam week (taper):
+ * - D-0 (exam day) & D-1 (exam eve): 0 (full rest)
+ * - D-2: 0.4 (light taper)
+ * - D-7..D-3: 0.6 (exam week taper)
+ * - Outside exam week (> 7 days or null): 1.0
+ */
+export function resolveExamWeekTaperMultiplier(daysRemaining: number | null): number {
+  if (daysRemaining === null || !Number.isFinite(daysRemaining) || daysRemaining < 0) {
+    return 1.0;
+  }
+  if (daysRemaining <= 1) return 0;
+  if (daysRemaining === 2) return 0.4;
+  if (daysRemaining <= 7) return 0.6;
+  return 1.0;
+}
 
 /**
  * Parses a YYYY-MM-DD string into a local midnight Date without UTC shift.

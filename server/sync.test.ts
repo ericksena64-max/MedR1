@@ -435,4 +435,128 @@ describe('Fase 2 — /api/sync/* (push, pull, bootstrap)', () => {
       executedQueries.some((q) => q.sql.includes('WHERE rs.student_id = $2 AND rs.card_id = $3'))
     ).toBe(true);
   });
+
+  it('sincroniza SCHEDULE_CONFIG_UPSERT (com merge por dateKey e proteção epoch 0) e SCHEDULE_STATE_UPSERT em POST /api/sync/push', async () => {
+    const executedQueries: Array<{ sql: string; params: unknown[] }> = [];
+    const existingCloudConfig = {
+      schemaVersion: 2,
+      activationDate: '2026-01-15',
+      hoursByWeekday: { 0: 3, 1: 2, 2: 2, 3: 1, 4: 2, 5: 1, 6: 5 },
+      dateOverrides: {
+        '2026-03-10': {
+          dateKey: '2026-03-10',
+          hours: 0,
+          reason: 'plantao',
+          updatedAt: '2026-03-01T10:00:00.000Z',
+        },
+      },
+      paceMode: 'estudo',
+      targetExams: ['UEPA', 'ENARE'],
+      examDates: { UEPA: '2026-11-15' },
+      simuladoWeekday: 6,
+      clientUpdatedAt: '2026-03-05T12:00:00.000Z',
+    };
+
+    const mockClient = {
+      query: vi.fn(async (sql: string, params: unknown[] = []) => {
+        executedQueries.push({ sql, params });
+        if (sql.includes('FROM student_schedule_configs')) {
+          return {
+            rows: [
+              {
+                config_json: existingCloudConfig,
+                client_updated_at: existingCloudConfig.clientUpdatedAt,
+              },
+            ],
+            rowCount: 1,
+          };
+        }
+        return { rows: [], rowCount: 1 };
+      }),
+    } as unknown as PoolClient;
+
+    const srv = await startTestServer({
+      syncDepsOverride: {
+        isConfigured: () => true,
+        withTransaction: async (cb) => cb(mockClient),
+      },
+    });
+    closers.push(srv.close);
+
+    const res = await fetch(`${srv.baseUrl}/api/sync/push`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        studentId: VALID_STUDENT_ID,
+        events: [
+          {
+            eventId: 'evt-sched-cfg-epoch0',
+            type: 'SCHEDULE_CONFIG_UPSERT',
+            payload: {
+              schemaVersion: 2,
+              activationDate: '2026-03-06',
+              hoursByWeekday: { 0: 0, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4 },
+              dateOverrides: {
+                '2026-03-12': {
+                  dateKey: '2026-03-12',
+                  hours: 0,
+                  reason: 'plantao',
+                  updatedAt: '2026-03-06T08:00:00.000Z',
+                },
+              },
+              paceMode: 'prova',
+              targetExams: ['UEPA'],
+              examDates: {},
+              simuladoWeekday: 6,
+              clientUpdatedAt: '1970-01-01T00:00:00.000Z',
+            },
+          },
+          {
+            eventId: 'evt-sched-state-1',
+            type: 'SCHEDULE_STATE_UPSERT',
+            payload: {
+              theoryCompletions: [
+                {
+                  subtemaSlug: 'cm-cardio-hipertensao-arterial-sistemica',
+                  temaSlug: 'cm-cardiologia',
+                  grandeAreaId: 'clinica_medica',
+                  completedAt: '2026-03-06T09:00:00.000Z',
+                  rating: 'dificil',
+                  clientUpdatedAt: '2026-03-06T09:00:00.000Z',
+                },
+              ],
+            },
+          },
+        ],
+      }),
+    });
+
+    expect(res.status).toBe(200);
+    const json = (await res.json()) as { acknowledgedEventIds: string[] };
+    expect(json.acknowledgedEventIds).toEqual(['evt-sched-cfg-epoch0', 'evt-sched-state-1']);
+
+    const cfgInsert = executedQueries.find((q) =>
+      q.sql.includes('INSERT INTO student_schedule_configs')
+    );
+    expect(cfgInsert).toBeDefined();
+    expect(cfgInsert?.sql).toContain(
+      'WHERE EXCLUDED.client_updated_at >= student_schedule_configs.client_updated_at'
+    );
+    // Epoch-0 incoming config must NOT overwrite cloud hoursByWeekday, while preserving merged dateOverrides
+    const persistedJson = JSON.parse(String(cfgInsert?.params[1])) as {
+      hoursByWeekday: Record<number, number>;
+      dateOverrides: Record<string, { dateKey: string; hours: number }>;
+    };
+    expect(persistedJson.hoursByWeekday).toEqual(existingCloudConfig.hoursByWeekday);
+    expect(persistedJson.dateOverrides['2026-03-10']).toBeDefined();
+    expect(persistedJson.dateOverrides['2026-03-12']).toBeDefined();
+
+    const theoryInsert = executedQueries.find((q) =>
+      q.sql.includes('INSERT INTO student_theory_completions')
+    );
+    expect(theoryInsert).toBeDefined();
+    expect(theoryInsert?.sql).toContain(
+      'WHERE EXCLUDED.client_updated_at >= student_theory_completions.client_updated_at'
+    );
+  });
 });

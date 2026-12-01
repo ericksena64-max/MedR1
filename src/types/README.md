@@ -28,3 +28,6 @@ Domain and synchronization TypeScript type contracts for MedR1 (`src/types/medic
 
 ## Verification
 - Run: `npm test`
+
+### Cronograma Anual v2 (`src/types/sync.ts`)
+- Novos payloads `ScheduleDateOverrideSyncPayload`, `ScheduleConfigSyncPayload`, `TheoryCompletionSyncPayload` e `ScheduleStateSyncPayload`, com eventos `SCHEDULE_CONFIG_UPSERT` e `SCHEDULE_STATE_UPSERT` em `SyncOutboxEvent` e campos opcionais `scheduleConfig` / `theoryCompletions` em `SyncPullResponse` e `SyncBootstrapRequest`.

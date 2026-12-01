@@ -143,7 +143,7 @@ export function WeeklyStudyScheduleCard({
       buildExamWeeksRoadmap({
         targetExams: schedule.targetExams,
         examDates: config.examDates,
-        maxWeeks: 24,
+        maxWeeks: 52,
       }),
     [schedule.targetExams, config.examDates]
   );

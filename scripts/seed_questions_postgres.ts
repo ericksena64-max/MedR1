@@ -46,14 +46,16 @@ const UPSERT_SQL = `
     exam_year, exam_type, grande_area_id, specialty, topic, subtopic,
     statement, options, correct_option, explanation, clinical_pearl,
     reference_source, clinical_image, lab_table, difficulty_level,
-    is_annulled, is_outdated, taxa_acerto_base, taxa_acerto_global, is_active
+    is_annulled, is_outdated, taxa_acerto_base, taxa_acerto_global,
+    analise_banca, mapa_distratores, is_active
   )
   VALUES (
     $1, $2, $3, $4, $5, $6,
     $7, $8, $9, $10, $11, $12,
     $13, $14::JSONB, $15, $16, $17,
     $18, $19::JSONB, $20::JSONB, $21,
-    $22, $23, $24, $25, TRUE
+    $22, $23, $24, $25,
+    $26::JSONB, $27::JSONB, TRUE
   )
   ON CONFLICT (id) DO UPDATE SET
     external_code = EXCLUDED.external_code,
@@ -77,6 +79,14 @@ const UPSERT_SQL = `
     lab_table = EXCLUDED.lab_table,
     is_annulled = EXCLUDED.is_annulled,
     is_outdated = EXCLUDED.is_outdated,
+    analise_banca = CASE
+      WHEN EXCLUDED.is_annulled THEN NULL
+      ELSE EXCLUDED.analise_banca
+    END,
+    mapa_distratores = CASE
+      WHEN EXCLUDED.is_annulled THEN NULL
+      ELSE EXCLUDED.mapa_distratores
+    END,
     taxa_acerto_base = CASE
       WHEN EXCLUDED.is_annulled THEN 0.00
       ELSE EXCLUDED.taxa_acerto_base
@@ -183,6 +193,8 @@ async function main() {
           Boolean(q.desatualizada),
           baseAccuracy,
           baseAccuracy,
+          !isAnnulled && q.analiseBanca ? JSON.stringify(q.analiseBanca) : null,
+          !isAnnulled && q.mapaDistratores ? JSON.stringify(q.mapaDistratores) : null,
         ];
         await client.query(UPSERT_SQL, params);
         upserted += 1;

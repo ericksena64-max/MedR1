@@ -152,12 +152,22 @@ function parseAnaliseBanca(raw: unknown): MedicalQuestion['analiseBanca'] {
   };
 }
 
-function parseMapaDistratores(raw: unknown): Record<string, string> | undefined {
+function parseMapaDistratores(
+  raw: unknown,
+  validLetters: ReadonlySet<string>,
+  correctOption: string
+): Record<string, string> | undefined {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
   const result: Record<string, string> = {};
   for (const [key, val] of Object.entries(raw as Record<string, unknown>)) {
     const letter = key.trim().toUpperCase();
-    if (/^[A-E]$/.test(letter) && typeof val === 'string' && val.trim().length > 0) {
+    if (
+      /^[A-E]$/.test(letter) &&
+      validLetters.has(letter) &&
+      letter !== correctOption &&
+      typeof val === 'string' &&
+      val.trim().length > 0
+    ) {
       result[letter] = val.trim();
     }
   }
@@ -206,8 +216,12 @@ function mapDbRowToMedicalQuestion(row: QuestionDbRow): MedicalQuestion {
     ? 0
     : toFiniteNumber(row.taxa_acerto_global, taxaAcertoBase);
 
+  const correctOption = String(row.correct_option || 'A').toUpperCase() as AlternativeLetter;
+  const validLetters = new Set<string>(alternativas.map((a) => a.letter));
   const analiseBanca = isAnnulled ? undefined : parseAnaliseBanca(row.analise_banca);
-  const mapaDistratores = isAnnulled ? undefined : parseMapaDistratores(row.mapa_distratores);
+  const mapaDistratores = isAnnulled
+    ? undefined
+    : parseMapaDistratores(row.mapa_distratores, validLetters, correctOption);
 
   return {
     id: row.id,

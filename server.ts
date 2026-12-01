@@ -781,6 +781,8 @@ ${MEDR1_TAXONOMY_GUIDE}
           ? `Para CADA questão, gere comentários didáticos completos no padrão MedR1:
    - "comentarioGeral": explicação clara e estruturada do diagnóstico/conduta central e do que a banca queria cobrar.
    - "alternativas[].explanation": comentário objetivo para CADA alternativa (A–D ou A–E), começando por "**Correta.**" na alternativa do gabarito oficial e "**Incorreta.**" nas demais, justificando com base em diretrizes atuais (Ministério da Saúde, SBC, SBP, FEBRASGO, ATLS 10ª ed., etc.).
+   - "analiseBanca": para questões válidas (anulada=false), preencha "conceitoCentral", "raciocinioChave" e "armadilhaBanca" (quando houver).
+   - "mapaDistratores": para questões válidas (anulada=false), mapeie CADA letra incorreta presente (exceto o gabaritoOficial) para o motivo médico objetivo pelo qual ela é um distrator.
    - "referencias": 2 a 3 referências oficiais reais e relevantes.
 ${MEDR1_MARKDOWN_FORMAT_GUIDE}`
           : `Mantenha explicações breves (1 frase objetiva por alternativa e 1 frase no comentarioGeral) focando na extração fiel e classificação precisa.`

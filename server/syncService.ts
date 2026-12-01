@@ -6,11 +6,15 @@ import type {
   FsrsReviewStateSyncPayload,
   MockExamSyncPayload,
   QuestionAttemptSyncPayload,
+  ScheduleConfigSyncPayload,
+  ScheduleDateOverrideSyncPayload,
+  ScheduleStateSyncPayload,
   StudentProfileSyncPayload,
   SyncBootstrapRequest,
   SyncOutboxEvent,
   SyncPullResponse,
   SyncPushResponse,
+  TheoryCompletionSyncPayload,
 } from '../src/types/sync.ts';
 
 export type DbQueryClient = Pick<PoolClient, 'query'>;
@@ -391,6 +395,135 @@ async function upsertMockExam(
   );
 }
 
+function mergeDateOverridesByKey(
+  existing: Record<string, ScheduleDateOverrideSyncPayload> | undefined,
+  incoming: Record<string, ScheduleDateOverrideSyncPayload> | undefined
+): Record<string, ScheduleDateOverrideSyncPayload> {
+  const merged: Record<string, ScheduleDateOverrideSyncPayload> = {
+    ...(existing ?? {}),
+  };
+  for (const [dateKey, entry] of Object.entries(incoming ?? {})) {
+    const prev = merged[dateKey];
+    const prevMs = prev ? Date.parse(prev.updatedAt) : -Infinity;
+    const nextMs = Date.parse(entry.updatedAt);
+    if (!prev || (Number.isFinite(nextMs) && nextMs >= (Number.isFinite(prevMs) ? prevMs : -Infinity))) {
+      merged[dateKey] = entry;
+    }
+  }
+  return merged;
+}
+
+async function upsertScheduleConfig(
+  client: DbQueryClient,
+  studentId: string,
+  payload: ScheduleConfigSyncPayload
+): Promise<void> {
+  const incomingUpdatedAt = normalizeIsoTimestamp(
+    payload.clientUpdatedAt,
+    '1970-01-01T00:00:00.000Z'
+  );
+
+  const existingRes = await client.query<{
+    config_json: Partial<ScheduleConfigSyncPayload> | null;
+    client_updated_at: Date | string;
+  }>(
+    `SELECT config_json, client_updated_at
+     FROM student_schedule_configs
+     WHERE student_id = $1`,
+    [studentId]
+  );
+
+  const existingRow = existingRes.rows?.[0];
+  let finalConfig: ScheduleConfigSyncPayload = {
+    ...payload,
+    schemaVersion: 2,
+    clientUpdatedAt: incomingUpdatedAt,
+  };
+  let effectiveUpdatedAt = incomingUpdatedAt;
+
+  if (existingRow && existingRow.config_json) {
+    const existingMs = Date.parse(new Date(existingRow.client_updated_at).toISOString());
+    const incomingMs = Date.parse(incomingUpdatedAt);
+    const mergedOverrides = mergeDateOverridesByKey(
+      existingRow.config_json.dateOverrides,
+      payload.dateOverrides
+    );
+
+    if (Number.isFinite(existingMs) && Number.isFinite(incomingMs) && incomingMs < existingMs) {
+      // Incoming config is older (e.g. epoch-0 v1->v2 migration): keep cloud config fields,
+      // only merge any newer per-date overrides.
+      finalConfig = {
+        ...(existingRow.config_json as ScheduleConfigSyncPayload),
+        dateOverrides: mergedOverrides,
+        clientUpdatedAt: new Date(existingRow.client_updated_at).toISOString(),
+      };
+      effectiveUpdatedAt = finalConfig.clientUpdatedAt;
+    } else {
+      finalConfig = {
+        ...payload,
+        schemaVersion: 2,
+        dateOverrides: mergedOverrides,
+        clientUpdatedAt: incomingUpdatedAt,
+      };
+    }
+  }
+
+  await client.query(
+    `INSERT INTO student_schedule_configs (
+       student_id, config_json, client_updated_at
+     ) VALUES ($1, $2::jsonb, $3)
+     ON CONFLICT (student_id) DO UPDATE SET
+       config_json = EXCLUDED.config_json,
+       client_updated_at = EXCLUDED.client_updated_at
+     WHERE EXCLUDED.client_updated_at >= student_schedule_configs.client_updated_at`,
+    [studentId, JSON.stringify(finalConfig), effectiveUpdatedAt]
+  );
+}
+
+const VALID_THEORY_RATINGS = new Set(['facil', 'medio', 'dificil']);
+
+async function upsertScheduleState(
+  client: DbQueryClient,
+  studentId: string,
+  payload: ScheduleStateSyncPayload
+): Promise<void> {
+  const completions = Array.isArray(payload.theoryCompletions)
+    ? payload.theoryCompletions
+    : [];
+
+  for (const item of completions) {
+    if (!item.subtemaSlug?.trim() || !item.temaSlug?.trim() || !item.grandeAreaId?.trim()) {
+      continue;
+    }
+    const rating = VALID_THEORY_RATINGS.has(item.rating) ? item.rating : 'medio';
+    const completedAt = normalizeIsoTimestamp(item.completedAt, new Date().toISOString());
+    const clientUpdatedAt = normalizeIsoTimestamp(item.clientUpdatedAt, completedAt);
+
+    await client.query(
+      `INSERT INTO student_theory_completions (
+         student_id, subtema_slug, tema_slug, grande_area_id,
+         completed_at, rating, client_updated_at
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+       ON CONFLICT (student_id, subtema_slug) DO UPDATE SET
+         tema_slug = EXCLUDED.tema_slug,
+         grande_area_id = EXCLUDED.grande_area_id,
+         completed_at = EXCLUDED.completed_at,
+         rating = EXCLUDED.rating,
+         client_updated_at = EXCLUDED.client_updated_at
+       WHERE EXCLUDED.client_updated_at >= student_theory_completions.client_updated_at`,
+      [
+        studentId,
+        item.subtemaSlug.trim(),
+        item.temaSlug.trim(),
+        item.grandeAreaId.trim(),
+        completedAt,
+        rating,
+        clientUpdatedAt,
+      ]
+    );
+  }
+}
+
 export async function applySyncEvent(
   client: DbQueryClient,
   studentId: string,
@@ -414,6 +547,12 @@ export async function applySyncEvent(
       return;
     case 'MOCK_EXAM_UPSERT':
       await upsertMockExam(client, studentId, event.payload);
+      return;
+    case 'SCHEDULE_CONFIG_UPSERT':
+      await upsertScheduleConfig(client, studentId, event.payload);
+      return;
+    case 'SCHEDULE_STATE_UPSERT':
+      await upsertScheduleState(client, studentId, event.payload);
       return;
   }
 }
@@ -458,8 +597,15 @@ export async function pullSyncDelta(
   const runQuery = deps.query ?? queryDb;
   const since = normalizeIsoTimestamp(sinceIso, '1970-01-01T00:00:00.000Z');
 
-  const [profileRes, attemptsRes, reviewStatesRes, bookmarksRes, mockExamsRes] =
-    await Promise.all([
+  const [
+    profileRes,
+    attemptsRes,
+    reviewStatesRes,
+    bookmarksRes,
+    mockExamsRes,
+    scheduleConfigRes,
+    theoryCompletionsRes,
+  ] = await Promise.all([
       runQuery<{
         id: string;
         email: string | null;
@@ -549,9 +695,33 @@ export async function pullSyncDelta(
          ORDER BY created_at ASC`,
         [studentId, since]
       ),
+      runQuery<{
+        config_json: ScheduleConfigSyncPayload | null;
+        client_updated_at: Date | string;
+      }>(
+        `SELECT config_json, client_updated_at
+         FROM student_schedule_configs
+         WHERE student_id = $1 AND server_updated_at > $2`,
+        [studentId, since]
+      ),
+      runQuery<{
+        subtema_slug: string;
+        tema_slug: string;
+        grande_area_id: string;
+        completed_at: Date | string;
+        rating: 'facil' | 'medio' | 'dificil';
+        client_updated_at: Date | string;
+      }>(
+        `SELECT subtema_slug, tema_slug, grande_area_id, completed_at, rating, client_updated_at
+         FROM student_theory_completions
+         WHERE student_id = $1 AND server_updated_at > $2
+         ORDER BY completed_at ASC`,
+        [studentId, since]
+      ),
     ]);
 
   const profileRow = profileRes.rows[0] ?? null;
+  const scheduleConfigRow = scheduleConfigRes.rows[0] ?? null;
 
   return {
     mode: 'postgres',
@@ -617,6 +787,24 @@ export async function pullSyncDelta(
       completedAt: row.completed_at ? new Date(row.completed_at).toISOString() : null,
       clientUpdatedAt: new Date(row.client_updated_at).toISOString(),
     })),
+    scheduleConfig:
+      scheduleConfigRow && scheduleConfigRow.config_json
+        ? {
+            ...scheduleConfigRow.config_json,
+            schemaVersion: 2,
+            clientUpdatedAt: new Date(scheduleConfigRow.client_updated_at).toISOString(),
+          }
+        : null,
+    theoryCompletions: theoryCompletionsRes.rows.map(
+      (row): TheoryCompletionSyncPayload => ({
+        subtemaSlug: row.subtema_slug,
+        temaSlug: row.tema_slug,
+        grandeAreaId: row.grande_area_id,
+        completedAt: new Date(row.completed_at).toISOString(),
+        rating: row.rating,
+        clientUpdatedAt: new Date(row.client_updated_at).toISOString(),
+      })
+    ),
   };
 }
 
@@ -666,6 +854,20 @@ export async function bootstrapSyncState(
       eventId: `bootstrap-bookmark-${bm.questionId}`,
       type: 'BOOKMARK_UPSERT',
       payload: bm,
+    });
+  }
+  if (request.scheduleConfig) {
+    events.push({
+      eventId: `bootstrap-schedule-config-${request.studentId}`,
+      type: 'SCHEDULE_CONFIG_UPSERT',
+      payload: request.scheduleConfig,
+    });
+  }
+  if (Array.isArray(request.theoryCompletions) && request.theoryCompletions.length > 0) {
+    events.push({
+      eventId: `bootstrap-schedule-state-${request.studentId}`,
+      type: 'SCHEDULE_STATE_UPSERT',
+      payload: { theoryCompletions: request.theoryCompletions },
     });
   }
 

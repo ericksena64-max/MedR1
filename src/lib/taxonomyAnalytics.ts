@@ -190,6 +190,9 @@ export function matchesNonTaxonomyFilters(
   filters: QuestionFilters,
   ctx?: { answers?: Record<string, UserAnswerRecord>; bookmarks?: string[] }
 ): boolean {
+  if (filters.arenaBoard && !filters.arenaBoard.questionIds.has(question.id)) {
+    return false;
+  }
   if (filters.excluirAnuladasDesatualizadas && (question.anulada || question.desatualizada)) {
     return false;
   }

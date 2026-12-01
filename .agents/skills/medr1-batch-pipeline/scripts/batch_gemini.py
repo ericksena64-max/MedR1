@@ -10,12 +10,13 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+import math
 import mimetypes
 import os
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Iterable, List, Optional, Tuple
 
 from google import genai
 from google.genai import types
@@ -32,6 +33,7 @@ Sua tarefa é classificar e comentar questões de residência para o banco MedR1
 * Se o `gabaritoOficial` fornecido divergir da diretriz médica vigente ou parecer incorreto, NÃO invente justificativa para defendê-lo. Marque `concordaComGabarito: false`, `precisaRevisaoHumana: true` e explique brevemente em `motivoDivergencia`.
 * Se a questão estiver anulada, tiver imagem ambígua ou gerar baixa confiança, marque `precisaRevisaoHumana: true`.
 * Em `referencias`, cite apenas diretrizes reais e verificáveis (ex: Ministério da Saúde, SBC, FEBRASGO, SBP, ATLS, SBPT).
+6. ANÁLISE DA BANCA E MAPA DE DISTRATORES: Para questões válidas (`anulada: false`), preencha `analiseBanca` (`conceitoCentral`, `raciocinioChave` e `armadilhaBanca` opcional) e `mapaDistratores` mapeando CADA letra incorreta presente em `alternativas` (exceto o `gabaritoOficial`) para o motivo médico objetivo pelo qual ela é um distrator. Em questões anuladas, omita ambos.
 """
 
 TERMINAL_STATES = {
@@ -40,6 +42,97 @@ TERMINAL_STATES = {
     "JOB_STATE_CANCELLED",
     "JOB_STATE_EXPIRED",
 }
+
+
+def compact_taxonomy(taxonomy: dict) -> str:
+    """Preserve canonical IDs and labels while omitting aliases and metadata."""
+    area_ids = {
+        "cm": "clinica_medica",
+        "cg": "cirurgia_geral",
+        "go": "ginecologia_obstetricia",
+        "ped": "pediatria",
+        "mp": "medicina_preventiva",
+    }
+    lines = ["Formato: ID canônico | rótulo. Cada subtema pertence ao tema acima."]
+    for area in taxonomy["grandeAreas"]:
+        lines.append(f"Área: {area_ids[area['slug']]} | {area['label']}")
+        for theme in area["temas"]:
+            lines.append(f"Tema: {theme['slug']} | {theme['label']}")
+            for subtopic in theme["subtemas"]:
+                lines.append(f"{subtopic['slug']} | {subtopic['label']}")
+    return "\n".join(lines)
+
+
+def thinking_config(model: str, setting: str) -> Optional[dict]:
+    model = model.removeprefix("models/")
+    if setting == "default":
+        return None
+    if setting == "auto":
+        if model.startswith("gemini-2.5-flash"):
+            return {"thinking_budget": 512}
+        if model.startswith("gemini-3") and "-flash" in model:
+            return {"thinking_level": "LOW"}
+        return None
+    if model.startswith("gemini-2.5") and setting.isdecimal():
+        budget = int(setting)
+        if budget == 0 and model.startswith("gemini-2.5-pro"):
+            raise ValueError("Gemini 2.5 Pro não admite thinking_budget=0.")
+        return {"thinking_budget": budget}
+    if model.startswith("gemini-3") and setting.lower() in {"minimal", "low", "medium", "high"}:
+        return {"thinking_level": setting.upper()}
+    raise ValueError(f"Thinking incompatível com {model}: {setting}. Use orçamento para Gemini 2.5, nível para Gemini 3 ou default.")
+
+
+def parse_rates(value: str) -> Tuple[float, ...]:
+    try:
+        rates = tuple(float(part) for part in value.split(","))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Informe tarifas numéricas separadas por vírgula.") from exc
+    if len(rates) not in {2, 4} or any(not math.isfinite(r) or r < 0 for r in rates):
+        raise argparse.ArgumentTypeError("Informe entrada,saída ou entrada,saída,cache,armazenamento; valores finitos e não negativos.")
+    return rates
+
+
+def estimate_tier(path: Path, shared_tokens: int, args: argparse.Namespace,
+                  thinking_tokens: int, rates: Optional[Tuple[float, ...]]) -> Tuple[Optional[float], Optional[float]]:
+    private_tokens = 0
+    image_count = 0
+    request_count = 0
+    with path.open(encoding="utf-8") as batch:
+        for line in batch:
+            request = json.loads(line)["request"]
+            # The dry-run includes taxonomy as its first part. Its tokens
+            # are accounted for separately in the shared context.
+            parts = request["contents"][0]["parts"][1:]
+            question_chars = sum(len(part.get("text", "")) for part in parts)
+            schema_chars = len(json.dumps(request["generation_config"]["response_schema"], ensure_ascii=False))
+            private_tokens += math.ceil((question_chars + schema_chars) / args.chars_per_token)
+            image_count += sum("inline_data" in part for part in parts)
+            request_count += 1
+
+    private_tokens += image_count * args.image_tokens
+    repeated_tokens = request_count * shared_tokens
+    output_tokens = request_count * (args.output_tokens + thinking_tokens)
+    print(f"  {request_count:,} questões, {image_count:,} imagens | entrada estimada: "
+          f"{private_tokens:,} específicos + {repeated_tokens:,} de contexto | saída: {output_tokens:,}")
+    if rates is None:
+        print("  Tarifas ausentes. Informe --flash-rates ou --pro-rates para estimar em USD.")
+        return None, None
+
+    input_rate, output_rate = rates[:2]
+    output_cost = output_tokens * output_rate
+    inline = ((private_tokens + repeated_tokens) * input_rate + output_cost) / 1_000_000
+    print(f"  Contexto inline: US$ {inline:.4f}")
+    if len(rates) == 2:
+        return inline, None
+
+    cache_rate, storage_rate = rates[2:]
+    # One cache per tier, assuming every request hits it and it lasts the TTL.
+    ttl_hours = float(args.cache_ttl.removesuffix("s")) / 3600
+    cached = (private_tokens * input_rate + repeated_tokens * cache_rate + output_cost
+              + shared_tokens * storage_rate * ttl_hours) / 1_000_000
+    print(f"  Com cache explícito ({ttl_hours:g} h): US$ {cached:.4f}")
+    return inline, cached
 
 
 def route_tier(question: dict) -> str:
@@ -93,6 +186,7 @@ def build_batch_request_line(
     response_schema: dict,
     cache_name: Optional[str],
     taxonomy_text: str,
+    thinking: Optional[dict] = None,
 ) -> dict:
     num = question["numeroOriginal"]
     payload_question = {
@@ -130,6 +224,9 @@ def build_batch_request_line(
         },
     }
 
+    if thinking is not None:
+        request_body["generation_config"]["thinking_config"] = thinking
+
     if cache_name:
         request_body["cached_content"] = cache_name
     else:
@@ -138,7 +235,7 @@ def build_batch_request_line(
     return {"key": f"q-{num:04d}", "request": request_body}
 
 
-def write_jsonl(path: Path, rows: List[dict]) -> None:
+def write_jsonl(path: Path, rows: Iterable[dict]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as fh:
         for row in rows:
@@ -246,7 +343,41 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true", help="Gera JSONLs sem chamar a API")
     parser.add_argument("--no-wait", action="store_true", help="Submete jobs e encerra sem aguardar")
     parser.add_argument("--collect", type=Path, default=None, help="Retoma coleta via batch_jobs.json")
+    parser.add_argument("--flash-thinking", default="auto",
+                        help="Auto reduz thinking no Flash; aceite orçamento 2.5, nível Gemini 3 ou default.")
+    parser.add_argument("--pro-thinking", default="default",
+                        help="Orçamento para Gemini 2.5, nível Gemini 3 ou default do modelo.")
+    parser.add_argument("--flash-rates", type=parse_rates, metavar="TARIFAS",
+                        help="USD Batch por milhão: entrada,saída[,cache,armazenamento por hora].")
+    parser.add_argument("--pro-rates", type=parse_rates, metavar="TARIFAS",
+                        help="USD Batch por milhão: entrada,saída[,cache,armazenamento por hora].")
+    parser.add_argument("--chars-per-token", type=float, default=4.0,
+                        help="Caracteres por token de entrada na estimativa local (padrão: 4).")
+    parser.add_argument("--output-tokens", type=int, default=600,
+                        help="Tokens de saída visível por questão para a estimativa (padrão: 600).")
+    parser.add_argument("--image-tokens", type=int, default=250,
+                        help="Tokens estimados por imagem (padrão: 250).")
+    parser.add_argument("--flash-thinking-tokens", type=int, default=None,
+                        help="Thinking estimado por questão Flash; usa orçamento configurado ou 512.")
+    parser.add_argument("--pro-thinking-tokens", type=int, default=None,
+                        help="Thinking estimado por questão Pro; usa orçamento configurado ou 1200.")
     args = parser.parse_args()
+
+    if args.dry_run and args.collect:
+        parser.error("--dry-run não pode ser combinado com --collect.")
+    if args.dry_run:
+        if not math.isfinite(args.chars_per_token) or args.chars_per_token <= 0:
+            parser.error("--chars-per-token deve ser finito e maior que zero.")
+        assumptions = (args.output_tokens, args.image_tokens, args.flash_thinking_tokens, args.pro_thinking_tokens)
+        if any(value is not None and value < 0 for value in assumptions):
+            parser.error("A estimativa de tokens deve usar valores não negativos.")
+        if any(rates and len(rates) == 4 for rates in (args.flash_rates, args.pro_rates)):
+            try:
+                seconds = float(args.cache_ttl.removesuffix("s"))
+                if not args.cache_ttl.endswith("s") or not math.isfinite(seconds) or seconds <= 0:
+                    raise ValueError()
+            except ValueError:
+                parser.error("--cache-ttl deve indicar segundos positivos, por exemplo 3600s.")
 
     if not args.dry_run and not os.environ.get("GEMINI_API_KEY"):
         sys.exit("Erro: defina a variável de ambiente GEMINI_API_KEY antes de executar.")
@@ -267,7 +398,8 @@ def main() -> None:
         sys.exit("Erro: informe --input, --taxonomy e --schema (ou use --collect).")
 
     extracted = json.loads(args.input.read_text(encoding="utf-8"))
-    taxonomy_text = args.taxonomy.read_text(encoding="utf-8")
+    taxonomy_raw = args.taxonomy.read_text(encoding="utf-8")
+    taxonomy_text = compact_taxonomy(json.loads(taxonomy_raw))
     response_schema = json.loads(args.schema.read_text(encoding="utf-8"))
     questions = extracted.get("questoes", [])
 
@@ -276,6 +408,12 @@ def main() -> None:
 
     flash_qs = [q for q in questions if route_tier(q) == "flash"]
     pro_qs = [q for q in questions if route_tier(q) == "pro"]
+
+    try:
+        flash_thinking = thinking_config(args.flash_model, args.flash_thinking) if flash_qs else None
+        pro_thinking = thinking_config(args.pro_model, args.pro_thinking) if pro_qs else None
+    except ValueError as exc:
+        parser.error(str(exc))
 
     work_dir = args.out.parent
     flash_jsonl = work_dir / "flash_batch.jsonl"
@@ -298,13 +436,13 @@ def main() -> None:
     if flash_qs:
         write_jsonl(
             flash_jsonl,
-            [build_batch_request_line(q, response_schema, flash_cache, taxonomy_text) for q in flash_qs],
+            (build_batch_request_line(q, response_schema, flash_cache, taxonomy_text, flash_thinking) for q in flash_qs),
         )
 
     if pro_qs:
         write_jsonl(
             pro_jsonl,
-            [build_batch_request_line(q, response_schema, pro_cache, taxonomy_text) for q in pro_qs],
+            (build_batch_request_line(q, response_schema, pro_cache, taxonomy_text, pro_thinking) for q in pro_qs),
         )
 
     print("=== RESUMO DE ROTEAMENTO (ESTÁGIO 2) ===")
@@ -313,7 +451,27 @@ def main() -> None:
     print(f"Lote Pro          : {len(pro_qs)} ({args.pro_model}) -> {pro_jsonl if pro_qs else '-'}")
 
     if args.dry_run:
-        print("\n[DRY-RUN] JSONLs gerados localmente. Nenhuma chamada foi feita à API.")
+        shared = f"{SYSTEM_INSTRUCTION}\nTAXONOMIA OFICIAL DO MEDR1:\n{taxonomy_text}\n---"
+        shared_tokens = math.ceil(len(shared) / args.chars_per_token)
+        print(f"Taxonomia         : {len(taxonomy_raw):,} → {len(taxonomy_text):,} caracteres")
+        print("\n[DRY-RUN] Estimativa local, sem chamadas à API.")
+        print(f"Premissas: {args.chars_per_token:g} caracteres/token, {args.image_tokens} tokens/imagem, "
+              f"{args.output_tokens} tokens de resposta + thinking estimado por roteiro.")
+        costs = []
+        for tier, questions_in_tier, path, thinking, thinking_tokens, fallback, rates in (
+            ("Flash", flash_qs, flash_jsonl, flash_thinking, args.flash_thinking_tokens, 512, args.flash_rates),
+            ("Pro", pro_qs, pro_jsonl, pro_thinking, args.pro_thinking_tokens, 1200, args.pro_rates),
+        ):
+            if questions_in_tier:
+                if thinking_tokens is None:
+                    thinking_tokens = (thinking or {}).get("thinking_budget", fallback)
+                print(f"{tier}: {thinking or 'thinking padrão do modelo'}, {thinking_tokens} tokens de thinking estimados/questão")
+                costs.append(estimate_tier(path, shared_tokens, args, thinking_tokens, rates))
+        for idx, label in enumerate(("inline", "com cache")):
+            values = [cost[idx] for cost in costs]
+            if all(value is not None for value in values):
+                print(f"Total {label}: US$ {sum(values):.4f}")
+        print("Estimativa exclui reprocessamentos, impostos e variações na tokenização e no uso do cache.")
         return
 
     jobs_meta: Dict[str, dict] = {}

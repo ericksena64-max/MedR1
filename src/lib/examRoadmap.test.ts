@@ -49,4 +49,20 @@ describe('examRoadmap', () => {
     expect(examWeek!.phase.id).toBe('semana_prova');
     expect(examWeek!.hasSimulado).toBe(false);
   });
+
+  it('suporta horizonte anual de até 52 semanas e calcula weeklyGrossHours/weeklyNetHours com hoursByWeekday e dateOverrides', () => {
+    const ref = parseIsoDateLocal('2026-01-05')!;
+    const weeks = buildExamWeeksRoadmap({
+      targetExams: ['UEPA'],
+      examDates: { UEPA: '2026-12-20' },
+      referenceDate: ref,
+      maxWeeks: 52,
+      hoursByWeekday: { 0: 0, 1: 2, 2: 2, 3: 1, 4: 2, 5: 1, 6: 4 },
+      dateOverrides: { '2026-01-07': { hours: 0 } }, // Quarta-feira de plantão
+    });
+
+    expect(weeks.length).toBeGreaterThanOrEqual(50);
+    expect(weeks[0].weeklyGrossHours).toBe(11); // 12h - 1h plantão
+    expect(weeks[0].weeklyNetHours).toBeCloseTo(11 * 0.65, 1); // base reviewCap=35%
+  });
 });

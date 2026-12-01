@@ -61,6 +61,29 @@
       "type": "ARRAY",
       "items": { "type": "STRING" },
       "description": "Apenas diretrizes reais e verificáveis (ex: Ministério da Saúde, SBC, FEBRASGO, SBP, ATLS)."
+    },
+    "analiseBanca": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "Síntese da análise da banca para questões válidas (anulada=false).",
+      "properties": {
+        "conceitoCentral": { "type": "STRING" },
+        "raciocinioChave": { "type": "STRING" },
+        "armadilhaBanca": { "type": "STRING", "nullable": true }
+      },
+      "required": ["conceitoCentral", "raciocinioChave"]
+    },
+    "mapaDistratores": {
+      "type": "OBJECT",
+      "nullable": true,
+      "description": "Motivo médico objetivo de cada letra incorreta (A..E, exceto o gabaritoOficial).",
+      "properties": {
+        "A": { "type": "STRING", "nullable": true },
+        "B": { "type": "STRING", "nullable": true },
+        "C": { "type": "STRING", "nullable": true },
+        "D": { "type": "STRING", "nullable": true },
+        "E": { "type": "STRING", "nullable": true }
+      }
     }
   }
 }

@@ -29,3 +29,6 @@ Ordered PostgreSQL DDL migrations that serve as the source of truth for the MedR
 
 ## Verification
 - Run: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f db/migrations/001_unified_schema.sql -f db/migrations/002_weekly_user_stats_ranking.sql`
+
+### `006_annual_study_schedule_v2.sql`
+- Adiciona 2 tabelas aditivas de fatos autorados do Cronograma Anual v2: `student_schedule_configs` (grade `hoursByWeekday`, datas-alvo e `dateOverrides`) e `student_theory_completions` (marcação manual de teoria + autoavaliação por `subtema_slug`), ambas com `server_updated_at`, trigger `set_server_updated_at()`, índice `(student_id, server_updated_at DESC)` e FK para `students(id) ON DELETE CASCADE` (isolamento multi-tenant na camada Express via `resolveAuthorizedStudentId`).

@@ -79,13 +79,48 @@ export interface MockExamSyncPayload {
   clientUpdatedAt: string;
 }
 
+export interface ScheduleDateOverrideSyncPayload {
+  dateKey: string; // YYYY-MM-DD local
+  hours: number; // 0 = plantão/indisponível; >0 = dia livre/extra
+  reason?: 'plantao' | 'folga' | 'viagem' | 'manual';
+  deleted?: boolean;
+  updatedAt: string;
+}
+
+export interface ScheduleConfigSyncPayload {
+  schemaVersion: 2;
+  activationDate: string; // YYYY-MM-DD local
+  hoursByWeekday: Record<number, number>; // 0..6 -> 0..12
+  dateOverrides: Record<string, ScheduleDateOverrideSyncPayload>;
+  paceMode: 'estudo' | 'prova';
+  targetExams: string[];
+  examDates: Record<string, string>;
+  simuladoWeekday: number | null;
+  clientUpdatedAt: string;
+}
+
+export interface TheoryCompletionSyncPayload {
+  subtemaSlug: string;
+  temaSlug: string;
+  grandeAreaId: string;
+  completedAt: string;
+  rating: 'facil' | 'medio' | 'dificil';
+  clientUpdatedAt: string;
+}
+
+export interface ScheduleStateSyncPayload {
+  theoryCompletions: TheoryCompletionSyncPayload[];
+}
+
 export type SyncOutboxEvent =
   | { eventId: string; type: 'PROFILE_UPSERT'; payload: StudentProfileSyncPayload }
   | { eventId: string; type: 'ATTEMPT_CREATE'; payload: QuestionAttemptSyncPayload }
   | { eventId: string; type: 'FSRS_STATE_UPSERT'; payload: FsrsReviewStateSyncPayload }
   | { eventId: string; type: 'FSRS_LOG_CREATE'; payload: FsrsReviewLogSyncPayload }
   | { eventId: string; type: 'BOOKMARK_UPSERT'; payload: BookmarkSyncPayload }
-  | { eventId: string; type: 'MOCK_EXAM_UPSERT'; payload: MockExamSyncPayload };
+  | { eventId: string; type: 'MOCK_EXAM_UPSERT'; payload: MockExamSyncPayload }
+  | { eventId: string; type: 'SCHEDULE_CONFIG_UPSERT'; payload: ScheduleConfigSyncPayload }
+  | { eventId: string; type: 'SCHEDULE_STATE_UPSERT'; payload: ScheduleStateSyncPayload };
 
 export interface SyncPushRequest {
   studentId: string;
@@ -106,6 +141,8 @@ export interface SyncPullResponse {
   reviewStates: FsrsReviewStateSyncPayload[];
   bookmarks: BookmarkSyncPayload[];
   mockExams: MockExamSyncPayload[];
+  scheduleConfig?: ScheduleConfigSyncPayload | null;
+  theoryCompletions?: TheoryCompletionSyncPayload[];
 }
 
 export interface SyncBootstrapRequest {
@@ -116,4 +153,6 @@ export interface SyncBootstrapRequest {
   reviewLogs?: FsrsReviewLogSyncPayload[];
   bookmarks: BookmarkSyncPayload[];
   mockExams: MockExamSyncPayload[];
+  scheduleConfig?: ScheduleConfigSyncPayload | null;
+  theoryCompletions?: TheoryCompletionSyncPayload[];
 }
