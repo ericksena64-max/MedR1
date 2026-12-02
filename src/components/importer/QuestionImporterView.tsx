@@ -1,8 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Upload,
-  FileText,
-  Sparkles,
   CheckCircle2,
   AlertCircle,
   Download,
@@ -13,8 +11,6 @@ import {
   BarChart3,
   Database,
   FileSpreadsheet,
-  Loader2,
-  X,
 } from 'lucide-react';
 import type {
   AlternativeLetter,
@@ -33,7 +29,6 @@ import {
 import { PARETO_MIN_QUESTIONS } from '../../lib/paretoCalculator';
 import { Button } from '../ui/Button';
 import { Select } from '../ui/Select';
-import { Switch } from '../ui/Switch';
 import { ClinicalMarkdown } from '../ui/ClinicalMarkdown';
 import { VirtualList } from '../ui/VirtualList';
 import { cn } from '../../lib/utils';
@@ -48,38 +43,15 @@ interface QuestionImporterViewProps {
   onGoToPerformance: () => void;
 }
 
-type ImporterSubTab = 'pdf_ia' | 'lote_estruturado' | 'gerenciar';
+type ImporterSubTab = 'lote_estruturado' | 'gerenciar';
 
 const UEPA_YEARS = [2025, 2024, 2023, 2022, 2021, 2020];
-
-const RANGE_PRESETS: Array<{ label: string; from: number; to: number }> = [
-  { label: '1–15', from: 1, to: 15 },
-  { label: '16–30', from: 16, to: 30 },
-  { label: '31–45', from: 31, to: 45 },
-  { label: '46–60', from: 46, to: 60 },
-  { label: '61–75', from: 61, to: 75 },
-  { label: '76–90', from: 76, to: 90 },
-  { label: '91–100', from: 91, to: 100 },
-];
 
 const EXAM_TYPE_OPTIONS: Array<{ value: ExamType; label: string }> = [
   { value: 'Acesso Direto', label: 'Acesso Direto' },
   { value: 'R+', label: 'R+ (Especialidades)' },
   { value: 'Revalida', label: 'Revalida' },
 ];
-
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = typeof reader.result === 'string' ? reader.result : '';
-      const commaIdx = result.indexOf(',');
-      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
-    };
-    reader.onerror = () => reject(new Error('Falha ao ler o arquivo selecionado.'));
-    reader.readAsDataURL(file);
-  });
-}
 
 function fileToText(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -99,7 +71,7 @@ export function QuestionImporterView({
   onOpenExamInBank,
   onGoToPerformance,
 }: QuestionImporterViewProps) {
-  const [subTab, setSubTab] = useState<ImporterSubTab>('pdf_ia');
+  const [subTab, setSubTab] = useState<ImporterSubTab>('lote_estruturado');
 
   // Exam metadata (pre-configured for UEPA, editable for any Brazilian residency exam)
   const [instituicao, setInstituicao] = useState('UEPA');
@@ -109,29 +81,13 @@ export function QuestionImporterView({
   const [ano, setAno] = useState<number>(2025);
   const [tipoProva, setTipoProva] = useState<ExamType>('Acesso Direto');
 
-  // Mode 1: PDF / Text + Answer Key
-  const [examPdfFile, setExamPdfFile] = useState<File | null>(null);
-  const [answerKeyFile, setAnswerKeyFile] = useState<File | null>(null);
-  const [examText, setExamText] = useState('');
-  const [answerKeyText, setAnswerKeyText] = useState('');
-  const [rangeFrom, setRangeFrom] = useState(1);
-  const [rangeTo, setRangeTo] = useState(15);
-  const [generateComments, setGenerateComments] = useState(true);
-
-  // Mode 2: Bulk JSON/JSONL/CSV
+  // Bulk JSON/JSONL/CSV
   const [structuredFileName, setStructuredFileName] = useState('');
   const [parsedStructured, setParsedStructured] = useState<RawStructuredQuestion[]>([]);
   const [structuredErrors, setStructuredErrors] = useState<string[]>([]);
-  const [batchProgress, setBatchProgress] = useState<{
-    current: number;
-    total: number;
-  } | null>(null);
-  const cancelBatchRef = useRef(false);
 
-  // Shared Processing & Staging Queue
-  const [isProcessing, setIsProcessing] = useState(false);
+  // Shared Staging Queue
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [warnings, setWarnings] = useState<string[]>([]);
   const [stagedQuestions, setStagedQuestions] = useState<MedicalQuestion[]>([]);
   const [expandedStagedIds, setExpandedStagedIds] = useState<Set<string>>(new Set());
   const [saveSuccess, setSaveSuccess] = useState<{
@@ -190,6 +146,13 @@ export function QuestionImporterView({
     });
   }, [importedQuestions]);
 
+  const completeCommentaryCount = useMemo(
+    () => parsedStructured.filter((item) => item.hasCompleteCommentary).length,
+    [parsedStructured]
+  );
+
+  const incompleteCommentaryCount = parsedStructured.length - completeCommentaryCount;
+
   const applyUepaPreset = (targetYear: number) => {
     setInstituicao('UEPA');
     setBanca('UEPA');
@@ -199,100 +162,9 @@ export function QuestionImporterView({
     setTipoProva('Acesso Direto');
   };
 
-  const handleExtractFromPdfOrText = async () => {
-    setErrorMessage(null);
-    setWarnings([]);
-    setSaveSuccess(null);
-
-    if (!examPdfFile && !examText.trim()) {
-      setErrorMessage(
-        'Selecione o PDF da prova (ex.: UEPA 2025) ou cole o texto das questões antes de processar.'
-      );
-      return;
-    }
-
-    if (examPdfFile && examPdfFile.size > 18 * 1024 * 1024) {
-      setErrorMessage('O PDF da prova ultrapassa 18 MB. Comprima o arquivo ou divida por caderno.');
-      return;
-    }
-
-    setIsProcessing(true);
-    try {
-      const payload: Record<string, unknown> = {
-        instituicao: instituicao.trim() || 'UEPA',
-        banca: banca.trim() || instituicao.trim() || 'UEPA',
-        estado: estado.trim() || 'PA',
-        regiao,
-        ano,
-        tipoProva,
-        questionRange: {
-          from: Math.max(1, rangeFrom),
-          to: Math.max(rangeFrom, rangeTo),
-        },
-        generateComments,
-      };
-
-      if (examPdfFile) {
-        payload.examPdfBase64 = await fileToBase64(examPdfFile);
-        payload.examPdfMimeType = 'application/pdf';
-      }
-      if (examText.trim()) {
-        payload.examText = examText.trim();
-      }
-
-      if (answerKeyFile) {
-        if (answerKeyFile.type === 'application/pdf' || answerKeyFile.name.toLowerCase().endsWith('.pdf')) {
-          payload.answerKeyPdfBase64 = await fileToBase64(answerKeyFile);
-        } else {
-          const fileTxt = await fileToText(answerKeyFile);
-          payload.answerKeyText = [answerKeyText.trim(), fileTxt.trim()]
-            .filter(Boolean)
-            .join('\n');
-        }
-      } else if (answerKeyText.trim()) {
-        payload.answerKeyText = answerKeyText.trim();
-      }
-
-      const res = await fetch('/api/import/extract-exam', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = (await res.json().catch(() => ({}))) as {
-        questions?: MedicalQuestion[];
-        warnings?: string[];
-        error?: string;
-      };
-
-      if (!res.ok) {
-        throw new Error(data.error || `Falha no servidor (HTTP ${res.status}).`);
-      }
-
-      const extracted = Array.isArray(data.questions) ? data.questions : [];
-      if (extracted.length === 0) {
-        setErrorMessage(
-          'Nenhuma questão foi identificada nesse intervalo. Verifique se os números (De/Até) correspondem ao PDF enviado.'
-        );
-      } else {
-        setStagedQuestions((prev) => [...extracted, ...prev]);
-        setExpandedStagedIds(new Set([extracted[0].id]));
-      }
-
-      if (Array.isArray(data.warnings) && data.warnings.length > 0) {
-        setWarnings(data.warnings);
-      }
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error ? err.message : 'Erro inesperado ao processar o arquivo.'
-      );
-    } finally {
-      setIsProcessing(false);
-    }
-  };
-
   const handleStructuredFileChange = async (file: File | null) => {
     setErrorMessage(null);
+    setSaveSuccess(null);
     setStructuredErrors([]);
     setParsedStructured([]);
     setStructuredFileName('');
@@ -314,86 +186,10 @@ export function QuestionImporterView({
     }
   };
 
-  const handleEnrichStructuredWithAi = async () => {
+  const handleStageStructuredQuestions = () => {
     if (parsedStructured.length === 0) return;
     setErrorMessage(null);
-    setWarnings([]);
     setSaveSuccess(null);
-    setIsProcessing(true);
-    cancelBatchRef.current = false;
-
-    const BATCH_SIZE = 5;
-    const total = parsedStructured.length;
-    const enrichedAll: MedicalQuestion[] = [];
-    const collectedWarnings: string[] = [];
-
-    try {
-      for (let offset = 0; offset < total; offset += BATCH_SIZE) {
-        if (cancelBatchRef.current) break;
-        const slice = parsedStructured.slice(offset, offset + BATCH_SIZE);
-        setBatchProgress({
-          current: Math.min(offset + slice.length, total),
-          total,
-        });
-
-        const res = await fetch('/api/import/enrich-batch', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            questions: slice,
-            instituicao: slice[0]?.instituicao || instituicao,
-            banca: slice[0]?.banca || banca,
-            estado: slice[0]?.estado || estado,
-            regiao: slice[0]?.regiao || regiao,
-            ano: slice[0]?.ano || ano,
-            tipoProva: slice[0]?.tipoProva || tipoProva,
-          }),
-        });
-
-        const data = (await res.json().catch(() => ({}))) as {
-          questions?: MedicalQuestion[];
-          warnings?: string[];
-          error?: string;
-        };
-
-        if (!res.ok) {
-          throw new Error(
-            data.error || `Erro ao processar lote ${offset + 1}–${offset + slice.length}.`
-          );
-        }
-
-        if (Array.isArray(data.questions)) {
-          enrichedAll.push(...data.questions);
-        }
-        if (Array.isArray(data.warnings)) {
-          collectedWarnings.push(...data.warnings);
-        }
-      }
-
-      if (enrichedAll.length > 0) {
-        setStagedQuestions((prev) => [...enrichedAll, ...prev]);
-        setExpandedStagedIds(new Set([enrichedAll[0].id]));
-      }
-      if (collectedWarnings.length > 0) {
-        setWarnings(collectedWarnings);
-      }
-    } catch (err) {
-      if (enrichedAll.length > 0) {
-        setStagedQuestions((prev) => [...enrichedAll, ...prev]);
-      }
-      setErrorMessage(
-        err instanceof Error
-          ? `${err.message}${enrichedAll.length > 0 ? ` (${enrichedAll.length} questões anteriores já estão na fila de revisão abaixo.)` : ''}`
-          : 'Erro ao enriquecer o lote com IA.'
-      );
-    } finally {
-      setIsProcessing(false);
-      setBatchProgress(null);
-    }
-  };
-
-  const handleStageStructuredWithoutAi = () => {
-    if (parsedStructured.length === 0) return;
     const converted = parsedStructured.map((raw) =>
       convertRawToMedR1Question(raw, {
         instituicao: instituicao.trim() || 'UEPA',
@@ -517,7 +313,7 @@ export function QuestionImporterView({
             {importedBatches.length}
           </p>
           <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-            Prontas para estudo e exportação SQL
+            Prontas para estudo e exportação JSONL
           </p>
         </div>
       </section>
@@ -528,10 +324,10 @@ export function QuestionImporterView({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
-              Importador &amp; Classificador IA de Provas
+              Importador de Provas em Lote
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Extraia questões de PDFs da UEPA (ou lotes JSONL/CSV), classifique em Grande Área/Tema/Subtema e gere comentários completos no padrão MedR1.
+              Importe arquivos JSONL, JSON ou CSV já classificados e comentados localmente no navegador, sem depender de API externa.
             </p>
           </div>
 
@@ -542,8 +338,7 @@ export function QuestionImporterView({
           >
             {(
               [
-                { id: 'pdf_ia', label: 'PDF / Texto + Gabarito', icon: FileText },
-                { id: 'lote_estruturado', label: 'Lote JSON / CSV', icon: FileSpreadsheet },
+                { id: 'lote_estruturado', label: 'Lote JSONL / JSON / CSV', icon: FileSpreadsheet },
                 {
                   id: 'gerenciar',
                   label: `Banco Importado (${importedQuestions.length})`,
@@ -575,12 +370,12 @@ export function QuestionImporterView({
           </div>
         </div>
 
-        {/* Shared Exam Metadata Header (for PDF & Structured tabs) */}
+        {/* Shared Exam Metadata Header */}
         {subTab !== 'gerenciar' && (
           <div className="border-b border-slate-100 bg-slate-50/60 px-5 py-4 dark:border-slate-800/80 dark:bg-slate-950/40 space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                Metadados da Prova (atalho UEPA últimos 6 anos):
+                Metadados padrão da prova (caso ausentes no arquivo):
               </span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {UEPA_YEARS.map((yr) => {
@@ -694,237 +489,16 @@ export function QuestionImporterView({
           </div>
         )}
 
-        {/* SUB-TAB 1: PDF / TEXT + ANSWER KEY */}
-        {subTab === 'pdf_ia' && (
-          <div className="p-5 sm:p-6 space-y-5">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* Upload Exam PDF */}
-              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-4 dark:border-slate-700 dark:bg-slate-950/40 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      1. PDF da Prova ({instituicao} {ano})
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Envie o caderno oficial em PDF (até 18 MB). A IA lê o PDF nativamente.
-                    </p>
-                  </div>
-                  <Upload className="h-4 w-4 text-sky-600 dark:text-sky-400 shrink-0 mt-0.5" />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
-                    <FileText className="h-3.5 w-3.5 text-sky-600 dark:text-sky-400" />
-                    <span>{examPdfFile ? 'Trocar PDF da Prova' : 'Selecionar PDF da Prova'}</span>
-                    <input
-                      type="file"
-                      accept="application/pdf,.pdf"
-                      className="sr-only"
-                      onChange={(e) => setExamPdfFile(e.target.files?.[0] ?? null)}
-                    />
-                  </label>
-                  {examPdfFile && (
-                    <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-                      <span className="truncate max-w-[200px]">{examPdfFile.name}</span>
-                      <span className="font-mono text-[11px] text-slate-400">
-                        ({(examPdfFile.size / (1024 * 1024)).toFixed(1)} MB)
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setExamPdfFile(null)}
-                        aria-label="Remover PDF da prova"
-                        className="text-slate-400 hover:text-red-500 cursor-pointer"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <label
-                    htmlFor="imp-exam-text"
-                    className="text-[11px] font-medium text-slate-500 dark:text-slate-400"
-                  >
-                    Ou cole o texto das questões (opcional se enviou PDF):
-                  </label>
-                  <textarea
-                    id="imp-exam-text"
-                    rows={4}
-                    value={examText}
-                    onChange={(e) => setExamText(e.target.value)}
-                    placeholder="Cole aqui enunciados e alternativas A–E caso prefira importar sem PDF..."
-                    className="w-full rounded-lg border border-slate-200 bg-white p-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                  />
-                </div>
-              </div>
-
-              {/* Upload Answer Key PDF / Text */}
-              <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-4 dark:border-slate-700 dark:bg-slate-950/40 space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                      2. Gabarito Oficial (PDF, TXT ou colado)
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      A IA cruza cada número de questão com o gabarito definitivo e marca anuladas.
-                    </p>
-                  </div>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <label className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
-                    <Upload className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>
-                      {answerKeyFile ? 'Trocar arquivo do Gabarito' : 'Anexar Gabarito (PDF/TXT)'}
-                    </span>
-                    <input
-                      type="file"
-                      accept="application/pdf,.pdf,.txt,.csv"
-                      className="sr-only"
-                      onChange={(e) => setAnswerKeyFile(e.target.files?.[0] ?? null)}
-                    />
-                  </label>
-                  {answerKeyFile && (
-                    <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-                      <span className="truncate max-w-[200px]">{answerKeyFile.name}</span>
-                      <button
-                        type="button"
-                        onClick={() => setAnswerKeyFile(null)}
-                        aria-label="Remover arquivo de gabarito"
-                        className="text-slate-400 hover:text-red-500 cursor-pointer"
-                      >
-                        <X className="h-3.5 w-3.5" />
-                      </button>
-                    </span>
-                  )}
-                </div>
-
-                <div className="space-y-1">
-                  <label
-                    htmlFor="imp-answer-text"
-                    className="text-[11px] font-medium text-slate-500 dark:text-slate-400"
-                  >
-                    Ou cole o gabarito aqui (ex.: 1-A, 2-C, 3-ANULADA, 4-E...):
-                  </label>
-                  <textarea
-                    id="imp-answer-text"
-                    rows={4}
-                    value={answerKeyText}
-                    onChange={(e) => setAnswerKeyText(e.target.value)}
-                    placeholder="Ex.: 01-A  02-D  03-B  04-C  05-E  06-ANULADA..."
-                    className="w-full rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-xs text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Range Selector (Crucial for 100-question residency exams) + Action Bar */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50 space-y-3">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                <div className="space-y-1">
-                  <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                    Bloco de Questões por Chamada (recomendado: 10 a 15 questões por bloco para comentários profundos)
-                  </p>
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {RANGE_PRESETS.map((preset) => {
-                      const active = rangeFrom === preset.from && rangeTo === preset.to;
-                      return (
-                        <button
-                          key={preset.label}
-                          type="button"
-                          onClick={() => {
-                            setRangeFrom(preset.from);
-                            setRangeTo(preset.to);
-                          }}
-                          className={cn(
-                            'rounded-md px-2 py-1 font-mono text-[11px] font-semibold transition-colors cursor-pointer tabular-nums',
-                            active
-                              ? 'bg-slate-900 text-white dark:bg-sky-500 dark:text-slate-950'
-                              : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300'
-                          )}
-                        >
-                          Q{preset.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <label className="text-xs text-slate-500 dark:text-slate-400" htmlFor="imp-range-from">
-                    De
-                  </label>
-                  <input
-                    id="imp-range-from"
-                    type="number"
-                    min={1}
-                    max={200}
-                    value={rangeFrom}
-                    onChange={(e) => setRangeFrom(Math.max(1, Number(e.target.value) || 1))}
-                    className="h-8 w-16 rounded-lg border border-slate-200 bg-white px-2 text-center font-mono text-xs tabular-nums dark:border-slate-700 dark:bg-slate-900"
-                  />
-                  <label className="text-xs text-slate-500 dark:text-slate-400" htmlFor="imp-range-to">
-                    até
-                  </label>
-                  <input
-                    id="imp-range-to"
-                    type="number"
-                    min={1}
-                    max={200}
-                    value={rangeTo}
-                    onChange={(e) =>
-                      setRangeTo(Math.max(rangeFrom, Math.min(rangeFrom + 29, Number(e.target.value) || rangeFrom)))
-                    }
-                    className="h-8 w-16 rounded-lg border border-slate-200 bg-white px-2 text-center font-mono text-xs tabular-nums dark:border-slate-700 dark:bg-slate-900"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200/80 dark:border-slate-800">
-                <Switch
-                  id="toggle-ai-comments"
-                  checked={generateComments}
-                  onCheckedChange={setGenerateComments}
-                  label="Gerar comentário completo + alternativa por alternativa + referências com IA"
-                />
-
-                <Button
-                  type="button"
-                  variant="primary"
-                  size="md"
-                  disabled={isProcessing}
-                  onClick={handleExtractFromPdfOrText}
-                  className="shrink-0"
-                >
-                  {isProcessing ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Extraindo Q{rangeFrom}–Q{rangeTo} com IA...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="h-4 w-4" />
-                      <span>Extrair, Classificar e Comentar (Q{rangeFrom}–Q{rangeTo})</span>
-                    </>
-                  )}
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* SUB-TAB 2: STRUCTURED BULK JSON / JSONL / CSV */}
+        {/* SUB-TAB 1: STRUCTURED BULK JSON / JSONL / CSV */}
         {subTab === 'lote_estruturado' && (
           <div className="p-5 sm:p-6 space-y-5">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/40">
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                  Formato Recomendado para Escala Comercial (80k–100k questões): JSONL / JSON / CSV
+                  Importação 100% local de lotes já comentados (JSONL / JSON / CSV)
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Baixe o modelo pronto no padrão UEPA, preencha enunciados + alternativas + gabarito e deixe a IA classificar Grande Área, Tema, Subtema e redigir os comentários automaticamente.
+                  Carregue lotes com taxonomia canônica, comentário geral, justificativas por alternativa (A–E), análise da banca e mapa de distratores prontos no ato da inserção.
                 </p>
               </div>
 
@@ -936,7 +510,7 @@ export function QuestionImporterView({
                   onClick={() => downloadImportTemplate('json')}
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>Modelo JSON (UEPA)</span>
+                  <span>Modelo JSON</span>
                 </Button>
                 <Button
                   type="button"
@@ -945,7 +519,7 @@ export function QuestionImporterView({
                   onClick={() => downloadImportTemplate('csv')}
                 >
                   <Download className="h-3.5 w-3.5" />
-                  <span>Modelo CSV (Planilha)</span>
+                  <span>Modelo CSV</span>
                 </Button>
               </div>
             </div>
@@ -960,7 +534,7 @@ export function QuestionImporterView({
                     : 'Selecione um arquivo .json, .jsonl ou .csv'}
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Aceita questões cruas (somente enunciado + alternativas + gabarito) ou já comentadas.
+                  Suporta o padrão completo do MedR1 (JSONL de `data/provas/`, JSON ou planilha CSV).
                 </p>
               </div>
 
@@ -996,79 +570,35 @@ export function QuestionImporterView({
                       {parsedStructured.length === 1 ? 'questão lida' : 'questões lidas'} do arquivo
                     </p>
                     <p className="text-slate-500 dark:text-slate-400">
-                      <span className="font-mono tabular-nums">
-                        {parsedStructured.filter((i) => i.needsAiEnrichment).length}
+                      <span className="font-mono tabular-nums text-emerald-700 dark:text-emerald-400 font-semibold">
+                        {completeCommentaryCount}
                       </span>{' '}
-                      precisam de classificação e/ou comentário completo da IA.
+                      com comentário completo e taxonomia ·{' '}
+                      <span className="font-mono tabular-nums">
+                        {incompleteCommentaryCount}
+                      </span>{' '}
+                      para preenchimento/revisão manual na fila abaixo.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <Button
                       type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled={isProcessing}
-                      onClick={handleStageStructuredWithoutAi}
-                    >
-                      <span>Revisar sem chamar IA</span>
-                    </Button>
-                    <Button
-                      type="button"
                       variant="primary"
                       size="sm"
-                      disabled={isProcessing}
-                      onClick={handleEnrichStructuredWithAi}
+                      onClick={handleStageStructuredQuestions}
                     >
-                      {isProcessing ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          <span>
-                            Processando {batchProgress?.current ?? 0}/{batchProgress?.total ?? parsedStructured.length}...
-                          </span>
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles className="h-3.5 w-3.5" />
-                          <span>Classificar e Comentar Lote com IA</span>
-                        </>
-                      )}
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span>Carregar na Fila de Revisão</span>
                     </Button>
                   </div>
                 </div>
-
-                {batchProgress && (
-                  <div className="space-y-1.5 pt-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono tabular-nums text-slate-500 dark:text-slate-400">
-                      <span>
-                        Enriquecendo lote com IA ({batchProgress.current} de {batchProgress.total})
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          cancelBatchRef.current = true;
-                        }}
-                        className="font-sans text-red-600 hover:underline cursor-pointer"
-                      >
-                        Interromper após este lote
-                      </button>
-                    </div>
-                    <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                      <div
-                        className="h-full bg-sky-600 dark:bg-sky-400 transition-all duration-300"
-                        style={{
-                          width: `${Math.round((batchProgress.current / batchProgress.total) * 100)}%`,
-                        }}
-                      />
-                    </div>
-                  </div>
-                )}
               </div>
             )}
           </div>
         )}
 
-        {/* SUB-TAB 3: MANAGE IMPORTED BANK & EXPORT */}
+        {/* SUB-TAB 2: MANAGE IMPORTED BANK & EXPORT */}
         {subTab === 'gerenciar' && (
           <div className="p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1138,7 +668,7 @@ export function QuestionImporterView({
                   Nenhuma prova importada ainda
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-                  Comece enviando o PDF de uma prova da UEPA (2020–2025) na aba &ldquo;PDF / Texto + Gabarito&rdquo; ou importe um arquivo estruturado em JSON/CSV.
+                  Comece selecionando um arquivo JSONL, JSON ou CSV na aba &ldquo;Lote JSONL / JSON / CSV&rdquo;.
                 </p>
               </div>
             ) : (
@@ -1208,7 +738,7 @@ export function QuestionImporterView({
         )}
       </section>
 
-      {/* Error / Warning / Save Success Banners */}
+      {/* Error / Save Success Banners */}
       {errorMessage && (
         <div
           role="alert"
@@ -1216,17 +746,6 @@ export function QuestionImporterView({
         >
           <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
           <p className="leading-relaxed">{errorMessage}</p>
-        </div>
-      )}
-
-      {warnings.length > 0 && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/25 dark:text-amber-300 space-y-1">
-          <p className="font-semibold">Observações da extração IA:</p>
-          <ul className="list-disc pl-4 space-y-0.5">
-            {warnings.map((w, idx) => (
-              <li key={idx}>{w}</li>
-            ))}
-          </ul>
         </div>
       )}
 
@@ -1272,7 +791,7 @@ export function QuestionImporterView({
       {/* PRE-IMPORT REVIEW & EDITING QUEUE */}
       {stagedQuestions.length > 0 && (
         <section
-          aria-label="Fila de revisão de questões processadas pela IA"
+          aria-label="Fila de revisão de questões importadas"
           className="rounded-xl border border-sky-200 bg-white dark:border-sky-900/60 dark:bg-slate-900 overflow-hidden"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 bg-sky-50/50 px-5 py-4 dark:border-slate-800 dark:bg-sky-950/25">
@@ -1282,7 +801,7 @@ export function QuestionImporterView({
                 {stagedQuestions.length === 1 ? 'questão pronta' : 'questões prontas'})
               </h3>
               <p className="text-xs text-slate-600 dark:text-slate-400">
-                Confira ou ajuste Grande Área, Tema, Subtema e Gabarito antes de salvar no banco principal.
+                Confira ou ajuste Grande Área, Tema, Subtema, Gabarito e Comentário antes de salvar no banco principal.
               </p>
             </div>
 
@@ -1458,7 +977,7 @@ export function QuestionImporterView({
                         </p>
                       </div>
 
-                      {/* Alternatives + AI Commentaries */}
+                      {/* Alternatives + Commentaries */}
                       <div className="space-y-2">
                         <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                           Alternativas e Comentários Individuais

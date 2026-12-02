@@ -298,20 +298,31 @@ def validate_alternative_order(alternativas: object, anulada: bool = False) -> L
 def check_gabarito_consistency(
     gabarito: Optional[str],
     anulada: bool,
-    alternativas: Dict[str, str],
+    alternativas: object,
     explicacoes: Dict[str, str],
 ) -> List[str]:
     issues: List[str] = []
     issues.extend(validate_alternative_order(alternativas, anulada=anulada))
     if anulada:
         return issues
+    if isinstance(alternativas, list):
+        alt_map: Dict[str, str] = {
+            str(a.get("letter") or "").strip().upper(): str(a.get("text") or "")
+            for a in alternativas
+            if isinstance(a, dict) and str(a.get("letter") or "").strip()
+        }
+    elif isinstance(alternativas, dict):
+        alt_map = {str(k).strip().upper(): str(v) for k, v in alternativas.items()}
+    else:
+        alt_map = {}
+
     if not gabarito:
         issues.append("SEM_GABARITO_OFICIAL")
         return issues
-    if gabarito not in alternativas:
+    if gabarito not in alt_map:
         issues.append(f"GABARITO_FORA_DAS_ALTERNATIVAS({gabarito})")
 
-    missing_exp = [k for k in alternativas.keys() if not (explicacoes.get(k) or "").strip()]
+    missing_exp = [k for k in alt_map.keys() if not (explicacoes.get(k) or "").strip()]
     if missing_exp:
         issues.append(f"EXPLICACAO_AUSENTE({','.join(sorted(missing_exp))})")
 

@@ -117,9 +117,9 @@ export function Sidebar({
     },
     {
       id: 'importar',
-      label: 'Importar Provas IA',
+      label: 'Importar Provas',
       icon: UploadCloud,
-      meta: importedQuestionsCount > 0 ? `+${importedQuestionsCount}` : 'PDF/CSV',
+      meta: importedQuestionsCount > 0 ? `+${importedQuestionsCount}` : 'JSONL/CSV',
       highlightMeta: importedQuestionsCount > 0,
       secondary: true,
     },

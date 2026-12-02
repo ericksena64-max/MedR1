@@ -160,20 +160,20 @@ const ARENA_SAMPLE: MedicalQuestion[] = [
 ];
 
 describe('computeArenaBoardMetrics', () => {
-  it('covers the 1,156 official questions, including all 49 IEPPA questions', async () => {
+  it('covers the 1,456 official questions, including UEPA 2021, ENARE 2020-2021, ENARE 2021-2022, and IEPPA 2026', async () => {
     const questions = (await Promise.all(OFFICIAL_EXAM_CATALOG.map((exam) => exam.loader()))).flat();
     const metrics = computeArenaBoardMetrics(questions, {});
     expect(metrics.map(({ label, totalQuestions }) => [label, totalQuestions])).toEqual([
-      ['UEPA', 500],
-      ['ENARE / ENAMED', 187],
+      ['UEPA', 600],
+      ['ENARE / ENAMED', 387],
       ['IEPPA', 49],
       ['USP-SP / USP-RP', 220],
       ['UNIFESP / SUS-SP', 200],
     ]);
     expect(computeArenaBankSummary(metrics)).toMatchObject({
-      totalQuestions: 1156,
+      totalQuestions: 1456,
       totalBoards: 5,
-      totalEditions: 12,
+      totalEditions: 15,
     });
     expect(metrics.find((board) => board.id === 'usp')?.subtitle).toBe('2023 • 2 edições');
 

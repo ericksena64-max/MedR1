@@ -1473,9 +1473,6 @@ export default function App() {
                           store.setShuffleAlternatives((prev) => !prev)
                         }
                         shuffleSeed={shuffleSessionSeed}
-                        onGenerateAiCommentary={
-                          store.generateAiCommentaryForQuestion
-                        }
                       />
                       </Suspense>
                     </>
@@ -1648,7 +1645,7 @@ export default function App() {
                 </Suspense>
               )}
 
-              {/* TAB 6: IMPORTADOR IA DE PROVAS (UEPA 6 ANOS + ESCALA COMERCIAL) */}
+              {/* TAB 6: IMPORTADOR DE PROVAS EM LOTE (JSONL / JSON / CSV) */}
               {activeTab === 'importar' && (
                 <Suspense fallback={<ViewLoadingFallback label="Carregando importador de provas..." />}>
                   <QuestionImporterView

@@ -67,8 +67,8 @@ export function resolveTopBarContext(
       };
     case 'importar':
       return {
-        section: 'Importador IA de Provas',
-        detail: 'Extração PDF/Lote · Classificação & Comentários MedR1',
+        section: 'Importador de Provas',
+        detail: 'Lotes JSONL/JSON/CSV · Classificação & Comentários MedR1',
         activePrimaryId: null,
       };
   }

@@ -16,7 +16,6 @@ import { resolveAuthorizedStudentId } from './auth.ts';
 import type { SyncBootstrapRequest, SyncOutboxEvent } from '../src/types/sync.ts';
 
 export interface RegisterCoreRoutesOptions {
-  modelId: string;
   requireOptionalApiToken: RequestHandler;
   requireSyncSession: RequestHandler;
   resolveDbHealth: () => Promise<DatabaseHealthStatus>;
@@ -33,7 +32,6 @@ export function registerCoreRoutes(
   options: RegisterCoreRoutesOptions
 ): void {
   const {
-    modelId,
     requireOptionalApiToken,
     requireSyncSession,
     resolveDbHealth,
@@ -43,7 +41,7 @@ export function registerCoreRoutes(
 
   app.get('/api/health', async (_req: Request, res: Response) => {
     const database = await resolveDbHealth();
-    res.json({ ok: true, model: modelId, database });
+    res.json({ ok: true, database });
   });
 
   app.post(

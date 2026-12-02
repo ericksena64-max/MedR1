@@ -17,7 +17,6 @@
     "assets:webp:dry": "node scripts/optimize_exam_images.mjs --dry-run"
   },
   "dependencies": {
-    "@google/genai": "^3.6.1",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-virtual": "^3.14.28",
     "@vitejs/plugin-react": "^6.1.1",

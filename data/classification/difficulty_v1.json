@@ -539,6 +539,1206 @@
     "taxaAcertoGlobal": 58.4,
     "version": "difficulty_v1"
   },
+  "q-enare-2020-2021-001": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-002": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-003": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-004": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-005": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-006": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-007": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-008": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-009": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-010": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-011": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-012": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-013": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-014": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-015": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-016": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-017": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-018": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-019": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-020": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-021": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-022": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-023": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-024": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-025": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-026": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-027": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-028": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-029": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-030": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-031": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-032": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-033": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-034": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-035": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-036": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-037": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-038": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-039": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-040": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-041": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-042": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-043": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-044": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-045": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-046": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-047": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-048": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-049": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-050": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-051": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-052": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-053": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-054": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-055": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-056": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-057": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-058": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-059": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-060": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-061": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-062": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-063": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-064": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-065": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-066": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-067": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-068": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-069": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-070": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-071": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-072": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-073": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-074": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-075": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-076": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-077": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-078": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-079": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-080": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-081": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-082": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-083": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-084": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-085": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-086": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-087": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-088": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-089": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-090": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-091": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-092": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-093": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-094": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-095": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-096": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-097": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-098": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-099": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2020-2021-100": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-001": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-002": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-003": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-004": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-005": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-006": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-007": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-008": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-009": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-010": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-011": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-012": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-013": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-014": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-015": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-016": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-017": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-018": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-019": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-020": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-021": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-022": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-023": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-024": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-025": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-026": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-027": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-028": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-029": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-030": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-031": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-032": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-033": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-034": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-035": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-036": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-037": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-038": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-039": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-040": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-041": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-042": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-043": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-044": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-045": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-046": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-047": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-048": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-049": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-050": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-051": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-052": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-053": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-054": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-055": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-056": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-057": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-058": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-059": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-060": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-061": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-062": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-063": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-064": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-065": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-066": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-067": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-068": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-069": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-070": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-071": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-072": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-073": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-074": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-075": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-076": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-077": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-078": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-079": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-080": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-081": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-082": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-083": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-084": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-085": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-086": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-087": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-088": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-089": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-090": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-091": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-092": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-093": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-094": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-095": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-096": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-097": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-098": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-099": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-enare-2021-2022-100": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
   "q-enare-2024-001": {
     "difficulty": "Difícil",
     "taxaAcertoBase": 36.8,
@@ -2013,6 +3213,606 @@
     "difficulty": "Difícil",
     "taxaAcertoBase": 36.8,
     "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-001": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-002": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-003": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-004": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-005": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-006": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-007": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-008": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-009": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-010": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-011": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-012": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-013": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-014": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-015": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-016": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-017": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-018": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-019": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-020": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-021": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-022": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-023": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-024": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-025": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-026": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-027": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-028": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-029": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-030": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-031": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-032": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-033": {
+    "difficulty": "Anulada",
+    "taxaAcertoBase": 0.0,
+    "taxaAcertoGlobal": 0.0,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-034": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-035": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-036": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-037": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-038": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-039": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-040": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-041": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-042": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-043": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-044": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-045": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-046": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-047": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-048": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-049": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-050": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-051": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-052": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-053": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-054": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-055": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-056": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-057": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-058": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-059": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-060": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-061": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-062": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-063": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-064": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-065": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-066": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-067": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-068": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-069": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-070": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-071": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-072": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-073": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-074": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-075": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-076": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-077": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-078": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-079": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-080": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-081": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-082": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-083": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-084": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-085": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-086": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-087": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-088": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-089": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-090": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-091": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-092": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-093": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-094": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-095": {
+    "difficulty": "Difícil",
+    "taxaAcertoBase": 36.8,
+    "taxaAcertoGlobal": 36.8,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-096": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-097": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-098": {
+    "difficulty": "Fácil",
+    "taxaAcertoBase": 76.5,
+    "taxaAcertoGlobal": 76.5,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-099": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
+    "version": "difficulty_v1"
+  },
+  "q-uepa-2021-100": {
+    "difficulty": "Médio",
+    "taxaAcertoBase": 58.4,
+    "taxaAcertoGlobal": 58.4,
     "version": "difficulty_v1"
   },
   "q-uepa-2022-001": {

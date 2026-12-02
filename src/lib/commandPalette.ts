@@ -97,9 +97,9 @@ export function buildCommandPaletteItems(
     {
       id: 'nav-importar',
       group: 'Navegação',
-      label: 'Importar Provas IA',
-      subtitle: 'Extrair PDF/JSON/CSV para o banco',
-      keywords: 'importar pdf csv json ia prova',
+      label: 'Importar Provas',
+      subtitle: 'Importar lotes JSONL/JSON/CSV comentados para o banco',
+      keywords: 'importar jsonl json csv lote prova',
       action: { type: 'tab', tab: 'importar' },
     },
   ];

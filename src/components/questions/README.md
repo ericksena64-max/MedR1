@@ -4,7 +4,7 @@
 Componentes responsáveis pela resolução de questões, visualização de exames clínicos, filtragem do banco e controle de lotes/simulados. Projetado para reduzir deslocamento de cursor, manter leitura confortável em coluna estreita e prevenir submissões acidentais ou duplicadas.
 
 ## Interface
-- **Card de Questão (`QuestionCard.tsx`)**: `QuestionCard`, `SessionQuestionSummary` — renderiza enunciado, exames anexos (`ClinicalImageViewer`), alternativas (A–E) com ferramenta de riscar, justificativa/comentário pós-resposta em `ClinicalMarkdown`, geração sob demanda de comentário IA, criação/abertura de flashcard, comparativo (`StudentVsMedianBar`) e ações de estudo/navegação.
+- **Card de Questão (`QuestionCard.tsx`)**: `QuestionCard`, `SessionQuestionSummary` — renderiza enunciado, exames anexos (`ClinicalImageViewer`), alternativas (A–E) com ferramenta de riscar, justificativa/comentário pós-resposta em `ClinicalMarkdown`, criação/abertura de flashcard, comparativo (`StudentVsMedianBar`) e ações de estudo/navegação.
 - **Visualizador PACS / Lightbox (`ClinicalImageViewer.tsx`)**: `ClinicalImageViewer` — exibe imagens clínicas (radiografias, ECG, tomografias) com modal em tela cheia, zoom (`react-zoom-pan-pinch`, presets `1x–5x`), alto contraste, inversão de cores e fechamento isolado.
 - **Barra de Simulado / Lote (`SimuladoBar.tsx`)**: `SimuladoBar` — cronômetro (com opção de ocultar), pausa/retomada, mapa de questões, progresso do lote e botão `"Finalizar"` sempre acessível.
 - **Modal de Finalização de Lote (`BatchFinishModal.tsx`)**: `BatchFinishModal`, `buildBatchFinishSummary`, `BatchFinishSummary` — resumo condicional antes de encerrar um simulado/lote, alertando quando há questões não respondidas.
@@ -23,7 +23,7 @@ Componentes responsáveis pela resolução de questões, visualização de exame
   - `QuestionCard`: registra e remove listener `keydown` em `window` via `useEffect`.
   - `ClinicalImageViewer`: salva e restaura `document.body.style.overflow = 'hidden'`, define/remove `document.body.dataset.medr1ModalOpen = 'true'` e registra/remove `keydown` em `window` com `{ capture: true }`.
   - `BatchFinishModal`: define/remove `document.body.dataset.medr1ModalOpen = 'true'` e registra/remove listener `keydown` (`Escape`) em `window`.
-- **Mutação de estado da sessão via callbacks**: Respostas, favoritos, anotações/flags, geração de flashcards, comentários IA e finalização de lote são propagados por callbacks ao store principal (`useMedR1Store` / `App.tsx`).
+- **Mutação de estado da sessão via callbacks**: Respostas, favoritos, anotações/flags, criação de flashcards e finalização de lote são propagados por callbacks ao store principal (`useMedR1Store` / `App.tsx`).
 
 ## Verification
 - Run: `npm test`

@@ -25,7 +25,6 @@ import {
   Target,
   SlidersHorizontal,
   Sparkles,
-  Loader2,
   Shuffle,
 } from 'lucide-react';
 import type {
@@ -86,7 +85,6 @@ interface QuestionCardProps {
   shuffleAlternatives?: boolean;
   onToggleShuffleAlternatives?: () => void;
   shuffleSeed?: string;
-  onGenerateAiCommentary?: (question: MedicalQuestion) => Promise<MedicalQuestion>;
 }
 
 type CommentaryTab = 'alternativas' | 'referencias';
@@ -121,7 +119,6 @@ export function QuestionCard({
   shuffleAlternatives = false,
   onToggleShuffleAlternatives,
   shuffleSeed = 'default',
-  onGenerateAiCommentary,
 }: QuestionCardProps) {
   const [selectedPending, setSelectedPending] = useState<AlternativeLetter | null>(null);
   const [eliminated, setEliminated] = useState<AlternativeLetter[]>([]);
@@ -133,8 +130,6 @@ export function QuestionCard({
   const [commentTab, setCommentTab] = useState<CommentaryTab>('alternativas');
   const [showCommunityStats, setShowCommunityStats] = useState(false);
   const [showDistractorMap, setShowDistractorMap] = useState(false);
-  const [isGeneratingComment, setIsGeneratingComment] = useState(false);
-  const [commentError, setCommentError] = useState<string | null>(null);
 
   // Reset local interactive state when navigating to a new question
   useEffect(() => {
@@ -148,8 +143,6 @@ export function QuestionCard({
     setCommentTab('alternativas');
     setShowCommunityStats(false);
     setShowDistractorMap(false);
-    setIsGeneratingComment(false);
-    setCommentError(null);
   }, [question.id]);
 
   const isRevealed =
@@ -321,23 +314,6 @@ export function QuestionCard({
       : difficulty === 'Médio'
       ? 'Dificuldade: Moderada'
       : 'Dificuldade: Fácil';
-
-  const handleGenerateAiComment = async () => {
-    if (!onGenerateAiCommentary || isGeneratingComment) return;
-    setIsGeneratingComment(true);
-    setCommentError(null);
-    try {
-      await onGenerateAiCommentary(question);
-    } catch (err) {
-      setCommentError(
-        err instanceof Error
-          ? err.message
-          : 'Não foi possível gerar o comentário agora.'
-      );
-    } finally {
-      setIsGeneratingComment(false);
-    }
-  };
 
   return (
     <article
@@ -1407,45 +1383,6 @@ export function QuestionCard({
                     )}
                   </div>
                 )}
-                {(question.needsAiCommentary || !question.comentarioGeral) &&
-                  onGenerateAiCommentary && (
-                    <div className="rounded-xl border border-black/5 bg-white p-4 dark:border-white/[0.08] dark:bg-slate-900/70 space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <div className="space-y-0.5">
-                          <p className="text-xs font-medium text-[#1D1D1F] dark:text-slate-100">
-                            Comentário clínico sob demanda
-                          </p>
-                          <p className="text-xs text-[#86868B] dark:text-slate-400">
-                            Análise didática alinhada ao gabarito oficial desta questão.
-                          </p>
-                        </div>
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          onClick={handleGenerateAiComment}
-                          disabled={isGeneratingComment}
-                        >
-                          {isGeneratingComment ? (
-                            <>
-                              <Loader2 size={15} strokeWidth={1.5} className="animate-spin" />
-                              <span>Gerando comentário</span>
-                            </>
-                          ) : (
-                            <>
-                              <BookOpen size={15} strokeWidth={1.5} />
-                              <span>Gerar comentário</span>
-                            </>
-                          )}
-                        </Button>
-                      </div>
-                      {commentError && (
-                        <p className="text-xs font-medium text-[#D70015] dark:text-red-400">
-                          {commentError}
-                        </p>
-                      )}
-                    </div>
-                  )}
-
                 {question.comentarioGeral && (
                   <ClinicalMarkdown
                     content={question.comentarioGeral}

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   areAllOfficialExamsLoaded,
+  convertRawToMedR1Question,
   getAllBankQuestions,
   getLoadedOfficialExamIds,
   getMatchingOfficialExamIds,
@@ -12,6 +13,7 @@ import {
   loadOfficialCatalogQuestions,
   loadOfficialExam,
   loadOfficialExamsMatchingFilters,
+  parseStructuredImportFile,
   resetOfficialCatalogCacheForTests,
 } from './questionBankStore';
 import type { GrandeAreaId } from '../types/medical';
@@ -40,9 +42,12 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
       'enamed-2025',
       'enare-2024',
       'ieppa-2026',
+      'uepa-2021',
+      'enare-2020-2021',
+      'enare-2021-2022',
     ]);
-    expect(catalog.reduce((acc, e) => acc + e.questionCount, 0)).toBe(1156);
-    expect(getUnloadedOfficialCatalogEntries()).toHaveLength(12);
+    expect(catalog.reduce((acc, e) => acc + e.questionCount, 0)).toBe(1456);
+    expect(getUnloadedOfficialCatalogEntries()).toHaveLength(15);
   });
 
   it('seleciona apenas as provas compatíveis com os filtros ativos', () => {
@@ -54,8 +59,9 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
     expect(getMatchingOfficialExamIds({ examSearch: 'Q-UEPA24-0010' })).toEqual(['uepa-2024']);
     expect(getMatchingOfficialExamIds({ examSearch: 'UEPA 2023' })).toEqual(['uepa-2023']);
     expect(getMatchingOfficialExamIds({ examSearch: 'UEPA 2022' })).toEqual(['uepa-2022']);
+    expect(getMatchingOfficialExamIds({ examSearch: 'UEPA 2021' })).toEqual(['uepa-2021']);
     expect(getMatchingOfficialExamIds({ instituicao: 'USP-SP' })).toEqual(['usp-sp-2023']);
-    expect(getMatchingOfficialExamIds({ instituicao: 'ENARE' })).toEqual(['enare-2024']);
+    expect(getMatchingOfficialExamIds({ instituicao: 'ENARE' })).toEqual(['enare-2024', 'enare-2020-2021', 'enare-2021-2022']);
     expect(getMatchingOfficialExamIds({ instituicao: 'IEPPA' })).toEqual(['ieppa-2026']);
     expect(getMatchingOfficialExamIds({ instituicao: 'AMRIGS' })).toEqual([]);
     expect(getMatchingOfficialExamIds({ regiao: 'Sudeste' })).toEqual([
@@ -71,6 +77,7 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
       'uepa-2023',
       'uepa-2022',
       'ieppa-2026',
+      'uepa-2021',
     ]);
     expect(getMatchingOfficialExamIds({})).toEqual([
       'uepa-2026',
@@ -85,6 +92,9 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
       'enamed-2025',
       'enare-2024',
       'ieppa-2026',
+      'uepa-2021',
+      'enare-2020-2021',
+      'enare-2021-2022',
     ]);
   });
 
@@ -121,6 +131,9 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
       'enamed-2025',
       'enare-2024',
       'ieppa-2026',
+      'uepa-2021',
+      'enare-2020-2021',
+      'enare-2021-2022',
     ]);
     expect(getAllBankQuestions().length).toBeGreaterThan(100);
   });
@@ -139,7 +152,7 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
     expect(getLoadedOfficialExamIds()).toEqual(['uepa-2024']);
 
     const allCatalog = await loadOfficialCatalogQuestions();
-    expect(allCatalog).toHaveLength(1156);
+    expect(allCatalog).toHaveLength(1456);
     expect(areAllOfficialExamsLoaded()).toBe(true);
     expect(getUnloadedOfficialCatalogEntries()).toEqual([]);
 
@@ -173,5 +186,81 @@ describe('questionBankStore — code-splitting e carregamento sob demanda de pro
       }
       expect(computedAreas).toEqual(entry.areaCounts);
     }
+  });
+
+  it('importa lote JSON/JSONL já comentado preservando taxonomia, análise da banca e proteção de anuladas sem placeholders', () => {
+    const jsonl = [
+      JSON.stringify({
+        id: 'q-custom-uepa-2026-001',
+        numeroOriginal: 1,
+        grandeAreaId: 'clinica_medica',
+        tema: 'Cardiologia',
+        subtema: 'Hipertensão Arterial Sistêmica',
+        temaSlug: 'cm-cardio',
+        subtemaSlug: 'cm-cardio-hipertensao-arterial-sistemica',
+        tags: ['has', 'tratamento'],
+        taxonomyVersion: 'medr1_taxonomy_v1',
+        enunciado: 'Paciente de 62 anos com HAS e DRC estágio 3b albuminúrica. Qual a melhor classe inicial?',
+        alternativas: [
+          { letter: 'A', text: 'IECA ou BRA', explanation: 'Correta. Nefroproteção comprovada na DRC albuminúrica.' },
+          { letter: 'B', text: 'Betabloqueador isolado', explanation: 'Incorreta. Não é primeira linha sem indicação específica.' },
+        ],
+        gabaritoOficial: 'A',
+        anulada: false,
+        comentarioGeral: 'IECA ou BRA reduzem pressão intraglomerular e proteinúria.',
+        analiseBanca: {
+          conceitoCentral: 'Nefroproteção na HAS com DRC',
+          raciocinioChave: 'Albuminúria indica bloqueio do SRAA',
+          armadilhaBanca: 'Evitar duplo bloqueio IECA + BRA',
+        },
+        mapaDistratores: {
+          A: 'Não deveria entrar porque é o gabarito',
+          B: 'Não reduz proteinúria nem progressão de DRC como IECA/BRA',
+          Z: 'Letra inexistente',
+        },
+        referencias: ['SBC 2024'],
+      }),
+      JSON.stringify({
+        numeroOriginal: 2,
+        enunciado: 'Questão anulada no gabarito definitivo da banca.',
+        alternativas: [
+          { letter: 'A', text: 'Opção A' },
+          { letter: 'B', text: 'Opção B' },
+        ],
+        gabaritoOficial: 'A',
+        anulada: true,
+      }),
+    ].join('\n');
+
+    const parsed = parseStructuredImportFile('lote.jsonl', jsonl);
+    expect(parsed.errors).toEqual([]);
+    expect(parsed.items).toHaveLength(2);
+    expect(parsed.items[0].hasCompleteCommentary).toBe(true);
+    expect(parsed.items[1].hasCompleteCommentary).toBe(false);
+
+    const fallbackMeta = {
+      instituicao: 'UEPA',
+      banca: 'UEPA',
+      estado: 'PA',
+      regiao: 'Norte',
+      ano: 2026,
+      tipoProva: 'Acesso Direto' as const,
+    };
+
+    const q1 = convertRawToMedR1Question(parsed.items[0], fallbackMeta);
+    expect(q1.id).toBe('q-custom-uepa-2026-001');
+    expect(q1.subtemaSlug).toBe('cm-cardio-hipertensao-arterial-sistemica');
+    expect(q1.taxaAcertoBase).toBe(58.4);
+    expect(q1.taxaAcertoGlobal).toBe(58.4);
+    expect(q1.analiseBanca?.conceitoCentral).toBe('Nefroproteção na HAS com DRC');
+    expect(q1.mapaDistratores).toEqual({
+      B: 'Não reduz proteinúria nem progressão de DRC como IECA/BRA',
+    });
+
+    const q2 = convertRawToMedR1Question(parsed.items[1], fallbackMeta);
+    expect(q2.anulada).toBe(true);
+    expect(q2.taxaAcertoBase).toBe(0);
+    expect(q2.taxaAcertoGlobal).toBe(0);
+    expect(q2.comentarioGeral).toBe('');
   });
 });

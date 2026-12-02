@@ -1440,6 +1440,3205 @@
   "model": "gemini-3.6-flash",
   "confidence": "alta"
  },
+ "q-enare-2020-2021-001": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Distúrbios do Sódio",
+  "subtemaSlug": "cm-nefro-disturbios-do-sodio",
+  "tags": [
+   "hiponatremia-cronica",
+   "siadh",
+   "mielinolise-pontina",
+   "reposicao-de-potassio"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-002": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Hemoterapia, Transfusão Maciça e Reposição Volêmica",
+  "subtemaSlug": "cg-periop-hemoterapia-transfusao-macica-e-reposicao-volemica",
+  "tags": [
+   "choque-hemorragico",
+   "reposicao-volemica",
+   "sindrome-compartimental-abdominal",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-003": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Cicatrização de Feridas e Cirurgia Plástica Básica",
+  "subtemaSlug": "cg-periop-cicatrizacao-de-feridas-e-cirurgia-plastica-basica",
+  "tags": [
+   "cicatrizacao-de-feridas",
+   "fase-inflamatoria",
+   "quimiotaxia",
+   "fibroblastos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-004": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Complicações Pós-Operatórias e Infecção de Sítio Cirúrgico",
+  "subtemaSlug": "cg-periop-complicacoes-pos-operatorias-e-infeccao-de-sitio-cirurgico",
+  "tags": [
+   "antibioticoprofilaxia",
+   "cefazolina",
+   "histerectomia",
+   "infeccao-de-sitio-cirurgico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-005": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Cicatrização de Feridas e Cirurgia Plástica Básica",
+  "subtemaSlug": "cg-periop-cicatrizacao-de-feridas-e-cirurgia-plastica-basica",
+  "tags": [
+   "fios-cirurgicos",
+   "sutura",
+   "monocryl",
+   "tecnica-cirurgica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-006": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Anestesiologia Básica e Anestésicos Locais",
+  "subtemaSlug": "cg-periop-anestesiologia-basica-e-anestesicos-locais",
+  "tags": [
+   "hipertermia-maligna",
+   "anestesiologia",
+   "dantrolene",
+   "farmacogenetica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-007": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Trauma e ATLS",
+  "temaSlug": "cg-trauma",
+  "subtema": "Trauma Cranioencefálico e Raquimedular",
+  "subtemaSlug": "cg-trauma-trauma-cranioencefalico-e-raquimedular",
+  "tags": [
+   "escala-de-coma-de-glasgow",
+   "trauma-cranioencefalico",
+   "atls",
+   "exame-neurologico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-008": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Trauma e ATLS",
+  "temaSlug": "cg-trauma",
+  "subtema": "Trauma Abdominal e Pélvico",
+  "subtemaSlug": "cg-trauma-trauma-abdominal-e-pelvico",
+  "tags": [
+   "trauma-abdominal",
+   "trauma-duodenal",
+   "hiperamilasemia",
+   "aast"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-009": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Neoplasia de Esôfago e Distúrbios Motores",
+  "subtemaSlug": "cg-cad-neoplasia-de-esofago-e-disturbios-motores",
+  "tags": [
+   "anatomia-do-esofago",
+   "constricoes-esofagicas",
+   "cirurgia-do-aparelho-digestivo"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-010": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Neoplasia de Esôfago e Distúrbios Motores",
+  "subtemaSlug": "cg-cad-neoplasia-de-esofago-e-disturbios-motores",
+  "tags": [
+   "hernia-de-hiato",
+   "hernia-por-deslizamento",
+   "drge",
+   "refluxo-gastroesofagico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-011": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Hérnias e Parede Abdominal",
+  "temaSlug": "cg-hernias",
+  "subtema": "Hérnia Inguinal e Femoral",
+  "subtemaSlug": "cg-hernias-hernia-inguinal-e-femoral",
+  "tags": [
+   "canal-inguinal",
+   "anatomia-inguinal",
+   "hernia-inguinal",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-012": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Abdome Agudo",
+  "temaSlug": "cg-abdome",
+  "subtema": "Apendicite Aguda",
+  "subtemaSlug": "cg-abdome-apendicite-aguda",
+  "tags": [
+   "apendicite-aguda",
+   "sinal-de-rovsing",
+   "abdome-agudo",
+   "semiologia-cirurgica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-013": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Hemorragia Digestiva Alta",
+  "subtemaSlug": "cm-gastro-hemorragia-digestiva-alta",
+  "tags": [
+   "hemorragia-digestiva-alta",
+   "ulcera-peptica",
+   "inibidor-de-bomba-de-protons",
+   "endoscopia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-014": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Gástrico e Cirurgia Bariátrica",
+  "subtemaSlug": "cg-cad-cancer-gastrico-e-cirurgia-bariatrica",
+  "tags": [
+   "cancer-gastrico",
+   "anemia-perniciosa",
+   "classificacao-de-lauren",
+   "borrmann"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-015": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Colorretal e Pólipos",
+  "subtemaSlug": "cg-cad-cancer-colorretal-e-polipos",
+  "tags": [
+   "vascularizacao-do-colon",
+   "arco-de-riolan",
+   "arteria-mesenterica",
+   "coloproctologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-016": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Doenças Orificiais",
+  "subtemaSlug": "cg-cad-doencas-orificiais",
+  "tags": [
+   "doenca-hemorroidaria",
+   "doencas-orificiais",
+   "prolapso-hemorroidario",
+   "coloproctologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-017": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Hepatocarcinoma e Nódulos Hepáticos",
+  "subtemaSlug": "cm-gastro-hepatocarcinoma-e-nodulos-hepaticos",
+  "tags": [
+   "adenoma-hepatico",
+   "nodulos-hepaticos",
+   "anticoncepcional-oral",
+   "hepatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-018": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Cirrose Hepática e Hipertensão Portal",
+  "subtemaSlug": "cm-gastro-cirrose-hepatica-e-hipertensao-portal",
+  "tags": [
+   "tips",
+   "hipertensao-portal",
+   "cirrose-hepatica",
+   "radiologia-intervencionista"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-019": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Vias Biliares, Fígado e Pâncreas Cirúrgico",
+  "temaSlug": "cg-biliar",
+  "subtema": "Lesões Iatrogênicas de Via Biliar e Cistos",
+  "subtemaSlug": "cg-biliar-lesoes-iatrogenicas-de-via-biliar-e-cistos",
+  "tags": [
+   "vias-biliares",
+   "colangite-esclerosante-primaria",
+   "cisto-de-coledoco",
+   "colangiocarcinoma"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-020": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Pancreatite Aguda e Crônica",
+  "subtemaSlug": "cm-gastro-pancreatite-aguda-e-cronica",
+  "tags": [
+   "pancreatite-aguda",
+   "criterios-de-ranson",
+   "prognostico",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-021": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Fibrilação Atrial e Taquiarritmias",
+  "subtemaSlug": "cm-cardio-fibrilacao-atrial-e-taquiarritmias",
+  "tags": [
+   "flutter-atrial",
+   "eletrocardiograma",
+   "taquiarritmia",
+   "ondas-f"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-022": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Doença Pulmonar Obstrutiva Crônica",
+  "subtemaSlug": "cm-pneumo-doenca-pulmonar-obstrutiva-cronica",
+  "tags": [
+   "dpoc",
+   "risco-cardiovascular",
+   "infarto-agudo-do-miocardio",
+   "comorbidades"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-023": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Complicações da Cirrose",
+  "subtemaSlug": "cm-gastro-complicacoes-da-cirrose",
+  "tags": [
+   "encefalopatia-hepatica",
+   "cirrose-hepatica",
+   "amonia",
+   "child-pugh"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-024": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Vasculites Sistêmicas",
+  "subtemaSlug": "cm-reumato-vasculites-sistemicas",
+  "tags": [
+   "tromboangeite-obliterante",
+   "doenca-de-buerger",
+   "tabagismo",
+   "vasculite"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-025": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Gástrico e Cirurgia Bariátrica",
+  "subtemaSlug": "cg-cad-cancer-gastrico-e-cirurgia-bariatrica",
+  "tags": [
+   "cancer-gastrico-precoce",
+   "gastrectomia-previa",
+   "prognostico",
+   "adenocarcinoma-gastrico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-026": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Hipertensão Arterial Sistêmica",
+  "subtemaSlug": "cm-cardio-hipertensao-arterial-sistemica",
+  "tags": [
+   "hipertensao-arterial",
+   "gota",
+   "ieca",
+   "diuretico-tiazidico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-027": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Distúrbios Ácido-Básicos",
+  "subtemaSlug": "cm-nefro-disturbios-acido-basicos",
+  "tags": [
+   "acidose-respiratoria",
+   "gasometria-arterial",
+   "disturbio-acido-basico",
+   "choque-septico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-028": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Síndrome Nefrítica e Glomerulonefrites",
+  "subtemaSlug": "cm-nefro-sindrome-nefritica-e-glomerulonefrites",
+  "tags": [
+   "sindrome-nefritica",
+   "glomerulonefrite",
+   "endocardite",
+   "hematuria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-029": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Gota e Artropatias por Cristais",
+  "subtemaSlug": "cm-reumato-gota-e-artropatias-por-cristais",
+  "tags": [
+   "gota",
+   "artrite-gotosa",
+   "acido-urico",
+   "podagra"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-030": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Hipertireoidismo e Tireoidites",
+  "subtemaSlug": "cm-endocrino-hipertireoidismo-e-tireoidites",
+  "tags": [
+   "tireoidite-de-quervain",
+   "tireoidite-subaguda",
+   "tireoidites",
+   "endocrinologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-031": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Medicina Intensiva e Toxicologia",
+  "temaSlug": "cm-uti",
+  "subtema": "Choque e Monitorização Hemodinâmica",
+  "subtemaSlug": "cm-uti-choque-e-monitorizacao-hemodinamica",
+  "tags": [
+   "choque-septico",
+   "terapia-guiada-por-objetivos",
+   "dobutamina",
+   "svco2"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-032": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Hipertensão Arterial Sistêmica",
+  "subtemaSlug": "cm-cardio-hipertensao-arterial-sistemica",
+  "tags": [
+   "encefalopatia-hipertensiva",
+   "emergencia-hipertensiva",
+   "crise-hipertensiva",
+   "pressao-arterial"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-033": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia Vascular",
+  "temaSlug": "cg-vascular",
+  "subtema": "Aneurisma e Dissecação de Aorta",
+  "subtemaSlug": "cg-vascular-aneurisma-e-dissecacao-de-aorta",
+  "tags": [
+   "disseccao-de-aorta",
+   "betabloqueador",
+   "emergencia-hipertensiva",
+   "controle-de-frequencia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-034": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Dislipidemia e Prevenção Cardiovascular",
+  "subtemaSlug": "cm-cardio-dislipidemia-e-prevencao-cardiovascular",
+  "tags": [
+   "estatinas",
+   "dislipidemia",
+   "prevencao-cardiovascular",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-035": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Injúria Renal Aguda",
+  "subtemaSlug": "cm-nefro-injuria-renal-aguda",
+  "tags": [
+   "injuria-renal-aguda",
+   "pericardite-uremica",
+   "hemodialise-de-urgencia",
+   "uremia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-036": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Síndrome Disabsortiva e Doença Celíaca",
+  "subtemaSlug": "cm-gastro-sindrome-disabsortiva-e-doenca-celiaca",
+  "tags": [
+   "desnutricao",
+   "metabolismo",
+   "albumina",
+   "sistema-renina-angiotensina"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-037": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Nódulos e Câncer de Tireoide",
+  "subtemaSlug": "cm-endocrino-nodulos-e-cancer-de-tireoide",
+  "tags": [
+   "cancer-de-tireoide",
+   "carcinoma-papilifero",
+   "disseminacao-linfonodal",
+   "endocrinologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-038": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia Pediátrica e Especialidades Cirúrgicas",
+  "temaSlug": "cg-espec",
+  "subtema": "Otorrinolaringologia e Cabeça e Pescoço",
+  "subtemaSlug": "cg-espec-otorrinolaringologia-e-cabeca-e-pescoco",
+  "tags": [
+   "rinite-alergica",
+   "classificacao-aria",
+   "corticoide-intranasal",
+   "otorrinolaringologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-039": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Neurologia",
+  "temaSlug": "cm-neuro",
+  "subtema": "Demências e Delirium",
+  "subtemaSlug": "cm-neuro-demencias-e-delirium",
+  "tags": [
+   "demencia-vascular",
+   "doenca-de-binswanger",
+   "demencias-secundarias",
+   "hidrocefalia-de-pressao-normal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-040": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Pericardite e Tamponamento Cardíaco",
+  "subtemaSlug": "cm-cardio-pericardite-e-tamponamento-cardiaco",
+  "tags": [
+   "pericardite",
+   "sindrome-de-dressler",
+   "citomegalovirus",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-041": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Obesidade Infantil e Desnutrição Grave",
+  "subtemaSlug": "ped-puericultura-obesidade-infantil-e-desnutricao-grave",
+  "tags": [
+   "sindrome-metabolica",
+   "obesidade-infantil",
+   "adrenarca-precoce",
+   "resistencia-insulinica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-042": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "ITU e Malformações Urinárias em Pediatria",
+  "subtemaSlug": "ped-gastro-nefro-ped-itu-e-malformacoes-urinarias-em-pediatria",
+  "tags": [
+   "criptorquidia",
+   "puericultura",
+   "prematuridade",
+   "testiculo-nao-descido"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-043": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "ITU e Malformações Urinárias em Pediatria",
+  "subtemaSlug": "ped-gastro-nefro-ped-itu-e-malformacoes-urinarias-em-pediatria",
+  "tags": [
+   "refluxo-vesicoureteral",
+   "nefropatia-do-refluxo",
+   "doenca-renal-cronica",
+   "cistouretrografia-miccional"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-044": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Asma na Infância e Fibrose Cística",
+  "subtemaSlug": "ped-pneumo-ped-asma-na-infancia-e-fibrose-cistica",
+  "tags": [
+   "asma",
+   "salbutamol",
+   "gina",
+   "broncodilatador-de-resgate"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-045": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Asma na Infância e Fibrose Cística",
+  "subtemaSlug": "ped-pneumo-ped-asma-na-infancia-e-fibrose-cistica",
+  "tags": [
+   "asma",
+   "fisiopatologia-da-asma",
+   "gina",
+   "hiperresponsividade-bronquica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-046": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Reanimação Neonatal",
+  "subtemaSlug": "ped-neo-reanimacao-neonatal",
+  "tags": [
+   "reanimacao-neonatal",
+   "clampeamento-tardio-de-cordao",
+   "sala-de-parto",
+   "sbp"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-047": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Código de Ética Médica e Sigilo Profissional",
+  "subtemaSlug": "mp-etica-codigo-de-etica-medica-e-sigilo-profissional",
+  "tags": [
+   "sigilo-medico",
+   "codigo-de-etica-medica",
+   "adolescente",
+   "hebiatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-048": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Infecções de Vias Aéreas Superiores",
+  "subtemaSlug": "ped-pneumo-ped-infeccoes-de-vias-aereas-superiores",
+  "tags": [
+   "crupe-viral",
+   "laringotraqueobronquite",
+   "epinefrina-inalatoria",
+   "estridor"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-049": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Suporte Avançado de Vida em Pediatria - PALS",
+  "subtemaSlug": "ped-emerg-ped-suporte-avancado-de-vida-em-pediatria-pals",
+  "tags": [
+   "pcr-pediatrica",
+   "pals",
+   "bradicardia",
+   "assistolia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-050": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "Diarreia Aguda e Desidratação",
+  "subtemaSlug": "ped-gastro-nefro-ped-diarreia-aguda-e-desidratacao",
+  "tags": [
+   "desidratacao-aguda",
+   "diarreia-aguda",
+   "gastroenterite",
+   "pediatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-051": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Convulsão Febril e Emergências Neurológicas",
+  "subtemaSlug": "ped-emerg-ped-convulsao-febril-e-emergencias-neurologicas",
+  "tags": [
+   "crise-convulsiva",
+   "crise-nao-epileptica",
+   "semiologia-neurologica",
+   "adolescente"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-052": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Aleitamento Materno e Fórmulas Infantis",
+  "subtemaSlug": "ped-puericultura-aleitamento-materno-e-formulas-infantis",
+  "tags": [
+   "aleitamento-materno",
+   "farmacocinetica",
+   "lactacao",
+   "seguranca-medicamentosa"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-053": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Cardiopatias Congênitas",
+  "subtemaSlug": "ped-cardio-hemato-ped-cardiopatias-congenitas",
+  "tags": [
+   "cardiopatia-congenita-cianotica",
+   "transposicao-grandes-arterias",
+   "recem-nascido",
+   "neonatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-054": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Cardiopatias Congênitas",
+  "subtemaSlug": "ped-cardio-hemato-ped-cardiopatias-congenitas",
+  "tags": [
+   "miocardiopatia-hipertrofica",
+   "morte-subita",
+   "cardiologia-pediatrica",
+   "cdi"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-055": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Dermatologia",
+  "temaSlug": "cm-dermato",
+  "subtema": "Dermatoses Eczematosas e Psoríase",
+  "subtemaSlug": "cm-dermato-dermatoses-eczematosas-e-psoriase",
+  "tags": [
+   "dermatite-atopica",
+   "hidratantes",
+   "barreira-cutanea",
+   "oclusivos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-056": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Sepse Neonatal e Infecções Congênitas no RN",
+  "subtemaSlug": "ped-neo-sepse-neonatal-e-infeccoes-congenitas-no-rn",
+  "tags": [
+   "hiv-pediatrico",
+   "transmissao-vertical",
+   "antirretrovirais",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-057": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Parasitoses Intestinais",
+  "subtemaSlug": "ped-infecto-ped-parasitoses-intestinais",
+  "tags": [
+   "parasitoses-intestinais",
+   "tricuriase",
+   "estrongiloidiase",
+   "sindrome-de-loeffler"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-058": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "DRGE e Constipação na Infância",
+  "subtemaSlug": "ped-gastro-nefro-ped-drge-e-constipacao-na-infancia",
+  "tags": [
+   "constipacao-intestinal",
+   "oleo-mineral",
+   "lactente",
+   "pneumonia-lipoide"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-059": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Sepse Neonatal e Infecções Congênitas no RN",
+  "subtemaSlug": "ped-neo-sepse-neonatal-e-infeccoes-congenitas-no-rn",
+  "tags": [
+   "estreptococo-grupo-b",
+   "sepse-neonatal",
+   "profilaxia-intraparto",
+   "prematuridade"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-060": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Neoplasias Pediátricas",
+  "subtemaSlug": "ped-cardio-hemato-ped-neoplasias-pediatricas",
+  "tags": [
+   "linfoma-nao-hodgkin",
+   "desidrogenase-latica",
+   "estadiamento-oncologico",
+   "oncologia-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-061": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Abortamento e Incompetência Istmocervical",
+  "subtemaSlug": "go-sangramento-abortamento-e-incompetencia-istmocervical",
+  "tags": [
+   "ameaca-de-abortamento",
+   "hematoma-subcorionico",
+   "primeiro-trimestre",
+   "conduta-expectante"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-062": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Assistência Pré-Natal de Baixo Risco",
+  "subtemaSlug": "go-prenatal-assistencia-pre-natal-de-baixo-risco",
+  "tags": [
+   "pre-natal-alto-risco",
+   "estratificacao-de-risco",
+   "atencao-basica",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-063": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Intercorrências Clínicas e Infecciosas na Gestação",
+  "temaSlug": "go-intercorrencias",
+  "subtema": "Infecções Congênitas na Gestação",
+  "subtemaSlug": "go-intercorrencias-infeccoes-congenitas-na-gestacao",
+  "tags": [
+   "sifilis-na-gestacao",
+   "vdrl",
+   "penicilina-benzatina",
+   "pre-natal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-064": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Avaliação da Vitalidade Fetal",
+  "subtemaSlug": "go-prenatal-avaliacao-da-vitalidade-fetal",
+  "tags": [
+   "perfil-biofisico-fetal",
+   "hipoxia-fetal",
+   "vitalidade-fetal",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-065": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Intercorrências Clínicas e Infecciosas na Gestação",
+  "temaSlug": "go-intercorrencias",
+  "subtema": "Gestação Gemelar e Restrição de Crescimento Fetal",
+  "subtemaSlug": "go-intercorrencias-gestacao-gemelar-e-restricao-de-crescimento-fetal",
+  "tags": [
+   "gestacao-gemelar",
+   "dicorionica",
+   "zigosidade",
+   "sinal-do-lambda"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-066": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Hemorragia Pós-Parto",
+  "subtemaSlug": "go-parto-hemorragia-pos-parto",
+  "tags": [
+   "hemorragia-pos-parto",
+   "atonia-uterina",
+   "ocitocina",
+   "uterotonico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-067": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Intercorrências Clínicas e Infecciosas na Gestação",
+  "temaSlug": "go-intercorrencias",
+  "subtema": "ITU, Tromboembolismo e Intercorrências Clínicas",
+  "subtemaSlug": "go-intercorrencias-itu-tromboembolismo-e-intercorrencias-clinicas",
+  "tags": [
+   "itu-na-gestacao",
+   "cistite",
+   "nitrofurantoina",
+   "antibioticoterapia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-068": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Doença Hemolítica Perinatal",
+  "subtemaSlug": "go-sangramento-doenca-hemolitica-perinatal",
+  "tags": [
+   "aloimunizacao-rh",
+   "imunoglobulina-anti-d",
+   "coombs-indireto",
+   "doenca-hemolitica-perinatal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-069": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Diagnóstico de Gravidez e Modificações Fisiológicas",
+  "subtemaSlug": "go-prenatal-diagnostico-de-gravidez-e-modificacoes-fisiologicas",
+  "tags": [
+   "diagnostico-de-gravidez",
+   "sinais-de-probabilidade",
+   "sinais-de-certeza",
+   "semiologia-obstetrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-070": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Assistência Pré-Natal de Baixo Risco",
+  "subtemaSlug": "go-prenatal-assistencia-pre-natal-de-baixo-risco",
+  "tags": [
+   "regra-de-naegele",
+   "data-provavel-do-parto",
+   "calculo-obstetrico",
+   "pre-natal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-071": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Fisiologia do Ciclo Menstrual e Amenorreias",
+  "subtemaSlug": "go-gineco-endocrino-fisiologia-do-ciclo-menstrual-e-amenorreias",
+  "tags": [
+   "ciclo-menstrual",
+   "progesterona",
+   "endometrio-secretor",
+   "fisiologia-reprodutiva"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-072": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Planejamento Familiar e Anticoncepção",
+  "subtemaSlug": "go-gineco-endocrino-planejamento-familiar-e-anticoncepcao",
+  "tags": [
+   "anticoncepcao",
+   "criterios-de-elegibilidade-oms",
+   "hipertensao-pulmonar",
+   "categoria-4"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-073": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Endometriose e Adenomiose",
+  "subtemaSlug": "go-gineco-geral-endometriose-e-adenomiose",
+  "tags": [
+   "endometriose",
+   "amenorreia-terapeutica",
+   "tratamento-hormonal",
+   "ca-125"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-074": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Miomatose Uterina e Pólipos",
+  "subtemaSlug": "go-gineco-geral-miomatose-uterina-e-polipos",
+  "tags": [
+   "miomatose-uterina",
+   "mioma-subseroso",
+   "conduta-expectante",
+   "ginecologia-geral"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-075": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Doenças Benignas da Mama",
+  "subtemaSlug": "go-onco-go-doencas-benignas-da-mama",
+  "tags": [
+   "mastalgia",
+   "doenca-benigna-da-mama",
+   "vitamina-e",
+   "mastologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-076": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Vulvovaginites e Corrimentos Genitais",
+  "subtemaSlug": "go-gineco-geral-vulvovaginites-e-corrimentos-genitais",
+  "tags": [
+   "tricomoniase",
+   "vulvovaginites",
+   "corrimento-vaginal",
+   "ist"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-077": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Câncer de Mama",
+  "subtemaSlug": "go-onco-go-rastreamento-e-cancer-de-mama",
+  "tags": [
+   "cancer-de-mama",
+   "epidemiologia-oncologica",
+   "vigilancia-do-cancer",
+   "saude-da-mulher"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-078": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Câncer de Endométrio",
+  "subtemaSlug": "go-onco-go-cancer-de-endometrio",
+  "tags": [
+   "cancer-de-endometrio",
+   "fatores-de-risco",
+   "obesidade",
+   "anovulacao"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-079": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Lesões Precursoras do Colo Uterino",
+  "subtemaSlug": "go-onco-go-rastreamento-e-lesoes-precursoras-do-colo-uterino",
+  "tags": [
+   "cancer-de-colo-uterino",
+   "rastreamento",
+   "colpocitologia-oncotica",
+   "inca"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-080": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Climatério e Terapia Hormonal",
+  "subtemaSlug": "go-gineco-endocrino-climaterio-e-terapia-hormonal",
+  "tags": [
+   "climaterio",
+   "terapia-hormonal",
+   "contraindicacoes",
+   "porfiria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-081": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Testes Diagnósticos e Tabela 2x2",
+  "subtemaSlug": "mp-epidemio-testes-diagnosticos-e-tabela-2x2",
+  "tags": [
+   "testes-diagnosticos",
+   "valor-preditivo-positivo",
+   "prevalencia",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-082": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Princípios da Bioética e Terminalidade",
+  "subtemaSlug": "mp-etica-principios-da-bioetica-e-terminalidade",
+  "tags": [
+   "bioetica",
+   "principialismo",
+   "autonomia",
+   "beneficencia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-083": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Ferramentas de Abordagem Familiar e Comunitária",
+  "subtemaSlug": "mp-mfc-ferramentas-de-abordagem-familiar-e-comunitaria",
+  "tags": [
+   "abordagem-familiar",
+   "medicina-de-familia",
+   "cuidado-sistemico",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-084": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "atencao-primaria",
+   "atributos-da-aps",
+   "starfield",
+   "esf"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-085": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "rastreamento",
+   "prevencao-secundaria",
+   "niveis-de-prevencao",
+   "medicina-preventiva"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-086": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "saude-da-crianca",
+   "atencao-primaria",
+   "mortalidade-infantil",
+   "puericultura"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-087": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "puericultura",
+   "estratificacao-de-risco",
+   "determinantes-sociais",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-088": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "rastreamento",
+   "saude-da-mulher",
+   "prevencao-quaternaria",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-089": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "quedas-em-idosos",
+   "hipertensao-arterial",
+   "iatrogenia",
+   "prevencao-quaternaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-090": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "rastreamento",
+   "prevencao-quaternaria",
+   "causas-externas",
+   "check-up"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-091": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Método Clínico Centrado na Pessoa e Comunicação",
+  "subtemaSlug": "mp-mfc-metodo-clinico-centrado-na-pessoa-e-comunicacao",
+  "tags": [
+   "mccp",
+   "sife",
+   "comunicacao-clinica",
+   "medicina-de-familia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-092": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Vieses, Confundimento e Bioestatística",
+  "subtemaSlug": "mp-epidemio-vieses-confundimento-e-bioestatistica",
+  "tags": [
+   "rastreamento",
+   "vies-de-tempo-de-duracao",
+   "sobrediagnostico",
+   "vieses-epidemiologicos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-093": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "prevencao-quaternaria",
+   "supermedicalizacao",
+   "iatrogenia",
+   "medicina-de-familia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-094": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Método Clínico Centrado na Pessoa e Comunicação",
+  "subtemaSlug": "mp-mfc-metodo-clinico-centrado-na-pessoa-e-comunicacao",
+  "tags": [
+   "modelo-transteorico",
+   "entrevista-motivacional",
+   "contemplacao",
+   "mudanca-de-comportamento"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-095": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "nutricao-clinica",
+   "imc-no-idoso",
+   "atencao-primaria",
+   "promocao-da-saude"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-096": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "atividade-fisica",
+   "sedentarismo",
+   "doencas-cardiovasculares",
+   "promocao-da-saude"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-097": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Redes de Atenção à Saúde e Regulação",
+  "subtemaSlug": "mp-sus-redes-de-atencao-a-saude-e-regulacao",
+  "tags": [
+   "reabilitacao",
+   "fisioterapia",
+   "pos-ave",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-098": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Saúde do Trabalhador",
+  "temaSlug": "mp-trabalho",
+  "subtema": "Acidentes de Trabalho, CAT e Schilling",
+  "subtemaSlug": "mp-trabalho-acidentes-de-trabalho-cat-e-schilling",
+  "tags": [
+   "saude-do-trabalhador",
+   "cat",
+   "doenca-profissional",
+   "schilling"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-099": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Indicadores de Saúde e Transição Epidemiológica",
+  "subtemaSlug": "mp-epidemio-indicadores-de-saude-e-transicao-epidemiologica",
+  "tags": [
+   "icsap",
+   "indicadores-de-saude",
+   "estrategia-saude-da-familia",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2020-2021-100": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Ferramentas de Abordagem Familiar e Comunitária",
+  "subtemaSlug": "mp-mfc-ferramentas-de-abordagem-familiar-e-comunitaria",
+  "tags": [
+   "terapia-comunitaria",
+   "grupos-na-aps",
+   "abordagem-comunitaria",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-001": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Complicações Pós-Operatórias e Infecção de Sítio Cirúrgico",
+  "subtemaSlug": "cg-periop-complicacoes-pos-operatorias-e-infeccao-de-sitio-cirurgico",
+  "tags": [
+   "antibioticoprofilaxia",
+   "cirurgia-colorretal",
+   "cefazolina",
+   "metronidazol"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-002": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Cicatrização de Feridas e Cirurgia Plástica Básica",
+  "subtemaSlug": "cg-periop-cicatrizacao-de-feridas-e-cirurgia-plastica-basica",
+  "tags": [
+   "queloide",
+   "cicatrizacao",
+   "cicatriz-hipertrofica",
+   "cirurgia-plastica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-003": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Anestesiologia Básica e Anestésicos Locais",
+  "subtemaSlug": "cg-periop-anestesiologia-basica-e-anestesicos-locais",
+  "tags": [
+   "raquianestesia",
+   "bloqueio-neuroaxial",
+   "anestesiologia",
+   "via-aerea"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-004": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Resposta Endócrino-Metabólica ao Trauma",
+  "subtemaSlug": "cg-periop-resposta-endocrino-metabolica-ao-trauma",
+  "tags": [
+   "harris-benedict",
+   "taxa-metabolica-basal",
+   "nutricao-perioperatoria",
+   "fator-de-estresse"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-005": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia Pediátrica e Especialidades Cirúrgicas",
+  "temaSlug": "cg-espec",
+  "subtema": "Ortopedia e Traumatologia Básica",
+  "subtemaSlug": "cg-espec-ortopedia-e-traumatologia-basica",
+  "tags": [
+   "fratura-em-galho-verde",
+   "ortopedia-pediatrica",
+   "fratura-de-antebraco",
+   "traumatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-006": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Gástrico e Cirurgia Bariátrica",
+  "subtemaSlug": "cg-cad-cancer-gastrico-e-cirurgia-bariatrica",
+  "tags": [
+   "cirurgia-bariatrica",
+   "etilismo",
+   "contraindicacao-cirurgica",
+   "avaliacao-psicologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-007": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia Pediátrica e Especialidades Cirúrgicas",
+  "temaSlug": "cg-espec",
+  "subtema": "Otorrinolaringologia e Cabeça e Pescoço",
+  "subtemaSlug": "cg-espec-otorrinolaringologia-e-cabeca-e-pescoco",
+  "tags": [
+   "tireoidectomia",
+   "paratireoides",
+   "anatomia-cervical",
+   "cirurgia-de-cabeca-e-pescoco"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-008": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Vias Biliares, Fígado e Pâncreas Cirúrgico",
+  "temaSlug": "cg-biliar",
+  "subtema": "Neoplasias Periampulares e de Pâncreas",
+  "subtemaSlug": "cg-biliar-neoplasias-periampulares-e-de-pancreas",
+  "tags": [
+   "triade-de-whipple",
+   "insulinoma",
+   "tumor-neuroendocrino",
+   "pancreas"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-009": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "DRGE e Doenças do Esôfago",
+  "subtemaSlug": "cm-gastro-drge-e-doencas-do-esofago",
+  "tags": [
+   "drge",
+   "phmetria-24h",
+   "hernia-de-hiato",
+   "esofago"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-010": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Hérnias e Parede Abdominal",
+  "temaSlug": "cg-hernias",
+  "subtema": "Hérnia Inguinal e Femoral",
+  "subtemaSlug": "cg-hernias-hernia-inguinal-e-femoral",
+  "tags": [
+   "hernia-inguinal",
+   "exame-fisico",
+   "manobra-de-valsalva",
+   "parede-abdominal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-011": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Gástrico e Cirurgia Bariátrica",
+  "subtemaSlug": "cg-cad-cancer-gastrico-e-cirurgia-bariatrica",
+  "tags": [
+   "cancer-gastrico",
+   "e-caderina",
+   "cdh1",
+   "cancer-hereditario"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-012": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Abdome Agudo",
+  "temaSlug": "cg-abdome",
+  "subtema": "Abdome Agudo Obstrutivo",
+  "subtemaSlug": "cg-abdome-abdome-agudo-obstrutivo",
+  "tags": [
+   "obstrucao-intestinal",
+   "intestino-delgado",
+   "aderencias",
+   "bridas"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-013": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Trauma e ATLS",
+  "temaSlug": "cg-trauma",
+  "subtema": "Queimaduras e Lesão Inalatória",
+  "subtemaSlug": "cg-trauma-queimaduras-e-lesao-inalatoria",
+  "tags": [
+   "queimaduras",
+   "formula-de-parkland",
+   "via-aerea",
+   "sulfadiazina-de-prata"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-014": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Hemoterapia, Transfusão Maciça e Reposição Volêmica",
+  "subtemaSlug": "cg-periop-hemoterapia-transfusao-macica-e-reposicao-volemica",
+  "tags": [
+   "hemoterapia",
+   "concentrado-de-hemacias",
+   "plaquetas",
+   "perioperatorio"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-015": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Abdome Agudo",
+  "temaSlug": "cg-abdome",
+  "subtema": "Abdome Agudo Perfurativo",
+  "subtemaSlug": "cg-abdome-abdome-agudo-perfurativo",
+  "tags": [
+   "exame-fisico-abdominal",
+   "peritonite",
+   "semiologia",
+   "abdome-agudo"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-016": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Código de Ética Médica e Sigilo Profissional",
+  "subtemaSlug": "mp-etica-codigo-de-etica-medica-e-sigilo-profissional",
+  "tags": [
+   "codigo-de-etica-medica",
+   "autonomia-do-paciente",
+   "comunicacao-de-diagnostico",
+   "sigilo-medico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-017": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia Pediátrica e Especialidades Cirúrgicas",
+  "temaSlug": "cg-espec",
+  "subtema": "Otorrinolaringologia e Cabeça e Pescoço",
+  "subtemaSlug": "cg-espec-otorrinolaringologia-e-cabeca-e-pescoco",
+  "tags": [
+   "intubacao-prolongada",
+   "estenose-traqueal",
+   "fistula-traqueoesofagica",
+   "via-aerea"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-018": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Medicina Intensiva e Toxicologia",
+  "temaSlug": "cm-uti",
+  "subtema": "Cuidados Paliativos",
+  "subtemaSlug": "cm-uti-cuidados-paliativos",
+  "tags": [
+   "cuidados-paliativos",
+   "terminalidade",
+   "ortotanasia",
+   "proporcionalidade-terapeutica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-019": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Dermatologia",
+  "temaSlug": "cm-dermato",
+  "subtema": "Câncer de Pele",
+  "subtemaSlug": "cm-dermato-cancer-de-pele",
+  "tags": [
+   "melanoma",
+   "breslow",
+   "biopsia-excisional",
+   "estadiamento"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-020": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Colorretal e Pólipos",
+  "subtemaSlug": "cg-cad-cancer-colorretal-e-polipos",
+  "tags": [
+   "sindrome-de-lynch",
+   "cancer-colorretal-hereditario",
+   "polipose-adenomatosa-familiar",
+   "genetica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-021": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Hipertensão Pulmonar e Cor Pulmonale",
+  "subtemaSlug": "cm-pneumo-hipertensao-pulmonar-e-cor-pulmonale",
+  "tags": [
+   "sindrome-de-eisenmenger",
+   "hipertensao-pulmonar",
+   "comunicacao-interventricular",
+   "cianose"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-022": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Fibrilação Atrial e Taquiarritmias",
+  "subtemaSlug": "cm-cardio-fibrilacao-atrial-e-taquiarritmias",
+  "tags": [
+   "taquicardia-ventricular",
+   "cardioversao-eletrica",
+   "acls",
+   "instabilidade-hemodinamica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-023": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Neurologia",
+  "temaSlug": "cm-neuro",
+  "subtema": "AVC Isquêmico e AIT",
+  "subtemaSlug": "cm-neuro-avc-isquemico-e-ait",
+  "tags": [
+   "nihss",
+   "avc-isquemico",
+   "escala-neurologica",
+   "emergencia-neurologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-024": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Documentos Médicos e Responsabilidade Profissional",
+  "subtemaSlug": "mp-etica-documentos-medicos-e-responsabilidade-profissional",
+  "tags": [
+   "transferencia-de-cuidados",
+   "iam-com-supra",
+   "responsabilidade-medica",
+   "codigo-de-etica-medica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-025": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Anestesiologia Básica e Anestésicos Locais",
+  "subtemaSlug": "cg-periop-anestesiologia-basica-e-anestesicos-locais",
+  "tags": [
+   "fisiopatologia-da-dor",
+   "modulacao-da-dor",
+   "dor-somatica",
+   "analgesia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-026": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Medicina Intensiva e Toxicologia",
+  "temaSlug": "cm-uti",
+  "subtema": "Intoxicações Exógenas e Síndromes Toxicológicas",
+  "subtemaSlug": "cm-uti-intoxicacoes-exogenas-e-sindromes-toxicologicas",
+  "tags": [
+   "intoxicacao-por-opioides",
+   "naloxona",
+   "heroina",
+   "depressao-respiratoria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-027": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Medicina Intensiva e Toxicologia",
+  "temaSlug": "cm-uti",
+  "subtema": "Cuidados Paliativos",
+  "subtemaSlug": "cm-uti-cuidados-paliativos",
+  "tags": [
+   "cuidados-paliativos",
+   "comunicacao-de-mas-noticias",
+   "protocolo-spikes",
+   "escuta-terapeutica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-028": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Hematologia",
+  "temaSlug": "cm-hemato",
+  "subtema": "Distúrbios da Coagulação e Anticoagulação",
+  "subtemaSlug": "cm-hemato-disturbios-da-coagulacao-e-anticoagulacao",
+  "tags": [
+   "anticoagulantes-orais-diretos",
+   "dabigatrana",
+   "fator-xa",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-029": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Esclerose Sistêmica e Miopatias Inflamatórias",
+  "subtemaSlug": "cm-reumato-esclerose-sistemica-e-miopatias-inflamatorias",
+  "tags": [
+   "dermatomiosite",
+   "papulas-de-gottron",
+   "miopatia-inflamatoria",
+   "heliotropo"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-030": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Asma no Adulto",
+  "subtemaSlug": "cm-pneumo-asma-no-adulto",
+  "tags": [
+   "asma",
+   "corticoide-inalatorio",
+   "gina",
+   "controle-da-asma"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-031": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Psiquiatria",
+  "temaSlug": "cm-psiq",
+  "subtema": "Transtornos por Uso de Substâncias e Abstinência",
+  "subtemaSlug": "cm-psiq-transtornos-por-uso-de-substancias-e-abstinencia",
+  "tags": [
+   "abstinencia-alcoolica",
+   "delirium-tremens",
+   "diazepam",
+   "benzodiazepinico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-032": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Insuficiência Cardíaca",
+  "subtemaSlug": "cm-cardio-insuficiencia-cardiaca",
+  "tags": [
+   "insuficiencia-cardiaca",
+   "perfil-hemodinamico",
+   "quente-e-umido",
+   "congestao"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-033": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Hematologia",
+  "temaSlug": "cm-hemato",
+  "subtema": "Hemoterapia e Reações Transfusionais",
+  "subtemaSlug": "cm-hemato-hemoterapia-e-reacoes-transfusionais",
+  "tags": [
+   "trali",
+   "reacao-transfusional",
+   "edema-pulmonar-nao-cardiogenico",
+   "hemoterapia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-034": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Vasculites Sistêmicas",
+  "subtemaSlug": "cm-reumato-vasculites-sistemicas",
+  "tags": [
+   "arterite-de-celulas-gigantes",
+   "arterite-temporal",
+   "vasculite-de-grandes-vasos",
+   "corticoterapia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-035": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Artrite Reumatoide",
+  "subtemaSlug": "cm-reumato-artrite-reumatoide",
+  "tags": [
+   "artrite-reumatoide",
+   "fator-reumatoide",
+   "metotrexato",
+   "dmard"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-036": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Parada Cardiorrespiratória e ACLS",
+  "subtemaSlug": "cm-cardio-parada-cardiorrespiratoria-e-acls",
+  "tags": [
+   "suporte-basico-de-vida",
+   "acls",
+   "checar-pulso",
+   "parada-cardiorrespiratoria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-037": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Infecção do Trato Urinário no Adulto",
+  "subtemaSlug": "cm-nefro-infeccao-do-trato-urinario-no-adulto",
+  "tags": [
+   "pseudomonas-aeruginosa",
+   "ertapenem",
+   "infeccao-urinaria",
+   "espectro-antimicrobiano"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-038": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Fibrilação Atrial e Taquiarritmias",
+  "subtemaSlug": "cm-cardio-fibrilacao-atrial-e-taquiarritmias",
+  "tags": [
+   "taquiarritmias",
+   "qrs-estreito",
+   "taquicardia-atrial",
+   "eletrocardiograma"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-039": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Infectologia",
+  "temaSlug": "cm-infecto",
+  "subtema": "Infecções de Pele e Partes Moles",
+  "subtemaSlug": "cm-infecto-infeccoes-de-pele-e-partes-moles",
+  "tags": [
+   "osteomielite",
+   "infeccao-ossea",
+   "trauma-aberto",
+   "diagnostico-por-imagem"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-040": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Insuficiência Cardíaca",
+  "subtemaSlug": "cm-cardio-insuficiencia-cardiaca",
+  "tags": [
+   "sacubitril-valsartana",
+   "icfer",
+   "insuficiencia-cardiaca",
+   "arni"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-041": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Princípios da Bioética e Terminalidade",
+  "subtemaSlug": "mp-etica-principios-da-bioetica-e-terminalidade",
+  "tags": [
+   "bioetica",
+   "termo-de-assentimento",
+   "pesquisa-clinica",
+   "adolescente"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-042": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "ITU e Malformações Urinárias em Pediatria",
+  "subtemaSlug": "ped-gastro-nefro-ped-itu-e-malformacoes-urinarias-em-pediatria",
+  "tags": [
+   "enurese-noturna",
+   "nefrologia-pediatrica",
+   "disfuncao-miccional",
+   "pediatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-043": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Reanimação Neonatal",
+  "subtemaSlug": "ped-neo-reanimacao-neonatal",
+  "tags": [
+   "clampeamento-tardio-de-cordao",
+   "reanimacao-neonatal",
+   "prematuridade",
+   "sala-de-parto"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-044": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Reanimação Neonatal",
+  "subtemaSlug": "ped-neo-reanimacao-neonatal",
+  "tags": [
+   "reanimacao-neonatal",
+   "frequencia-cardiaca",
+   "ausculta-precordial",
+   "monitor-cardiaco"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-045": {
+  "grandeAreaId": "pediatria",
+  "tema": "Imunizações",
+  "temaSlug": "ped-vacinas",
+  "subtema": "Calendário Nacional de Vacinação - PNI",
+  "subtemaSlug": "ped-vacinas-calendario-nacional-de-vacinacao-pni",
+  "tags": [
+   "vacina-rotavirus",
+   "pni",
+   "calendario-vacinal",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-046": {
+  "grandeAreaId": "pediatria",
+  "tema": "Imunizações",
+  "temaSlug": "ped-vacinas",
+  "subtema": "Calendário Nacional de Vacinação - PNI",
+  "subtemaSlug": "ped-vacinas-calendario-nacional-de-vacinacao-pni",
+  "tags": [
+   "vacina-inativada",
+   "hepatite-a",
+   "pni",
+   "calendario-vacinal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-047": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Convulsão Febril e Emergências Neurológicas",
+  "subtemaSlug": "ped-emerg-ped-convulsao-febril-e-emergencias-neurologicas",
+  "tags": [
+   "enxaqueca-na-infancia",
+   "migranea-com-aura",
+   "cefaleia-pediatrica",
+   "neurologia-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-048": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Asma na Infância e Fibrose Cística",
+  "subtemaSlug": "ped-pneumo-ped-asma-na-infancia-e-fibrose-cistica",
+  "tags": [
+   "fibrose-cistica",
+   "cftr",
+   "fisiopatologia",
+   "pneumologia-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-049": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Distúrbios Ácido-Básicos",
+  "subtemaSlug": "cm-nefro-disturbios-acido-basicos",
+  "tags": [
+   "anion-gap",
+   "acidose-metabolica",
+   "hipoalbuminemia",
+   "equilibrio-acido-basico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-050": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Acidentes, Intoxicações e Maus-Tratos na Infância",
+  "subtemaSlug": "ped-emerg-ped-acidentes-intoxicacoes-e-maus-tratos-na-infancia",
+  "tags": [
+   "maus-tratos-infantis",
+   "lei-13431",
+   "violencia-psicologica",
+   "protecao-infantil"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-051": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Infecções de Vias Aéreas Superiores",
+  "subtemaSlug": "ped-pneumo-ped-infeccoes-de-vias-aereas-superiores",
+  "tags": [
+   "crupe-viral",
+   "laringotraqueite",
+   "corticosteroide",
+   "pediatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-052": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Cardiopatias Congênitas",
+  "subtemaSlug": "ped-cardio-hemato-ped-cardiopatias-congenitas",
+  "tags": [
+   "endocardite-infecciosa",
+   "cardiopatia-congenita",
+   "pediatria",
+   "etiologia-bacteriana"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-053": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "Diarreia Crônica, APLV e Doença Celíaca",
+  "subtemaSlug": "ped-gastro-nefro-ped-diarreia-cronica-aplv-e-doenca-celiaca",
+  "tags": [
+   "dor-abdominal",
+   "sindrome-do-intestino-irritavel",
+   "sinais-de-alarme",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-054": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Acidentes, Intoxicações e Maus-Tratos na Infância",
+  "subtemaSlug": "ped-emerg-ped-acidentes-intoxicacoes-e-maus-tratos-na-infancia",
+  "tags": [
+   "picada-de-abelha",
+   "envenenamento",
+   "anafilaxia",
+   "rabdomiolise"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-055": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Pneumonia Adquirida na Comunidade em Pediatria",
+  "subtemaSlug": "ped-pneumo-ped-pneumonia-adquirida-na-comunidade-em-pediatria",
+  "tags": [
+   "pneumonia-pediatrica",
+   "tiragem-subcostal",
+   "criterios-de-internacao",
+   "aidpi"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-056": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Neoplasias Pediátricas",
+  "subtemaSlug": "ped-cardio-hemato-ped-neoplasias-pediatricas",
+  "tags": [
+   "linfonodomegalia",
+   "recem-nascido",
+   "sinais-de-alarme",
+   "pediatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-057": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Endocrinologia Pediátrica e Diabetes na Infância",
+  "subtemaSlug": "ped-puericultura-endocrinologia-pediatrica-e-diabetes-na-infancia",
+  "tags": [
+   "cetoacidose-diabetica",
+   "acidose-metabolica",
+   "anion-gap",
+   "diabetes-tipo-1"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-058": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Puberdade Normal, Precoce e Atrasada",
+  "subtemaSlug": "ped-puericultura-puberdade-normal-precoce-e-atrasada",
+  "tags": [
+   "adolescente",
+   "sigilo-medico",
+   "anticoncepcao",
+   "etica-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-059": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Acidentes, Intoxicações e Maus-Tratos na Infância",
+  "subtemaSlug": "ped-emerg-ped-acidentes-intoxicacoes-e-maus-tratos-na-infancia",
+  "tags": [
+   "intoxicacao-exogena",
+   "descongestionante-nasal",
+   "toxindrome-simpatomimetica",
+   "pediatria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-060": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Neoplasias Pediátricas",
+  "subtemaSlug": "ped-cardio-hemato-ped-neoplasias-pediatricas",
+  "tags": [
+   "tumor-de-wilms",
+   "nefroblastoma",
+   "oncologia-pediatrica",
+   "anaplasia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-061": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Partograma e Distocias",
+  "subtemaSlug": "go-parto-partograma-e-distocias",
+  "tags": [
+   "partograma",
+   "trabalho-de-parto",
+   "dilatacao-cervical",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-062": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Descolamento Prematuro de Placenta",
+  "subtemaSlug": "go-sangramento-descolamento-prematuro-de-placenta",
+  "tags": [
+   "descolamento-prematuro-de-placenta",
+   "sangramento-terceiro-trimestre",
+   "tetania-uterina",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-063": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Intercorrências Clínicas e Infecciosas na Gestação",
+  "temaSlug": "go-intercorrencias",
+  "subtema": "Infecções Congênitas na Gestação",
+  "subtemaSlug": "go-intercorrencias-infeccoes-congenitas-na-gestacao",
+  "tags": [
+   "toxoplasmose-gestacional",
+   "teste-de-avidez-igg",
+   "pre-natal",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-064": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Avaliação da Vitalidade Fetal",
+  "subtemaSlug": "go-prenatal-avaliacao-da-vitalidade-fetal",
+  "tags": [
+   "cardiotocografia",
+   "vitalidade-fetal",
+   "obstetricia",
+   "categoria-i-ii-iii"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-065": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Sangramento Uterino Anormal",
+  "subtemaSlug": "go-gineco-endocrino-sangramento-uterino-anormal",
+  "tags": [
+   "sangramento-uterino-anormal",
+   "palm-coein",
+   "figo",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-066": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Síndromes Hipertensivas e Metabólicas na Gestação",
+  "temaSlug": "go-shg",
+  "subtema": "Pré-Eclâmpsia, Eclâmpsia e Síndrome HELLP",
+  "subtemaSlug": "go-shg-pre-eclampsia-eclampsia-e-sindrome-hellp",
+  "tags": [
+   "pre-eclampsia-grave",
+   "iminencia-de-eclampsia",
+   "sulfato-de-magnesio",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-067": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Úlceras Genitais e ISTs em Ginecologia",
+  "subtemaSlug": "go-gineco-geral-ulceras-genitais-e-ists-em-ginecologia",
+  "tags": [
+   "cancro-mole",
+   "haemophilus-ducreyi",
+   "ulcera-genital",
+   "ist"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-068": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Fisiologia do Ciclo Menstrual e Amenorreias",
+  "subtemaSlug": "go-gineco-endocrino-fisiologia-do-ciclo-menstrual-e-amenorreias",
+  "tags": [
+   "amenorreia-primaria",
+   "sindrome-de-morris",
+   "cariotipo",
+   "insensibilidade-androgenica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-069": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Indução do Parto e Gestação Pós-Termo",
+  "subtemaSlug": "go-parto-inducao-do-parto-e-gestacao-pos-termo",
+  "tags": [
+   "indice-de-bishop",
+   "inducao-do-parto",
+   "colo-uterino",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-070": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Câncer de Mama",
+  "subtemaSlug": "go-onco-go-rastreamento-e-cancer-de-mama",
+  "tags": [
+   "mamografia",
+   "bi-rads",
+   "nodulo-mamario",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-071": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Partograma e Distocias",
+  "subtemaSlug": "go-parto-partograma-e-distocias",
+  "tags": [
+   "forceps",
+   "kielland",
+   "variedade-transversa",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-072": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Diagnóstico de Gravidez e Modificações Fisiológicas",
+  "subtemaSlug": "go-prenatal-diagnostico-de-gravidez-e-modificacoes-fisiologicas",
+  "tags": [
+   "manobras-de-leopold",
+   "estatica-fetal",
+   "obstetricia",
+   "exame-fisico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-073": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Climatério e Terapia Hormonal",
+  "subtemaSlug": "go-gineco-endocrino-climaterio-e-terapia-hormonal",
+  "tags": [
+   "climaterio",
+   "menopausa",
+   "terapia-hormonal",
+   "tibolona"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-074": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Doença Trofoblástica Gestacional",
+  "subtemaSlug": "go-sangramento-doenca-trofoblastica-gestacional",
+  "tags": [
+   "mola-hidatiforme",
+   "neoplasia-trofoblastica-gestacional",
+   "beta-hcg",
+   "seguimento-pos-molar"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-075": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Endometriose e Adenomiose",
+  "subtemaSlug": "go-gineco-geral-endometriose-e-adenomiose",
+  "tags": [
+   "adenomiose",
+   "sangramento-uterino-anormal",
+   "dismenorreia",
+   "ultrassonografia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-076": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Placenta Prévia, Acretismo e Vasa Prévia",
+  "subtemaSlug": "go-sangramento-placenta-previa-acretismo-e-vasa-previa",
+  "tags": [
+   "placenta-previa",
+   "sangramento-terceiro-trimestre",
+   "cesariana-previa",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-077": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Vulvovaginites e Corrimentos Genitais",
+  "subtemaSlug": "go-gineco-geral-vulvovaginites-e-corrimentos-genitais",
+  "tags": [
+   "tricomoniase",
+   "corrimento-vaginal",
+   "metronidazol",
+   "ist"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-078": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Síndromes Hipertensivas e Metabólicas na Gestação",
+  "temaSlug": "go-shg",
+  "subtema": "Diabetes Mellitus Gestacional e Prévio",
+  "subtemaSlug": "go-shg-diabetes-mellitus-gestacional-e-previo",
+  "tags": [
+   "diabetes-gestacional",
+   "totg-75",
+   "rastreamento-pre-natal",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-079": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Lesões Precursoras do Colo Uterino",
+  "subtemaSlug": "go-onco-go-rastreamento-e-lesoes-precursoras-do-colo-uterino",
+  "tags": [
+   "asc-us",
+   "colpocitologia",
+   "rastreamento-colo-uterino",
+   "inca"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-080": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Mecanismo e Assistência ao Trabalho de Parto",
+  "subtemaSlug": "go-parto-mecanismo-e-assistencia-ao-trabalho-de-parto",
+  "tags": [
+   "laceracao-perineal",
+   "parto-vaginal",
+   "perineo",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-081": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Estudos Epidemiológicos",
+  "subtemaSlug": "mp-epidemio-estudos-epidemiologicos",
+  "tags": [
+   "piramide-das-evidencias",
+   "medicina-baseada-em-evidencias",
+   "revisao-sistematica",
+   "meta-analise"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-082": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Investigação de Surtos e Epidemias",
+  "subtemaSlug": "mp-vigilancia-investigacao-de-surtos-e-epidemias",
+  "tags": [
+   "diagrama-de-controle",
+   "canal-endemico",
+   "epidemia",
+   "vigilancia-epidemiologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-083": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Testes Diagnósticos e Tabela 2x2",
+  "subtemaSlug": "mp-epidemio-testes-diagnosticos-e-tabela-2x2",
+  "tags": [
+   "tabela-2x2",
+   "sensibilidade",
+   "especificidade",
+   "razao-de-verossimilhanca"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-084": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Sistemas de Informação em Saúde",
+  "subtemaSlug": "mp-vigilancia-sistemas-de-informacao-em-saude",
+  "tags": [
+   "sistemas-de-informacao",
+   "scnes",
+   "vigilancia-epidemiologica",
+   "sus"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-085": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "donabedian",
+   "indicadores-de-saude",
+   "estrutura-processo-resultado",
+   "aps"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-086": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Financiamento e Pactos do SUS",
+  "subtemaSlug": "mp-sus-financiamento-e-pactos-do-sus",
+  "tags": [
+   "nob-96",
+   "pab",
+   "financiamento-sus",
+   "atencao-basica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-087": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "lei-8080",
+   "lei-13097",
+   "capital-estrangeiro",
+   "legislacao-sus"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-088": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Método Clínico Centrado na Pessoa e Comunicação",
+  "subtemaSlug": "mp-mfc-metodo-clinico-centrado-na-pessoa-e-comunicacao",
+  "tags": [
+   "mfc",
+   "metodo-clinico-centrado-na-pessoa",
+   "aps",
+   "violencia-domestica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-089": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Método Clínico Centrado na Pessoa e Comunicação",
+  "subtemaSlug": "mp-mfc-metodo-clinico-centrado-na-pessoa-e-comunicacao",
+  "tags": [
+   "decisao-compartilhada",
+   "prescricao-antecipada",
+   "mccp",
+   "antibioticoterapia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-090": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "saude-rural",
+   "equidade",
+   "riscos-ocupacionais",
+   "aps"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-091": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Indicadores de Saúde e Transição Epidemiológica",
+  "subtemaSlug": "mp-epidemio-indicadores-de-saude-e-transicao-epidemiologica",
+  "tags": [
+   "leavell-e-clark",
+   "niveis-de-prevencao",
+   "historia-natural-da-doenca",
+   "insuficiencia-cardiaca"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-092": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "sistemas-de-saude",
+   "beveridge",
+   "bismarck",
+   "semashko"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-093": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "prevencao-quaternaria",
+   "demora-permitida",
+   "iatrogenia",
+   "mfc"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-094": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Vigilância Sanitária, Ambiental e Saúde Planetária",
+  "subtemaSlug": "mp-vigilancia-vigilancia-sanitaria-ambiental-e-saude-planetaria",
+  "tags": [
+   "saude-planetaria",
+   "vigilancia-ambiental",
+   "desmatamento",
+   "ribeirinhos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-095": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Medidas de Associação e Impacto",
+  "subtemaSlug": "mp-epidemio-medidas-de-associacao-e-impacto",
+  "tags": [
+   "ensaio-clinico",
+   "risco-relativo",
+   "odds-ratio",
+   "nnt"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-096": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Redes de Atenção à Saúde e Regulação",
+  "subtemaSlug": "mp-sus-redes-de-atencao-a-saude-e-regulacao",
+  "tags": [
+   "quadruple-aim",
+   "triple-aim",
+   "qualidade-em-saude",
+   "gestao"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-097": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "pnab",
+   "equidade",
+   "esf",
+   "vulnerabilidade-social"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-098": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "rastreamento-populacional",
+   "cancer-de-colo-uterino",
+   "inca",
+   "prevencao-secundaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-099": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Vigilância Sanitária, Ambiental e Saúde Planetária",
+  "subtemaSlug": "mp-vigilancia-vigilancia-sanitaria-ambiental-e-saude-planetaria",
+  "tags": [
+   "paramentacao",
+   "epi",
+   "covid-19",
+   "biosseguranca"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-enare-2021-2022-100": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Ética Médica, Bioética e Medicina Legal",
+  "temaSlug": "mp-etica",
+  "subtema": "Princípios da Bioética e Terminalidade",
+  "subtemaSlug": "mp-etica-principios-da-bioetica-e-terminalidade",
+  "tags": [
+   "comunicacao-de-mas-noticias",
+   "declaracao-de-obito",
+   "cuidados-paliativos",
+   "bioetica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
  "q-enare-2024-001": {
   "grandeAreaId": "clinica_medica",
   "tema": "Hematologia",
@@ -5395,6 +8594,1606 @@
   ],
   "needsTaxonomyReview": false,
   "model": "agent-manual",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-001": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "promocao-da-saude",
+   "carta-de-ottawa",
+   "determinantes-sociais",
+   "intersetorialidade"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-002": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "humanizacao",
+   "pnh",
+   "acolhimento",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-003": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Medicina de Família e Comunidade",
+  "temaSlug": "mp-mfc",
+  "subtema": "Prevenção Quaternária e Rastreamento Populacional",
+  "subtemaSlug": "mp-mfc-prevencao-quaternaria-e-rastreamento-populacional",
+  "tags": [
+   "prevencao-quaternaria",
+   "exames-complementares",
+   "iatrogenia",
+   "rastreamento"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-004": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "determinacao-social",
+   "processo-saude-doenca",
+   "epidemiologia-social",
+   "saude-coletiva"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-005": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "doenca-de-chagas",
+   "atencao-primaria",
+   "doencas-negligenciadas",
+   "busca-ativa"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-006": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Estudos Epidemiológicos",
+  "subtemaSlug": "mp-epidemio-estudos-epidemiologicos",
+  "tags": [
+   "estudo-de-coorte",
+   "estudos-epidemiologicos",
+   "covid-19",
+   "delineamento-de-pesquisa"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-007": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Vigilância Epidemiológica e Notificação Compulsória",
+  "subtemaSlug": "mp-vigilancia-vigilancia-epidemiologica-e-notificacao-compulsoria",
+  "tags": [
+   "covid-19",
+   "quarentena",
+   "rastreamento-de-contatos",
+   "vigilancia-epidemiologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-008": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Vigilância Epidemiológica e Notificação Compulsória",
+  "subtemaSlug": "mp-vigilancia-vigilancia-epidemiologica-e-notificacao-compulsoria",
+  "tags": [
+   "vigilancia-epidemiologica",
+   "monitoramento-continuo",
+   "padrao-de-doencas",
+   "saude-coletiva"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-009": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Estudos Epidemiológicos",
+  "subtemaSlug": "mp-epidemio-estudos-epidemiologicos",
+  "tags": [
+   "medicina-baseada-em-evidencias",
+   "estrategia-pico",
+   "revisao-sistematica",
+   "epidemiologia-clinica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-010": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Vigilância Epidemiológica e Notificação Compulsória",
+  "subtemaSlug": "mp-vigilancia-vigilancia-epidemiologica-e-notificacao-compulsoria",
+  "tags": [
+   "pnvs",
+   "resolucao-588-2018",
+   "vigilancia-em-saude",
+   "financiamento-sus"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-011": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "hanseniase-neural-primaria",
+   "atencao-primaria",
+   "neurite-hansenica",
+   "pqt-mb"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-012": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Controle Social e Participação Popular",
+  "subtemaSlug": "mp-sus-controle-social-e-participacao-popular",
+  "tags": [
+   "lei-8142",
+   "controle-social",
+   "conselhos-de-saude",
+   "paridade"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-013": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "determinantes-sociais-da-saude",
+   "epidemiologia-social",
+   "politicas-publicas",
+   "cndss"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-014": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Investigação de Surtos e Epidemias",
+  "subtemaSlug": "mp-vigilancia-investigacao-de-surtos-e-epidemias",
+  "tags": [
+   "covid-19",
+   "curva-epidemica",
+   "numero-basico-de-reproducao",
+   "vigilancia-epidemiologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-015": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "Atenção Primária à Saúde e ESF",
+  "subtemaSlug": "mp-sus-atencao-primaria-a-saude-e-esf",
+  "tags": [
+   "pnan",
+   "sisvan",
+   "vigilancia-nutricional",
+   "atencao-primaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-016": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Vigilância em Saúde",
+  "temaSlug": "mp-vigilancia",
+  "subtema": "Investigação de Surtos e Epidemias",
+  "subtemaSlug": "mp-vigilancia-investigacao-de-surtos-e-epidemias",
+  "tags": [
+   "doenca-diarreica-aguda",
+   "sivep-dda",
+   "investigacao-de-surtos",
+   "vigilancia-epidemiologica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-017": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Estudos Epidemiológicos",
+  "subtemaSlug": "mp-epidemio-estudos-epidemiologicos",
+  "tags": [
+   "estudo-ecologico",
+   "falacia-ecologica",
+   "estudos-epidemiologicos",
+   "hipertensao-arterial"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-018": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Estudos Epidemiológicos",
+  "subtemaSlug": "mp-epidemio-estudos-epidemiologicos",
+  "tags": [
+   "estudo-de-coorte",
+   "causalidade",
+   "temporalidade",
+   "estudos-epidemiologicos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-019": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "Epidemiologia e Bioestatística",
+  "temaSlug": "mp-epidemio",
+  "subtema": "Indicadores de Saúde e Transição Epidemiológica",
+  "subtemaSlug": "mp-epidemio-indicadores-de-saude-e-transicao-epidemiologica",
+  "tags": [
+   "indicadores-de-saude",
+   "medidas-de-frequencia",
+   "incidencia-e-prevalencia",
+   "epidemiologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-020": {
+  "grandeAreaId": "medicina_preventiva",
+  "tema": "SUS, Políticas Públicas e Gestão em Saúde",
+  "temaSlug": "mp-sus",
+  "subtema": "História, Princípios e Leis Orgânicas do SUS",
+  "subtemaSlug": "mp-sus-historia-principios-e-leis-organicas-do-sus",
+  "tags": [
+   "promocao-da-saude",
+   "pnps",
+   "carta-de-ottawa",
+   "politicas-de-saude"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-021": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Síndrome Nefrítica e Glomerulonefrites",
+  "subtemaSlug": "cm-nefro-sindrome-nefritica-e-glomerulonefrites",
+  "tags": [
+   "sindrome-de-goodpasture",
+   "glomerulonefrite-rapidamente-progressiva",
+   "sindrome-pulmao-rim",
+   "anti-mbg"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-022": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Complicações da Cirrose",
+  "subtemaSlug": "cm-gastro-complicacoes-da-cirrose",
+  "tags": [
+   "peritonite-bacteriana-secundaria",
+   "cirrose-hepatica",
+   "criterios-de-runyon",
+   "ascite"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-023": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Injúria Renal Aguda",
+  "subtemaSlug": "cm-nefro-injuria-renal-aguda",
+  "tags": [
+   "ateroembolismo-por-colesterol",
+   "injuria-renal-aguda",
+   "eosinofiluria",
+   "cateterismo-cardiaco"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-024": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Insuficiência Cardíaca",
+  "subtemaSlug": "cm-cardio-insuficiencia-cardiaca",
+  "tags": [
+   "bendopneia",
+   "insuficiencia-cardiaca",
+   "semiologia-cardiologica",
+   "dispneia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-025": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Distúrbios do Cálcio e Paratireoide",
+  "subtemaSlug": "cm-endocrino-disturbios-do-calcio-e-paratireoide",
+  "tags": [
+   "hipercalcemia",
+   "pthrp",
+   "metabolismo-mineral",
+   "endocrinologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-026": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Perioperatório, Cicatrização e Anestesiologia",
+  "temaSlug": "cg-periop",
+  "subtema": "Complicações Pós-Operatórias e Infecção de Sítio Cirúrgico",
+  "subtemaSlug": "cg-periop-complicacoes-pos-operatorias-e-infeccao-de-sitio-cirurgico",
+  "tags": [
+   "infeccao-pos-operatoria",
+   "pneumonia-nosocomial",
+   "vrsa",
+   "linezolida"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-027": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Nefrologia",
+  "temaSlug": "cm-nefro",
+  "subtema": "Distúrbios Ácido-Básicos",
+  "subtemaSlug": "cm-nefro-disturbios-acido-basicos",
+  "tags": [
+   "acidose-metabolica",
+   "hiato-anionico",
+   "gap-osmolar",
+   "etilenoglicol"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-028": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Diabetes Mellitus - Diagnóstico e Tratamento",
+  "subtemaSlug": "cm-endocrino-diabetes-mellitus-diagnostico-e-tratamento",
+  "tags": [
+   "diabetes-mellitus-tipo-2",
+   "antidiabeticos-orais",
+   "metformina",
+   "pioglitazona"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-029": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Esclerose Sistêmica e Miopatias Inflamatórias",
+  "subtemaSlug": "cm-reumato-esclerose-sistemica-e-miopatias-inflamatorias",
+  "tags": [
+   "fenomeno-de-raynaud",
+   "amlodipina",
+   "vasoespasmo",
+   "esclerose-sistemica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-030": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Insuficiência Respiratória e Ventilação Mecânica",
+  "subtemaSlug": "cm-pneumo-insuficiencia-respiratoria-e-ventilacao-mecanica",
+  "tags": [
+   "apneia-obstrutiva-do-sono",
+   "polissonografia",
+   "cpap",
+   "indice-apneia-hipopneia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-031": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Nódulos e Câncer de Tireoide",
+  "subtemaSlug": "cm-endocrino-nodulos-e-cancer-de-tireoide",
+  "tags": [
+   "nodulo-tireoidiano",
+   "tsh-suprimido",
+   "cintilografia-de-tireoide",
+   "adenoma-toxico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-032": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Endocardite Infecciosa",
+  "subtemaSlug": "cm-cardio-endocardite-infecciosa",
+  "tags": [
+   "endocardite-infecciosa",
+   "valva-tricuspide",
+   "staphylococcus-aureus",
+   "drogas-injetaveis"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-033": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Lúpus Eritematoso Sistêmico",
+  "subtemaSlug": "cm-reumato-lupus-eritematoso-sistemico",
+  "tags": [
+   "lupus-induzido-por-drogas",
+   "anti-histona",
+   "autoanticorpos",
+   "questao-anulada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-034": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Derrame Pleural",
+  "subtemaSlug": "cm-pneumo-derrame-pleural",
+  "tags": [
+   "derrame-pleural",
+   "criterios-de-light",
+   "exsudato",
+   "toracocentese"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-035": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Diabetes Mellitus - Diagnóstico e Tratamento",
+  "subtemaSlug": "cm-endocrino-diabetes-mellitus-diagnostico-e-tratamento",
+  "tags": [
+   "diabetes-mellitus",
+   "criterios-diagnosticos",
+   "totg",
+   "glicemia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-036": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Asma na Infância e Fibrose Cística",
+  "subtemaSlug": "ped-pneumo-ped-asma-na-infancia-e-fibrose-cistica",
+  "tags": [
+   "asma-na-adolescencia",
+   "gina",
+   "ics-formoterol",
+   "etapa-1"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-037": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Cardiologia",
+  "temaSlug": "cm-cardio",
+  "subtema": "Síndrome Coronariana Aguda sem Supra de ST",
+  "subtemaSlug": "cm-cardio-sindrome-coronariana-aguda-sem-supra-de-st",
+  "tags": [
+   "sindrome-coronariana-aguda",
+   "infarto-de-vd",
+   "pre-carga",
+   "contraindicacao-nitrato"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-038": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Doença Inflamatória Intestinal",
+  "subtemaSlug": "cm-gastro-doenca-inflamatoria-intestinal",
+  "tags": [
+   "retocolite-ulcerativa",
+   "doenca-de-crohn",
+   "manifestacoes-extraintestinais",
+   "artrite"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-039": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Hematologia",
+  "temaSlug": "cm-hemato",
+  "subtema": "Anemias Carenciais",
+  "subtemaSlug": "cm-hemato-anemias-carenciais",
+  "tags": [
+   "anemia",
+   "reticulocitose",
+   "sangramento-gastrointestinal",
+   "endoscopia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-040": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Endocrinologia e Metabologia",
+  "temaSlug": "cm-endocrino",
+  "subtema": "Diabetes Mellitus - Diagnóstico e Tratamento",
+  "subtemaSlug": "cm-endocrino-diabetes-mellitus-diagnostico-e-tratamento",
+  "tags": [
+   "diabetes-mellitus-tipo-2",
+   "insuficiencia-cardiaca",
+   "dapagliflozina",
+   "isglt2"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-041": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Gastroenterologia e Hepatologia",
+  "temaSlug": "cm-gastro",
+  "subtema": "Cirrose Hepática e Hipertensão Portal",
+  "subtemaSlug": "cm-gastro-cirrose-hepatica-e-hipertensao-portal",
+  "tags": [
+   "hipertensao-portal",
+   "cirrose-hepatica",
+   "hemodinamica-hepatica",
+   "sinusoides"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-042": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Pneumologia",
+  "temaSlug": "cm-pneumo",
+  "subtema": "Doenças Pulmonares Intersticiais",
+  "subtemaSlug": "cm-pneumo-doencas-pulmonares-intersticiais",
+  "tags": [
+   "pneumonite-por-hipersensibilidade",
+   "alveolite-alergica",
+   "doenca-intersticial",
+   "diagnostico-laboratorial"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-043": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Reumatologia",
+  "temaSlug": "cm-reumato",
+  "subtema": "Vasculites Sistêmicas",
+  "subtemaSlug": "cm-reumato-vasculites-sistemicas",
+  "tags": [
+   "sindrome-de-behcet",
+   "ulceras-orais-e-genitais",
+   "vasculite",
+   "aftas-bipolares"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-044": {
+  "grandeAreaId": "clinica_medica",
+  "tema": "Psiquiatria",
+  "temaSlug": "cm-psiq",
+  "subtema": "Transtornos de Ansiedade, TOC e TEPT",
+  "subtemaSlug": "cm-psiq-transtornos-de-ansiedade-toc-e-tept",
+  "tags": [
+   "transtorno-de-ansiedade-generalizada",
+   "ansiedade",
+   "psiquiatria",
+   "dsm-5"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-045": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Abdome Agudo",
+  "temaSlug": "cg-abdome",
+  "subtema": "Abdome Agudo Hemorrágico",
+  "subtemaSlug": "cg-abdome-abdome-agudo-hemorragico",
+  "tags": [
+   "pancreatite-aguda",
+   "hemorragia-retroperitoneal",
+   "abdome-agudo",
+   "ileo-paralitico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-046": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Hérnias e Parede Abdominal",
+  "temaSlug": "cg-hernias",
+  "subtema": "Complicações de Hérnias",
+  "subtemaSlug": "cg-hernias-complicacoes-de-hernias",
+  "tags": [
+   "hernia-de-amyand",
+   "hernia-inguinal",
+   "apendicite-aguda",
+   "eponimos-cirurgicos"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-047": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Vias Biliares, Fígado e Pâncreas Cirúrgico",
+  "temaSlug": "cg-biliar",
+  "subtema": "Colelitíase e Colecistite Aguda",
+  "subtemaSlug": "cg-biliar-colelitiase-e-colecistite-aguda",
+  "tags": [
+   "lama-biliar",
+   "colelitiase",
+   "vesicula-biliar",
+   "ultrassonografia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-048": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Urologia",
+  "temaSlug": "cg-uro",
+  "subtema": "Neoplasias de Rim, Bexiga e Testículo",
+  "subtemaSlug": "cg-uro-neoplasias-de-rim-bexiga-e-testiculo",
+  "tags": [
+   "cancer-de-testiculo",
+   "tumor-nao-seminomatoso",
+   "retroperitonio",
+   "metastase-linfonodal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-049": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Câncer de Ovário e Massas Anexiais",
+  "subtemaSlug": "go-onco-go-cancer-de-ovario-e-massas-anexiais",
+  "tags": [
+   "disgerminoma",
+   "tumor-de-celulas-germinativas",
+   "cancer-de-ovario",
+   "radiossensibilidade"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-050": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Câncer de Mama",
+  "subtemaSlug": "go-onco-go-rastreamento-e-cancer-de-mama",
+  "tags": [
+   "bi-rads",
+   "mamografia",
+   "rastreamento-cancer-de-mama",
+   "bi-rads-0"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-051": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Vulvovaginites e Corrimentos Genitais",
+  "subtemaSlug": "go-gineco-geral-vulvovaginites-e-corrimentos-genitais",
+  "tags": [
+   "cisto-de-naboth",
+   "colo-uterino",
+   "metaplasia-escamosa",
+   "ginecologia-geral"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-052": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Incontinência Urinária e Prolapsos Genitais",
+  "subtemaSlug": "go-gineco-geral-incontinencia-urinaria-e-prolapsos-genitais",
+  "tags": [
+   "rotura-perineal",
+   "laceracao-perineal",
+   "assoalho-pelvico",
+   "esfincter-anal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-053": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Sepse Neonatal e Infecções Congênitas no RN",
+  "subtemaSlug": "ped-neo-sepse-neonatal-e-infeccoes-congenitas-no-rn",
+  "tags": [
+   "toxoplasmose-congenita",
+   "tetrade-de-sabin",
+   "infeccoes-congenitas",
+   "neonatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-054": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Triagens Neonatais",
+  "subtemaSlug": "ped-neo-triagens-neonatais",
+  "tags": [
+   "teste-do-pezinho",
+   "triagem-neonatal",
+   "pntn",
+   "fibrose-cistica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-055": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Convulsão Febril e Emergências Neurológicas",
+  "subtemaSlug": "ped-emerg-ped-convulsao-febril-e-emergencias-neurologicas",
+  "tags": [
+   "convulsoes-neonatais",
+   "canalopatia",
+   "heranca-autossomica-dominante",
+   "neonatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-056": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Urologia",
+  "temaSlug": "cg-uro",
+  "subtema": "Trauma Urológico e Litíase Cirúrgica",
+  "subtemaSlug": "cg-uro-trauma-urologico-e-litiase-cirurgica",
+  "tags": [
+   "litiase-ureteral",
+   "rim-unico",
+   "cateter-duplo-j",
+   "injuria-renal-aguda"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-057": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Urologia",
+  "temaSlug": "cg-uro",
+  "subtema": "Trauma Urológico e Litíase Cirúrgica",
+  "subtemaSlug": "cg-uro-trauma-urologico-e-litiase-cirurgica",
+  "tags": [
+   "nefrolitiase",
+   "nefrolitotripsia-percutanea",
+   "calculo-renal",
+   "urologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-058": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Hérnias e Parede Abdominal",
+  "temaSlug": "cg-hernias",
+  "subtema": "Hérnia Inguinal e Femoral",
+  "subtemaSlug": "cg-hernias-hernia-inguinal-e-femoral",
+  "tags": [
+   "hernia-inguinal-pediatrica",
+   "hidrocele-comunicante",
+   "herniorrafia-sem-tela",
+   "cirurgia-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-059": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Cirurgia do Aparelho Digestivo e Coloproctologia",
+  "temaSlug": "cg-cad",
+  "subtema": "Câncer Colorretal e Pólipos",
+  "subtemaSlug": "cg-cad-cancer-colorretal-e-polipos",
+  "tags": [
+   "carcinoma-espinocelular-anal",
+   "protocolo-de-nigro",
+   "quimiorradioterapia",
+   "coloproctologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-060": {
+  "grandeAreaId": "cirurgia_geral",
+  "tema": "Trauma e ATLS",
+  "temaSlug": "cg-trauma",
+  "subtema": "Trauma Cranioencefálico e Raquimedular",
+  "subtemaSlug": "cg-trauma-trauma-cranioencefalico-e-raquimedular",
+  "tags": [
+   "hematoma-extradural",
+   "intervalo-lucido",
+   "herniacao-uncal",
+   "traumatismo-cranioencefalico"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-061": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Fisiologia do Ciclo Menstrual e Amenorreias",
+  "subtemaSlug": "go-gineco-endocrino-fisiologia-do-ciclo-menstrual-e-amenorreias",
+  "tags": [
+   "prolactinoma",
+   "macroadenoma-hipofisario",
+   "agonista-dopaminergico",
+   "amenorreia-secundaria"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-062": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Úlceras Genitais e ISTs em Ginecologia",
+  "subtemaSlug": "go-gineco-geral-ulceras-genitais-e-ists-em-ginecologia",
+  "tags": [
+   "sifilis-primaria",
+   "cancro-duro",
+   "ulcera-genital",
+   "penicilina-benzatina"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-063": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Planejamento Familiar e Anticoncepção",
+  "subtemaSlug": "go-gineco-endocrino-planejamento-familiar-e-anticoncepcao",
+  "tags": [
+   "larc",
+   "anticoncepcao-na-adolescencia",
+   "criterios-oms",
+   "dispositivo-intrauterino"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-064": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Doenças Benignas da Mama",
+  "subtemaSlug": "go-onco-go-doencas-benignas-da-mama",
+  "tags": [
+   "fibroadenoma",
+   "nodulo-mamario-benigno",
+   "bi-rads-3",
+   "mastologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-065": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Lesões Precursoras do Colo Uterino",
+  "subtemaSlug": "go-onco-go-rastreamento-e-lesoes-precursoras-do-colo-uterino",
+  "tags": [
+   "hsil",
+   "colposcopia",
+   "rastreamento-colo-uterino",
+   "lesao-intraepitelial"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-066": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Pré-Natal e Fisiologia Obstétrica",
+  "temaSlug": "go-prenatal",
+  "subtema": "Assistência Pré-Natal de Baixo Risco",
+  "subtemaSlug": "go-prenatal-assistencia-pre-natal-de-baixo-risco",
+  "tags": [
+   "translucencia-nucal",
+   "rastreamento-aneuploidias",
+   "primeiro-trimestre",
+   "pre-natal"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-067": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Síndromes Hipertensivas e Metabólicas na Gestação",
+  "temaSlug": "go-shg",
+  "subtema": "Pré-Eclâmpsia, Eclâmpsia e Síndrome HELLP",
+  "subtemaSlug": "go-shg-pre-eclampsia-eclampsia-e-sindrome-hellp",
+  "tags": [
+   "iminencia-de-eclampsia",
+   "sulfato-de-magnesio",
+   "hidralazina",
+   "betametasona"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-068": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Partograma e Distocias",
+  "subtemaSlug": "go-parto-partograma-e-distocias",
+  "tags": [
+   "partograma",
+   "parada-secundaria-da-descida",
+   "desproporcao-cefalopelvica",
+   "cesarea"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-069": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Abortamento e Incompetência Istmocervical",
+  "subtemaSlug": "go-sangramento-abortamento-e-incompetencia-istmocervical",
+  "tags": [
+   "abortamento-incompleto",
+   "curetagem-uterina",
+   "sangramento-primeiro-trimestre",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-070": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Fisiologia do Ciclo Menstrual e Amenorreias",
+  "subtemaSlug": "go-gineco-endocrino-fisiologia-do-ciclo-menstrual-e-amenorreias",
+  "tags": [
+   "sindrome-de-sheehan",
+   "necrose-hipofisaria",
+   "amenorreia-secundaria",
+   "hemorragia-pos-parto"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-071": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Placenta Prévia, Acretismo e Vasa Prévia",
+  "subtemaSlug": "go-sangramento-placenta-previa-acretismo-e-vasa-previa",
+  "tags": [
+   "placenta-previa-centro-total",
+   "cesariana",
+   "sangramento-terceiro-trimestre",
+   "obstetricia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-072": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Parto, Prematuridade e Puerpério",
+  "temaSlug": "go-parto",
+  "subtema": "Rotura Prematura de Membranas Ovulares",
+  "subtemaSlug": "go-parto-rotura-prematura-de-membranas-ovulares",
+  "tags": [
+   "corioamnionite",
+   "rpmo",
+   "inducao-do-parto",
+   "antibioticoterapia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-073": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Síndromes Hipertensivas e Metabólicas na Gestação",
+  "temaSlug": "go-shg",
+  "subtema": "Pré-Eclâmpsia, Eclâmpsia e Síndrome HELLP",
+  "subtemaSlug": "go-shg-pre-eclampsia-eclampsia-e-sindrome-hellp",
+  "tags": [
+   "iminencia-de-eclampsia",
+   "restricao-de-crescimento-fetal",
+   "oligoamnio",
+   "pre-eclampsia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-074": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Intercorrências Clínicas e Infecciosas na Gestação",
+  "temaSlug": "go-intercorrencias",
+  "subtema": "ITU, Tromboembolismo e Intercorrências Clínicas",
+  "subtemaSlug": "go-intercorrencias-itu-tromboembolismo-e-intercorrencias-clinicas",
+  "tags": [
+   "hipotireoidismo-na-gestacao",
+   "levotiroxina",
+   "pre-natal",
+   "intercorrencias-clinicas"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-075": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Sangramentos da Gestação",
+  "temaSlug": "go-sangramento",
+  "subtema": "Doença Hemolítica Perinatal",
+  "subtemaSlug": "go-sangramento-doenca-hemolitica-perinatal",
+  "tags": [
+   "aloimunizacao-rh",
+   "doenca-hemolitica-perinatal",
+   "doppler-acm",
+   "coombs-indireto"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-076": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Endometriose e Adenomiose",
+  "subtemaSlug": "go-gineco-geral-endometriose-e-adenomiose",
+  "tags": [
+   "adenomiose",
+   "sangramento-uterino-anormal",
+   "dismenorreia",
+   "ressonancia-magnetica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-077": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Miomatose Uterina e Pólipos",
+  "subtemaSlug": "go-gineco-geral-miomatose-uterina-e-polipos",
+  "tags": [
+   "miomatose-uterina",
+   "histerectomia",
+   "sangramento-uterino-anormal",
+   "tratamento-definitivo"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-078": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Oncologia Ginecológica e Mastologia",
+  "temaSlug": "go-onco-go",
+  "subtema": "Rastreamento e Câncer de Mama",
+  "subtemaSlug": "go-onco-go-rastreamento-e-cancer-de-mama",
+  "tags": [
+   "bi-rads-0",
+   "mamografia",
+   "rastreamento-de-cancer-de-mama",
+   "mastologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-079": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Endócrina e Reprodutiva",
+  "temaSlug": "go-gineco-endocrino",
+  "subtema": "Climatério e Terapia Hormonal",
+  "subtemaSlug": "go-gineco-endocrino-climaterio-e-terapia-hormonal",
+  "tags": [
+   "climaterio",
+   "terapia-hormonal",
+   "fogachos",
+   "sintomas-vasomotores"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-080": {
+  "grandeAreaId": "ginecologia_obstetricia",
+  "tema": "Ginecologia Geral e Uroginecologia",
+  "temaSlug": "go-gineco-geral",
+  "subtema": "Endometriose e Adenomiose",
+  "subtemaSlug": "go-gineco-geral-endometriose-e-adenomiose",
+  "tags": [
+   "endometriose",
+   "dismenorreia-progressiva",
+   "infertilidade-conjugal",
+   "dor-pelvica-cronica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-081": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Tuberculose e Arboviroses na Infância",
+  "subtemaSlug": "ped-infecto-ped-tuberculose-e-arboviroses-na-infancia",
+  "tags": [
+   "tuberculose-infantil",
+   "sistema-de-pontuacao-ms",
+   "ppd",
+   "tosse-prolongada"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-082": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "Diarreia Aguda e Desidratação",
+  "subtemaSlug": "ped-gastro-nefro-ped-diarreia-aguda-e-desidratacao",
+  "tags": [
+   "desidratacao-grave",
+   "plano-c",
+   "diarreia-aguda",
+   "hidratacao-venosa"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-083": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Doenças Exantemáticas",
+  "subtemaSlug": "ped-infecto-ped-doencas-exantematicas",
+  "tags": [
+   "escabiose",
+   "permetrina",
+   "lactente",
+   "prurido-noturno"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-084": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Sepse Neonatal e Infecções Congênitas no RN",
+  "subtemaSlug": "ped-neo-sepse-neonatal-e-infeccoes-congenitas-no-rn",
+  "tags": [
+   "sifilis-congenita",
+   "vdrl",
+   "penicilina-cristalina",
+   "neonatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-085": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Infecções de Vias Aéreas Superiores",
+  "subtemaSlug": "ped-pneumo-ped-infeccoes-de-vias-aereas-superiores",
+  "tags": [
+   "crupe-viral",
+   "laringotraqueite",
+   "estridor-em-repouso",
+   "epinefrina"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-086": {
+  "grandeAreaId": "pediatria",
+  "tema": "Emergências Pediátricas e Proteção Infantil",
+  "temaSlug": "ped-emerg-ped",
+  "subtema": "Convulsão Febril e Emergências Neurológicas",
+  "subtemaSlug": "ped-emerg-ped-convulsao-febril-e-emergencias-neurologicas",
+  "tags": [
+   "convulsao-febril",
+   "crise-febril-simples",
+   "heranca-familiar",
+   "neurologia-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-087": {
+  "grandeAreaId": "pediatria",
+  "tema": "Imunizações",
+  "temaSlug": "ped-vacinas",
+  "subtema": "Calendário Nacional de Vacinação - PNI",
+  "subtemaSlug": "ped-vacinas-calendario-nacional-de-vacinacao-pni",
+  "tags": [
+   "calendario-vacinal",
+   "vacinacao-em-atraso",
+   "pni",
+   "rotavirus"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-088": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Alimentação Complementar e Carências Nutricionais",
+  "subtemaSlug": "ped-puericultura-alimentacao-complementar-e-carencias-nutricionais",
+  "tags": [
+   "micronutrientes",
+   "vitamina-a",
+   "suplementacao-infantil",
+   "aleitamento-materno"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-089": {
+  "grandeAreaId": "pediatria",
+  "tema": "Gastroenterologia e Nefrologia Pediátrica",
+  "temaSlug": "ped-gastro-nefro-ped",
+  "subtema": "ITU e Malformações Urinárias em Pediatria",
+  "subtemaSlug": "ped-gastro-nefro-ped-itu-e-malformacoes-urinarias-em-pediatria",
+  "tags": [
+   "criptorquidia",
+   "testiculo-impalpavel",
+   "laparoscopia",
+   "orquidopexia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-090": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Doenças Exantemáticas",
+  "subtemaSlug": "ped-infecto-ped-doencas-exantematicas",
+  "tags": [
+   "varicela",
+   "doenca-exantematica",
+   "imunizacao",
+   "vzig"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-091": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Doença de Kawasaki e Vasculite por IgA",
+  "subtemaSlug": "ped-cardio-hemato-ped-doenca-de-kawasaki-e-vasculite-por-iga",
+  "tags": [
+   "sim-p",
+   "covid-19-pediatrica",
+   "criterios-diagnosticos",
+   "kawasaki"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-092": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Doença de Kawasaki e Vasculite por IgA",
+  "subtemaSlug": "ped-cardio-hemato-ped-doenca-de-kawasaki-e-vasculite-por-iga",
+  "tags": [
+   "sim-p",
+   "tratamento-sim-p",
+   "gamaglobulina",
+   "covid-19-pediatrica"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-093": {
+  "grandeAreaId": "pediatria",
+  "tema": "Cardiologia, Hematologia e Oncologia Pediátrica",
+  "temaSlug": "ped-cardio-hemato-ped",
+  "subtema": "Cardiopatias Congênitas",
+  "subtemaSlug": "ped-cardio-hemato-ped-cardiopatias-congenitas",
+  "tags": [
+   "coarctacao-da-aorta",
+   "cardiopatia-congenita",
+   "diferencial-de-pulsos",
+   "neonatologia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-094": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Doenças Exantemáticas",
+  "subtemaSlug": "ped-infecto-ped-doencas-exantematicas",
+  "tags": [
+   "sindrome-dress",
+   "carbamazepina",
+   "eosinofilia",
+   "farmacodermia"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-095": {
+  "grandeAreaId": "pediatria",
+  "tema": "Puericultura, Crescimento e Nutrição",
+  "temaSlug": "ped-puericultura",
+  "subtema": "Aleitamento Materno e Fórmulas Infantis",
+  "subtemaSlug": "ped-puericultura-aleitamento-materno-e-formulas-infantis",
+  "tags": [
+   "aleitamento-materno",
+   "covid-19",
+   "alojamento-conjunto",
+   "banco-de-leite"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-096": {
+  "grandeAreaId": "pediatria",
+  "tema": "Imunizações",
+  "temaSlug": "ped-vacinas",
+  "subtema": "Calendário Nacional de Vacinação - PNI",
+  "subtemaSlug": "ped-vacinas-calendario-nacional-de-vacinacao-pni",
+  "tags": [
+   "vacinacao-do-adolescente",
+   "hpv",
+   "dtpa",
+   "sbp"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-097": {
+  "grandeAreaId": "pediatria",
+  "tema": "Pneumologia Pediátrica",
+  "temaSlug": "ped-pneumo-ped",
+  "subtema": "Pneumonia Adquirida na Comunidade em Pediatria",
+  "subtemaSlug": "ped-pneumo-ped-pneumonia-adquirida-na-comunidade-em-pediatria",
+  "tags": [
+   "pneumonia-comunitaria",
+   "pediatria",
+   "taquipneia",
+   "radiografia-de-torax"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-098": {
+  "grandeAreaId": "pediatria",
+  "tema": "Neonatologia",
+  "temaSlug": "ped-neo",
+  "subtema": "Sepse Neonatal e Infecções Congênitas no RN",
+  "subtemaSlug": "ped-neo-sepse-neonatal-e-infeccoes-congenitas-no-rn",
+  "tags": [
+   "recem-nascido",
+   "covid-19",
+   "cuidados-neonatais",
+   "prevencao"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-099": {
+  "grandeAreaId": "pediatria",
+  "tema": "Infectologia Pediátrica e Exantemáticas",
+  "temaSlug": "ped-infecto-ped",
+  "subtema": "Doenças Exantemáticas",
+  "subtemaSlug": "ped-infecto-ped-doencas-exantematicas",
+  "tags": [
+   "doencas-exantematicas",
+   "eritema-infeccioso",
+   "mao-pe-boca",
+   "exantema-subito"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
+  "confidence": "alta"
+ },
+ "q-uepa-2021-100": {
+  "grandeAreaId": "pediatria",
+  "tema": "Imunizações",
+  "temaSlug": "ped-vacinas",
+  "subtema": "Calendário Nacional de Vacinação - PNI",
+  "subtemaSlug": "ped-vacinas-calendario-nacional-de-vacinacao-pni",
+  "tags": [
+   "vacina-bcg",
+   "calendario-vacinal",
+   "imunossupressao",
+   "hanseniase"
+  ],
+  "needsTaxonomyReview": false,
+  "model": "agent-offline",
   "confidence": "alta"
  },
  "q-uepa-2022-001": {

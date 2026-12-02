@@ -30,7 +30,6 @@ import {
 import { DEFAULT_USER_PROFILE, INITIAL_LIVE_PEERS } from '../data/rankingSeed';
 import { GRANDES_AREAS, MEDICAL_CODENAMES } from '../data/taxonomy';
 import {
-  computeBayesianAccuracy,
   computeDifficulty,
   computePerformanceStatus,
   computeWeightedScore,
@@ -852,79 +851,6 @@ export function useMedR1Store(options?: {
     setBankVersion((v) => v + 1);
     return newQuestions.length;
   }, []);
-
-  const generateAiCommentaryForQuestion = useCallback(
-    async (question: MedicalQuestion): Promise<MedicalQuestion> => {
-      const res = await fetch('/api/questions/comment', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question }),
-      });
-      const data = (await res.json().catch(() => ({}))) as {
-        grandeAreaId?: GrandeAreaId;
-        grandeArea?: string;
-        tema?: string;
-        subtema?: string;
-        comentarioGeral?: string;
-        alternativas?: MedicalQuestion['alternativas'];
-        taxaAcertoGlobal?: number;
-        referencias?: string[];
-        labTable?: MedicalQuestion['labTable'];
-        error?: string;
-      };
-      if (!res.ok) {
-        throw new Error(data.error || `Falha ao gerar comentário (HTTP ${res.status}).`);
-      }
-
-      const nextBaseAccuracy = question.anulada
-        ? 0
-        : data.taxaAcertoGlobal ?? question.taxaAcertoBase ?? question.taxaAcertoGlobal;
-      const existingAttempts = question.tentativasGlobais ?? 0;
-      const existingHits = question.acertosGlobais ?? 0;
-      const nextGlobalAccuracy =
-        existingAttempts > 0
-          ? computeBayesianAccuracy({
-              baseAccuracy: nextBaseAccuracy,
-              realAttempts: existingAttempts,
-              realHits: existingHits,
-              anulada: question.anulada,
-            })
-          : nextBaseAccuracy;
-
-      const enriched: MedicalQuestion = {
-        ...question,
-        grandeAreaId: data.grandeAreaId ?? question.grandeAreaId,
-        grandeArea: data.grandeArea ?? question.grandeArea,
-        tema: data.tema ?? question.tema,
-        subtema: data.subtema ?? question.subtema,
-        comentarioGeral: data.comentarioGeral || question.comentarioGeral,
-        alternativas:
-          Array.isArray(data.alternativas) && data.alternativas.length === question.alternativas.length
-            ? question.alternativas.map((orig, idx) => ({
-                ...orig,
-                explanation: data.alternativas![idx]?.explanation || orig.explanation,
-                communityPct: data.alternativas![idx]?.communityPct ?? orig.communityPct,
-              }))
-            : question.alternativas,
-        taxaAcertoBase: nextBaseAccuracy,
-        taxaAcertoGlobal: nextGlobalAccuracy,
-        referencias:
-          Array.isArray(data.referencias) && data.referencias.length > 0
-            ? data.referencias
-            : question.referencias,
-        ...(data.labTable && data.labTable.length > 0 ? { labTable: data.labTable } : {}),
-        needsAiCommentary: false,
-        importedAt: new Date().toISOString(),
-      };
-
-      const updated = await saveImportedQuestionsToDB([enriched]);
-      setImportedQuestionsCache(updated);
-      setImportedQuestions(updated);
-      setBankVersion((v) => v + 1);
-      return enriched;
-    },
-    []
-  );
 
   const deleteImportedQuestion = useCallback(async (questionId: string) => {
     const updated = await deleteImportedQuestionFromDB(questionId);
@@ -2476,7 +2402,6 @@ export function useMedR1Store(options?: {
     ensureExamLoadedForQuestionId,
     bankVersion,
     importQuestions,
-    generateAiCommentaryForQuestion,
     deleteImportedQuestion,
     deleteImportedBatch,
     clearImportedQuestions,

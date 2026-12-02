@@ -12,6 +12,7 @@ import {
   type ExamCatalogEntry,
 } from '../data/examCatalog';
 import { GRANDES_AREAS } from '../data/taxonomy';
+import { CLINICAL_DIFFICULTY_PRIORS } from './difficultyCalibration';
 
 const DB_NAME = 'medr1_question_bank_db';
 const DB_VERSION = 1;
@@ -376,6 +377,8 @@ export async function clearAllImportedQuestionsFromDB(): Promise<void> {
 }
 
 export interface RawStructuredQuestion {
+  id?: string;
+  code?: string;
   numeroOriginal: number;
   enunciado: string;
   alternativas: Array<{
@@ -389,15 +392,24 @@ export interface RawStructuredQuestion {
   grandeArea?: string;
   tema?: string;
   subtema?: string;
+  temaSlug?: string;
+  subtemaSlug?: string;
+  tags?: string[];
+  taxonomyVersion?: string;
   instituicao?: string;
   banca?: string;
   estado?: string;
   regiao?: string;
   ano?: number;
   tipoProva?: ExamType;
+  taxaAcertoBase?: number;
+  taxaAcertoGlobal?: number;
+  analiseBanca?: MedicalQuestion['analiseBanca'];
+  mapaDistratores?: Record<string, string>;
   comentarioGeral?: string;
+  perolaClinica?: string;
   referencias?: string[];
-  needsAiEnrichment: boolean;
+  hasCompleteCommentary: boolean;
 }
 
 const VALID_LETTERS: AlternativeLetter[] = ['A', 'B', 'C', 'D', 'E'];
@@ -560,12 +572,27 @@ function recordToRawQuestion(
   const grandeAreaId = normalizeGrandeAreaId(rec.grandeAreaId ?? rec.grande_area ?? rec.grandeArea);
   const tema = String(rec.tema ?? '').trim() || undefined;
   const subtema = String(rec.subtema ?? '').trim() || undefined;
-  const comentarioGeral = String(rec.comentarioGeral ?? rec.comentario_geral ?? rec.comentario ?? '').trim() || undefined;
+  const temaSlug = typeof rec.temaSlug === 'string' && rec.temaSlug.trim() ? rec.temaSlug.trim() : undefined;
+  const subtemaSlug =
+    typeof rec.subtemaSlug === 'string' && rec.subtemaSlug.trim() ? rec.subtemaSlug.trim() : undefined;
+  const taxonomyVersion =
+    typeof rec.taxonomyVersion === 'string' && rec.taxonomyVersion.trim()
+      ? rec.taxonomyVersion.trim()
+      : undefined;
+  const tags = Array.isArray(rec.tags)
+    ? rec.tags.map((t) => String(t).trim()).filter(Boolean)
+    : undefined;
+  const comentarioGeral =
+    String(rec.comentarioGeral ?? rec.comentario_geral ?? rec.comentario ?? '').trim() || undefined;
+  const perolaClinica =
+    String(rec.perolaClinica ?? rec.perola_clinica ?? '').trim() || undefined;
 
   const hasAllExplanations = alternativas.every(
     (a) => typeof a.explanation === 'string' && a.explanation.length >= 10
   );
-  const needsAiEnrichment = !(grandeAreaId && tema && subtema && comentarioGeral && hasAllExplanations);
+  const hasCompleteCommentary = Boolean(
+    grandeAreaId && tema && subtema && comentarioGeral && hasAllExplanations
+  );
 
   const rawRefs = rec.referencias;
   const referencias = Array.isArray(rawRefs)
@@ -578,8 +605,49 @@ function recordToRawQuestion(
     : undefined;
 
   const parsedYear = Number(rec.ano);
+  const parsedTaxaBase = Number(rec.taxaAcertoBase);
+  const parsedTaxaGlobal = Number(rec.taxaAcertoGlobal);
+
+  const rawAnalise =
+    rec.analiseBanca && typeof rec.analiseBanca === 'object'
+      ? (rec.analiseBanca as Record<string, unknown>)
+      : null;
+  const conceitoCentral =
+    rawAnalise && typeof rawAnalise.conceitoCentral === 'string'
+      ? rawAnalise.conceitoCentral.trim()
+      : '';
+  const raciocinioChave =
+    rawAnalise && typeof rawAnalise.raciocinioChave === 'string'
+      ? rawAnalise.raciocinioChave.trim()
+      : '';
+  const armadilhaBanca =
+    rawAnalise && typeof rawAnalise.armadilhaBanca === 'string'
+      ? rawAnalise.armadilhaBanca.trim()
+      : '';
+  const analiseBanca =
+    conceitoCentral && raciocinioChave
+      ? {
+          conceitoCentral,
+          raciocinioChave,
+          ...(armadilhaBanca ? { armadilhaBanca } : {}),
+        }
+      : undefined;
+
+  const rawMapa =
+    rec.mapaDistratores && typeof rec.mapaDistratores === 'object'
+      ? (rec.mapaDistratores as Record<string, unknown>)
+      : null;
+  const mapaDistratores = rawMapa
+    ? Object.fromEntries(
+        Object.entries(rawMapa)
+          .filter(([, value]) => typeof value === 'string' && value.trim().length > 0)
+          .map(([letter, value]) => [letter.trim().toUpperCase(), String(value).trim()])
+      )
+    : undefined;
 
   return {
+    id: typeof rec.id === 'string' && rec.id.trim() ? rec.id.trim() : undefined,
+    code: typeof rec.code === 'string' && rec.code.trim() ? rec.code.trim() : undefined,
     numeroOriginal: Number(rec.numeroOriginal ?? rec.numero ?? rec.questao ?? index + 1) || index + 1,
     enunciado,
     alternativas,
@@ -591,6 +659,10 @@ function recordToRawQuestion(
       : undefined,
     tema,
     subtema,
+    temaSlug,
+    subtemaSlug,
+    tags: tags && tags.length > 0 ? tags : undefined,
+    taxonomyVersion,
     instituicao: String(rec.instituicao ?? '').trim() || undefined,
     banca: String(rec.banca ?? '').trim() || undefined,
     estado: String(rec.estado ?? '').trim() || undefined,
@@ -600,9 +672,17 @@ function recordToRawQuestion(
       rec.tipoProva === 'R+' || rec.tipoProva === 'Revalida'
         ? rec.tipoProva
         : undefined,
+    taxaAcertoBase:
+      Number.isFinite(parsedTaxaBase) && parsedTaxaBase >= 0 ? parsedTaxaBase : undefined,
+    taxaAcertoGlobal:
+      Number.isFinite(parsedTaxaGlobal) && parsedTaxaGlobal >= 0 ? parsedTaxaGlobal : undefined,
+    analiseBanca,
+    mapaDistratores:
+      mapaDistratores && Object.keys(mapaDistratores).length > 0 ? mapaDistratores : undefined,
     comentarioGeral,
+    perolaClinica,
     referencias,
-    needsAiEnrichment,
+    hasCompleteCommentary,
   };
 }
 
@@ -718,6 +798,32 @@ export function convertRawToMedR1Question(
   const instCode = instituicao.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'MED';
   const shortYear = String(ano).slice(-2);
 
+  const anulada = Boolean(raw.anulada);
+  const defaultPrior = CLINICAL_DIFFICULTY_PRIORS.Médio;
+  const rawBase =
+    typeof raw.taxaAcertoBase === 'number' && Number.isFinite(raw.taxaAcertoBase) && raw.taxaAcertoBase > 0
+      ? raw.taxaAcertoBase
+      : typeof raw.taxaAcertoGlobal === 'number' && Number.isFinite(raw.taxaAcertoGlobal) && raw.taxaAcertoGlobal > 0
+      ? raw.taxaAcertoGlobal
+      : defaultPrior;
+  const taxaAcertoBase = anulada ? 0 : rawBase;
+  const taxaAcertoGlobal = anulada
+    ? 0
+    : typeof raw.taxaAcertoGlobal === 'number' && Number.isFinite(raw.taxaAcertoGlobal) && raw.taxaAcertoGlobal > 0
+    ? raw.taxaAcertoGlobal
+    : taxaAcertoBase;
+
+  const validLetters = new Set(raw.alternativas.map((alt) => alt.letter));
+  const filteredDistractors: Record<string, string> = {};
+  if (!anulada && raw.mapaDistratores) {
+    for (const [letter, reason] of Object.entries(raw.mapaDistratores)) {
+      const upper = letter.trim().toUpperCase() as AlternativeLetter;
+      if (validLetters.has(upper) && upper !== raw.gabaritoOficial && reason.trim()) {
+        filteredDistractors[upper] = reason.trim();
+      }
+    }
+  }
+
   const alternativas: QuestionAlternative[] = raw.alternativas.map((alt) => ({
     letter: alt.letter,
     text: alt.text,
@@ -726,33 +832,47 @@ export function convertRawToMedR1Question(
       (alt.letter === raw.gabaritoOficial
         ? 'Correta. Gabarito oficial da banca.'
         : 'Incorreta. Não corresponde ao gabarito oficial.'),
-    communityPct: alt.letter === raw.gabaritoOficial ? 60 : Number((40 / Math.max(1, raw.alternativas.length - 1)).toFixed(1)),
+    communityPct:
+      alt.letter === raw.gabaritoOficial
+        ? taxaAcertoGlobal
+        : Number(((100 - taxaAcertoGlobal) / Math.max(1, raw.alternativas.length - 1)).toFixed(1)),
   }));
 
   return {
-    id: `q-imp-${instSlug}-${ano}-q${String(raw.numeroOriginal).padStart(3, '0')}-${Math.random().toString(36).slice(2, 6)}`,
-    code: `Q-${instCode}${shortYear}-${String(raw.numeroOriginal).padStart(3, '0')}`,
+    id:
+      raw.id ||
+      `q-imp-${instSlug}-${ano}-q${String(raw.numeroOriginal).padStart(3, '0')}-${Math.random().toString(36).slice(2, 6)}`,
+    code:
+      raw.code ||
+      `Q-${instCode}${shortYear}-${String(raw.numeroOriginal).padStart(3, '0')}`,
     grandeAreaId,
     grandeArea,
     tema: raw.tema || 'Clínica Geral',
     subtema: raw.subtema || 'Questão de Prova',
+    ...(raw.temaSlug ? { temaSlug: raw.temaSlug } : {}),
+    ...(raw.subtemaSlug ? { subtemaSlug: raw.subtemaSlug } : {}),
+    ...(raw.tags && raw.tags.length > 0 ? { tags: raw.tags } : {}),
+    ...(raw.taxonomyVersion ? { taxonomyVersion: raw.taxonomyVersion } : {}),
     banca,
     instituicao,
     estado,
     regiao,
     ano,
     tipoProva,
-    anulada: Boolean(raw.anulada),
+    anulada,
     desatualizada: false,
     enunciado: raw.enunciado,
     alternativas,
     gabaritoOficial: raw.gabaritoOficial,
     totalRespostasComunidade: 0,
-    taxaAcertoGlobal: 60,
-    comentarioGeral:
-      raw.comentarioGeral ||
-      'Questão importada via lote estruturado. Utilize o botão de enriquecimento com IA para gerar o comentário detalhado.',
-    perolaClinica: '',
+    taxaAcertoBase,
+    taxaAcertoGlobal,
+    ...(!anulada && raw.analiseBanca ? { analiseBanca: raw.analiseBanca } : {}),
+    ...(Object.keys(filteredDistractors).length > 0
+      ? { mapaDistratores: filteredDistractors }
+      : {}),
+    comentarioGeral: raw.comentarioGeral || '',
+    perolaClinica: raw.perolaClinica || '',
     referencias:
       raw.referencias && raw.referencias.length > 0
         ? raw.referencias
@@ -790,17 +910,43 @@ export function downloadImportTemplate(format: 'json' | 'csv'): void {
         regiao: 'Norte',
         ano: 2025,
         tipoProva: 'Acesso Direto',
+        grandeAreaId: 'clinica_medica',
+        tema: 'Infectologia',
+        subtema: 'Malária, Dengue, Chagas e Arboviroses',
         enunciado:
           'Homem de 34 anos, residente em município do interior do Pará, procura UBS com febre alta com calafrios a cada 48 horas, cefaleia e sudorese profusa há 6 dias. Gota espessa confirma Plasmodium vivax (++/4+). Sem sinais de gravidade e com teste rápido de G6PD normal. Qual é o esquema terapêutico preconizado pelo Ministério da Saúde?',
         alternativas: [
-          { letter: 'A', text: 'Cloroquina por 3 dias associada a primaquina por 7 dias.' },
-          { letter: 'B', text: 'Artesunato intravenoso seguido de mefloquina oral.' },
-          { letter: 'C', text: 'Arteméter + lumefantrina por 3 dias em monoterapia.' },
-          { letter: 'D', text: 'Cloroquina em dose única semanal por 4 semanas.' },
-          { letter: 'E', text: 'Doxiciclina associada a quinina por 7 dias.' },
+          {
+            letter: 'A',
+            text: 'Cloroquina por 3 dias associada a primaquina por 7 dias.',
+            explanation: 'Correta. Na malária não complicada por P. vivax com G6PD normal, o Ministério da Saúde recomenda cloroquina (esquizonticida sanguíneo por 3 dias) associada à primaquina por 7 dias (hipnozoiticida).',
+          },
+          {
+            letter: 'B',
+            text: 'Artesunato intravenoso seguido de mefloquina oral.',
+            explanation: 'Incorreta. Artesunato IV é reservado para malária grave ou P. falciparum grave.',
+          },
+          {
+            letter: 'C',
+            text: 'Arteméter + lumefantrina por 3 dias em monoterapia.',
+            explanation: 'Incorreta. Sem primaquina não ocorre cura radical dos hipnozoítos hepáticos do P. vivax.',
+          },
+          {
+            letter: 'D',
+            text: 'Cloroquina em dose única semanal por 4 semanas.',
+            explanation: 'Incorreta. Esquema semanal isolado é usado apenas como quimioprofilaxia em situações específicas (ex.: gestantes com P. vivax).',
+          },
+          {
+            letter: 'E',
+            text: 'Doxiciclina associada a quinina por 7 dias.',
+            explanation: 'Incorreta. Não é o esquema de primeira linha para P. vivax no Brasil.',
+          },
         ],
         gabarito: 'A',
         anulada: false,
+        comentarioGeral:
+          'A malária por Plasmodium vivax sem sinais de gravidade e com atividade de G6PD preservada exige erradicação das formas sanguíneas (cloroquina por 3 dias) e das formas latentes hepáticas/hipnozoítos (primaquina por 7 dias), prevenindo recaídas.',
+        referencias: ['Ministério da Saúde — Guia de Tratamento da Malária no Brasil.'],
       },
       {
         numero: 2,
@@ -810,17 +956,43 @@ export function downloadImportTemplate(format: 'json' | 'csv'): void {
         regiao: 'Norte',
         ano: 2025,
         tipoProva: 'Acesso Direto',
+        grandeAreaId: 'ginecologia_obstetricia',
+        tema: 'Doenças Hipertensivas na Gestação',
+        subtema: 'Pré-eclâmpsia e Eclâmpsia',
         enunciado:
           'Gestante primigesta de 33 semanas apresenta PA 164/106 mmHg em duas aferições com intervalo de 15 minutos, cefaleia fronto-occipital intensa e escotomas cintilantes. Qual é a droga de escolha para prevenção de convulsões eclâmpticas?',
         alternativas: [
-          { letter: 'A', text: 'Diazepam intravenoso em bolus.' },
-          { letter: 'B', text: 'Fenitoína venosa em dose de ataque.' },
-          { letter: 'C', text: 'Sulfato de magnésio (esquema Pritchard ou Zuspan).' },
-          { letter: 'D', text: 'Hidralazina venosa em infusão contínua.' },
-          { letter: 'E', text: 'Nifedipino oral de liberação imediata.' },
+          {
+            letter: 'A',
+            text: 'Diazepam intravenoso em bolus.',
+            explanation: 'Incorreta. Benzodiazepínicos não previnem eclâmpsia com a eficácia do sulfato de magnésio e causam depressão neonatal.',
+          },
+          {
+            letter: 'B',
+            text: 'Fenitoína venosa em dose de ataque.',
+            explanation: 'Incorreta. A fenitoína é inferior ao sulfato de magnésio na prevenção e controle das convulsões eclâmpticas.',
+          },
+          {
+            letter: 'C',
+            text: 'Sulfato de magnésio (esquema Pritchard ou Zuspan).',
+            explanation: 'Correta. Na pré-eclâmpsia com sinais de gravidade/iminência de eclâmpsia, o sulfato de magnésio é a droga de escolha absoluta para neuroproteção materna.',
+          },
+          {
+            letter: 'D',
+            text: 'Hidralazina venosa em infusão contínua.',
+            explanation: 'Incorreta. A hidralazina trata a crise hipertensiva, mas não previne convulsões.',
+          },
+          {
+            letter: 'E',
+            text: 'Nifedipino oral de liberação imediata.',
+            explanation: 'Incorreta. O nifedipino controla a pressão arterial, não atuando como anticonvulsivante.',
+          },
         ],
         gabarito: 'C',
         anulada: false,
+        comentarioGeral:
+          'Cefaleia intensa e escotomas cintilantes em gestante hipertensa configuram iminência de eclâmpsia. A conduta prioritária para prevenção de convulsões é a administração imediata de sulfato de magnésio (esquemas Zuspan ou Pritchard), associada ao controle pressórico com hidralazina IV ou nifedipino VO.',
+        referencias: ['FEBRASGO — Pré-eclâmpsia / Eclâmpsia.', 'Ministério da Saúde — Gestação de Alto Risco.'],
       },
     ];
 
@@ -839,9 +1011,9 @@ export function downloadImportTemplate(format: 'json' | 'csv'): void {
   }
 
   const csvContent = [
-    'numero,instituicao,banca,estado,regiao,ano,enunciado,alt_a,alt_b,alt_c,alt_d,alt_e,gabarito,anulada',
-    '1,UEPA,UEPA,PA,Norte,2025,"Homem de 34 anos do Pará com febre terçã e gota espessa positiva para Plasmodium vivax, sem sinais de gravidade. Qual o tratamento de escolha pelo MS?","Cloroquina por 3 dias + primaquina por 7 dias.","Artesunato IV isolado.","Arteméter + lumefantrina sem primaquina.","Cloroquina semanal por 4 semanas.","Quinina + clindamicina.",A,false',
-    '2,UEPA,UEPA,PA,Norte,2025,"Primigesta de 33 semanas com PA 164/106 mmHg, cefaleia intensa e escotomas. Qual a droga de escolha para profilaxia de eclâmpsia?","Diazepam IV.","Fenitoína IV.","Sulfato de magnésio.","Hidralazina IV.","Nifedipino VO.",C,false',
+    'numero,instituicao,banca,estado,regiao,ano,grande_area,tema,subtema,enunciado,alt_a,alt_b,alt_c,alt_d,alt_e,exp_a,exp_b,exp_c,exp_d,exp_e,gabarito,anulada,comentario_geral,referencias',
+    '1,UEPA,UEPA,PA,Norte,2025,clinica_medica,Infectologia,Malária,"Homem de 34 anos do Pará com febre terçã e gota espessa positiva para Plasmodium vivax, sem sinais de gravidade. Qual o tratamento de escolha pelo MS?","Cloroquina por 3 dias + primaquina por 7 dias.","Artesunato IV isolado.","Arteméter + lumefantrina sem primaquina.","Cloroquina semanal por 4 semanas.","Quinina + clindamicina.","Correta. Esquema padrão para cura radical do P. vivax.","Incorreta. Artesunato IV é para malária grave.","Incorreta. Não elimina hipnozoítos.","Incorreta. Uso apenas profilático.","Incorreta. Não é primeira linha.",A,false,"Cloroquina elimina formas sanguíneas e primaquina erradica hipnozoítos hepáticos do P. vivax.","Ministério da Saúde — Guia de Tratamento da Malária"',
+    '2,UEPA,UEPA,PA,Norte,2025,ginecologia_obstetricia,Doenças Hipertensivas na Gestação,Pré-eclâmpsia,"Primigesta de 33 semanas com PA 164/106 mmHg, cefaleia intensa e escotomas. Qual a droga de escolha para profilaxia de eclâmpsia?","Diazepam IV.","Fenitoína IV.","Sulfato de magnésio.","Hidralazina IV.","Nifedipino VO.","Incorreta. Não é primeira escolha.","Incorreta. Inferior ao sulfato de magnésio.","Correta. Droga de escolha na iminência de eclâmpsia.","Incorreta. Anti-hipertensivo.","Incorreta. Anti-hipertensivo.",C,false,"Iminência de eclâmpsia requer sulfato de magnésio imediato para prevenção de convulsões.","FEBRASGO — Pré-eclâmpsia"',
   ].join('\n');
 
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });

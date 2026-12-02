@@ -5,7 +5,7 @@ Camada estrutural do shell do MedR1. Define a barra superior compacta, o menu la
 
 ## Interface
 - **Topbar Compacta (`TopBar.tsx`)**: `TopBar` — barra superior fixa de `48px` (`h-12`) com os 5 módulos principais, gatilho da paleta de comandos, popover de meta diária (`clampDailyGoalTarget`), alternador de tema (`Claro` / `Escuro` / `Sistema` / `Horário`), conforto de leitura, modo foco, atalho para Central de Jornada e gatilho para configuração de rotina.
-- **Sidebar / Drawer Mobile (`Sidebar.tsx`)**: `Sidebar` — drawer lateral modal para navegação mobile e acesso aos módulos secundários (`Desempenho`, `Ranking Ao Vivo`, `Importar Provas IA`) além dos 5 módulos principais (`Início`, `Banco de Questões`, `Simulados`, `Flashcards`, `Caderno de Erros`) e filtros opcionais.
+- **Sidebar / Drawer Mobile (`Sidebar.tsx`)**: `Sidebar` — drawer lateral modal para navegação mobile e acesso aos módulos secundários (`Desempenho`, `Ranking Ao Vivo`, `Importar Provas`) além dos 5 módulos principais (`Início`, `Banco de Questões`, `Simulados`, `Flashcards`, `Caderno de Erros`) e filtros opcionais.
 - **Navegação Inferior Mobile (`MobileBottomNav.tsx`)**: `MobileBottomNav`, `MobileBottomNavProps` — barra fixa inferior (`lg:hidden`) com atalhos para `Início`, `Questões`, `Flashcards`, `Erros` e abertura do drawer (`Mais`).
 - **Paleta de Comandos (`CommandPaletteModal.tsx`)**: `CommandPaletteModal`, `CommandPaletteModalProps` — modal de busca rápida (`role="dialog"`, `aria-modal="true"`) construído sobre `buildCommandPaletteItems` e `filterCommandPaletteItems` com navegação por teclado (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`).
 - **Cartões Auxiliares de Layout**:
