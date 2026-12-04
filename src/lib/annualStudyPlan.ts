@@ -62,6 +62,7 @@ export interface ScheduleConfigV2 {
   targetExams: TargetExamPreset[];
   examDates: ExamDateMap;
   simuladoWeekday: WeekdayIndex | null;
+  isConfigured: boolean;
   clientUpdatedAt: string;
 }
 
@@ -318,6 +319,7 @@ export function createDefaultScheduleConfigV2(
     targetExams: ['UEPA'],
     examDates: {},
     simuladoWeekday: 6,
+    isConfigured: false,
     clientUpdatedAt: MIGRATION_EPOCH_ISO,
   };
 }
@@ -385,6 +387,15 @@ export function sanitizeScheduleConfigV2(
     simuladoWeekday = raw.simuladoWeekday as WeekdayIndex;
   }
 
+  const clientUpdatedAt =
+    typeof raw.clientUpdatedAt === 'string' && raw.clientUpdatedAt.trim()
+      ? raw.clientUpdatedAt
+      : MIGRATION_EPOCH_ISO;
+  const hasUserModifications =
+    clientUpdatedAt !== MIGRATION_EPOCH_ISO ||
+    Object.keys(examDates).length > 0 ||
+    Object.values(dateOverrides).some((o) => !o.deleted);
+
   return {
     schemaVersion: 2,
     activationDate:
@@ -397,10 +408,8 @@ export function sanitizeScheduleConfigV2(
     targetExams: sanitizeTargetExams(raw.targetExams),
     examDates,
     simuladoWeekday,
-    clientUpdatedAt:
-      typeof raw.clientUpdatedAt === 'string' && raw.clientUpdatedAt.trim()
-        ? raw.clientUpdatedAt
-        : MIGRATION_EPOCH_ISO,
+    isConfigured: typeof raw.isConfigured === 'boolean' ? raw.isConfigured : hasUserModifications,
+    clientUpdatedAt,
   };
 }
 
@@ -460,6 +469,7 @@ export function migrateScheduleV1ToV2(
         targetExams: sanitizeTargetExams(parsed.targetExams, parsed.targetExam),
         examDates: parsed.examDates,
         simuladoWeekday: parsed.simuladoWeekday ?? 6,
+        isConfigured: true,
         clientUpdatedAt: MIGRATION_EPOCH_ISO,
       },
       referenceDate
@@ -573,6 +583,7 @@ export function toScheduleConfigSyncPayload(
     targetExams: [...config.targetExams],
     examDates: { ...(config.examDates as Record<string, string>) },
     simuladoWeekday: config.simuladoWeekday,
+    isConfigured: config.isConfigured,
     clientUpdatedAt: config.clientUpdatedAt,
   };
 }

@@ -85,6 +85,7 @@ export function RoutineConfigModal({
       const next = {
         ...updater(prev),
         schemaVersion: 2 as const,
+        isConfigured: true,
         clientUpdatedAt: new Date().toISOString(),
       };
       void ScheduleStorageFacade.loadState().then(({ state }) => {
@@ -560,7 +561,12 @@ export function RoutineConfigModal({
           </span>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => {
+              if (!config.isConfigured) {
+                applyConfigUpdate((prev) => ({ ...prev, isConfigured: true }));
+              }
+              onClose();
+            }}
             className="rounded-lg bg-[#007AFF] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#0066D6] shadow-sm transition cursor-pointer"
           >
             Concluir

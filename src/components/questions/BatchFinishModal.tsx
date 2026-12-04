@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle2, AlertTriangle, BarChart3, X } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, BarChart3, Layers, X } from 'lucide-react';
 
 export interface BatchFinishSummary {
   answeredCount: number;
@@ -29,14 +29,18 @@ export function buildBatchFinishSummary(
 
 interface BatchFinishModalProps {
   summary: BatchFinishSummary | null;
+  dueFlashcardsCount?: number;
   onClose: () => void;
   onGoToHome: () => void;
+  onReviewDueFlashcards?: () => void;
 }
 
 export function BatchFinishModal({
   summary,
+  dueFlashcardsCount = 0,
   onClose,
   onGoToHome,
+  onReviewDueFlashcards,
 }: BatchFinishModalProps) {
   useEffect(() => {
     if (!summary) return;
@@ -138,6 +142,16 @@ export function BatchFinishModal({
               >
                 Fechar
               </button>
+              {dueFlashcardsCount > 0 && onReviewDueFlashcards && (
+                <button
+                  type="button"
+                  onClick={onReviewDueFlashcards}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#007AFF]/25 bg-[#007AFF]/10 px-4 py-2 text-xs font-medium text-[#007AFF] hover:bg-[#007AFF]/15 dark:border-sky-400/25 dark:bg-sky-500/15 dark:text-sky-300 transition-colors cursor-pointer tabular-nums"
+                >
+                  <Layers size={15} strokeWidth={1.5} />
+                  <span>Fechar ciclo: revisar {dueFlashcardsCount} flashcards vencidos</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={onGoToHome}

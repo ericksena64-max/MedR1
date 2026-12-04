@@ -39,8 +39,14 @@ import {
   buildBatchFinishSummary,
   type BatchFinishSummary,
 } from './components/questions/BatchFinishModal';
-import { ArenaHomeView } from './components/analytics/ArenaHomeView';
-import { MEDICAL_QUESTIONS } from './data/questions';
+import { CanonicalHomeView } from './components/analytics/CanonicalHomeView';
+import { buildCanonicalHomeIntelligence } from './lib/homeIntelligence';
+import {
+  markHomeMounted,
+  markHomeReady,
+  recordFirstQuestionRendered,
+  type HomeEntrySource,
+} from './lib/homeTelemetry';
 import { RoutineConfigModal } from './components/analytics/RoutineConfigModal';
 import { AchievementToast } from './components/gamification/AchievementToast';
 import { GamificationHubModal } from './components/gamification/GamificationHubModal';
@@ -49,8 +55,6 @@ import { Button } from './components/ui/Button';
 import { shouldConfirmLeaveSimulado } from './lib/navigationState';
 import { buildNavigationUrl, parseNavigationUrl } from './lib/navigationUrl';
 import { cn } from './lib/utils';
-
-const CURATED_QUESTION_IDS = new Set(MEDICAL_QUESTIONS.map((question) => question.id));
 
 // Lazy-loaded heavy views & modals so the initial bundle stays fast
 const QuestionCard = lazy(() =>
@@ -212,6 +216,31 @@ export default function App() {
     string | null
   >(null);
   const [diagnosticLoading, setDiagnosticLoading] = useState(false);
+  const [recommendedQueueIds, setRecommendedQueueIds] = useState<string[] | null>(
+    null
+  );
+  const [recommendedQueueTitle, setRecommendedQueueTitle] = useState<string | null>(
+    null
+  );
+  const pendingHomeEntrySourceRef = useRef<HomeEntrySource | null>(null);
+
+  const homeIntelligence = useMemo(
+    () =>
+      buildCanonicalHomeIntelligence({
+        questions: store.allQuestions,
+        answers: store.answers,
+        flashcards: store.flashcards,
+        scheduleConfig: studySchedule.config,
+        scheduleV2: studySchedule.scheduleV2,
+      }),
+    [
+      store.allQuestions,
+      store.answers,
+      store.flashcards,
+      studySchedule.config,
+      studySchedule.scheduleV2,
+    ]
+  );
 
   const simuladoSubmitGuardRef = useRef(createSingleSubmissionGuard());
   const studyFinishGuardRef = useRef(createSingleSubmissionGuard());
@@ -226,6 +255,12 @@ export default function App() {
     if (diagnosticQuestions && mode === 'simulado') {
       return diagnosticQuestions;
     }
+    if (recommendedQueueIds && mode === 'estudo') {
+      const byId = new Map(store.allQuestions.map((q) => [q.id, q]));
+      return recommendedQueueIds
+        .map((id) => byId.get(id))
+        .filter((q): q is MedicalQuestion => Boolean(q));
+    }
     const base = store.filterQuestions(filters);
     if (mode === 'simulado' && !includeAnsweredInSimulado) {
       return base.filter((q) => !store.answers[q.id]);
@@ -233,6 +268,8 @@ export default function App() {
     return base;
   }, [
     diagnosticQuestions,
+    recommendedQueueIds,
+    store.allQuestions,
     mode,
     store.filterQuestions,
     filters,
@@ -240,12 +277,43 @@ export default function App() {
     store.answers,
   ]);
 
-  // On-demand lazy loading of official exam chunks based on active tab & filters
+  // On-demand lazy loading of official exam chunks (2-stage hydration on Início for <15s SLA)
   useEffect(() => {
     if (activeTab === 'questoes') {
       void store.ensureExamsLoadedForFilters(filters);
-    } else if (
-      activeTab === 'inicio' ||
+      return;
+    }
+    if (activeTab === 'inicio') {
+      const primaryBoard = studySchedule.config.targetExams[0] ?? 'UEPA';
+      void store.ensureExamsLoadedForFilters({ instituicao: primaryBoard });
+
+      let idleHandle: number | null = null;
+      let timeoutHandle: number | null = null;
+      const runBackgroundHydration = () => {
+        void store.ensureAllOfficialExamsLoaded();
+      };
+      const win = typeof window !== 'undefined'
+        ? (window as Window & {
+            requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+            cancelIdleCallback?: (id: number) => void;
+          })
+        : null;
+      if (win?.requestIdleCallback) {
+        idleHandle = win.requestIdleCallback(runBackgroundHydration, { timeout: 1500 });
+      } else {
+        timeoutHandle = globalThis.setTimeout(runBackgroundHydration, 1200) as unknown as number;
+      }
+
+      return () => {
+        if (idleHandle !== null && win?.cancelIdleCallback) {
+          win.cancelIdleCallback(idleHandle);
+        }
+        if (timeoutHandle !== null) {
+          globalThis.clearTimeout(timeoutHandle);
+        }
+      };
+    }
+    if (
       activeTab === 'desempenho' ||
       activeTab === 'importar' ||
       activeTab === 'caderno_erros'
@@ -254,6 +322,7 @@ export default function App() {
     }
   }, [
     activeTab,
+    studySchedule.config.targetExams,
     filters.instituicao,
     filters.instituicoes,
     filters.banca,
@@ -262,6 +331,35 @@ export default function App() {
     filters.examSearch,
     store.ensureExamsLoadedForFilters,
     store.ensureAllOfficialExamsLoaded,
+  ]);
+
+  // Telemetry hooks for time-to-first-question
+  useEffect(() => {
+    if (activeTab !== 'inicio') return;
+    markHomeMounted();
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        markHomeMounted();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (
+      activeTab === 'inicio' &&
+      studySchedule.planHydrated &&
+      homeIntelligence.recommendedSession.questionIds.length > 0
+    ) {
+      markHomeReady();
+    }
+  }, [
+    activeTab,
+    studySchedule.planHydrated,
+    homeIntelligence.recommendedSession.questionIds.length,
   ]);
 
   // Load full catalog when user opens Command Palette for global search
@@ -793,56 +891,96 @@ export default function App() {
     setActiveTab('questoes');
   };
 
-  const handleStartOfficialWeeklySimulado = async () => {
-    await store.ensureExamsLoadedForFilters({ instituicao: 'UEPA', ano: '2026' });
+  const handleStartRecommendedSession = useCallback(
+    (questionIds: string[], title: string, entrySource: HomeEntrySource) => {
+      if (questionIds.length === 0) return;
+      pendingHomeEntrySourceRef.current = entrySource;
+      setRecommendedQueueIds(questionIds);
+      setRecommendedQueueTitle(title);
+      setMode('estudo');
+      setSimuladoActive(false);
+      setSimuladoFinished(false);
+      setDiagnosticQuestions(null);
+      setDiagnosticIncompleteError(null);
+      setCustomSimuladoTitle(null);
+      setCustomSimuladoTopics([]);
+      setCurrentIndex(0);
+      setActiveTab('questoes');
+      void store.ensureAllOfficialExamsLoaded();
+    },
+    [store.ensureAllOfficialExamsLoaded]
+  );
+
+  const handleStartSimuladoToday = async () => {
+    const targetBoard =
+      homeIntelligence.recommendedSession.simuladoMetadata?.targetBoard ??
+      studySchedule.config.targetExams[0] ??
+      'UEPA';
     const nextFilters: QuestionFilters = {
       ...DEFAULT_FILTERS,
-      instituicao: 'UEPA',
+      instituicao: targetBoard === 'UEPA' ? 'UEPA' : '',
+      banca: targetBoard === 'UEPA' ? '' : targetBoard,
       instituicoes: [],
-      ano: '2026',
+      ano: targetBoard === 'UEPA' ? '2026' : '',
       status: 'todas',
       excluirAnuladasDesatualizadas: false,
     };
+    await store.ensureExamsLoadedForFilters(nextFilters);
+    const matched = store.filterQuestions(nextFilters);
+    const finalFilters =
+      matched.length > 0
+        ? nextFilters
+        : {
+            ...DEFAULT_FILTERS,
+            instituicao: 'UEPA',
+            ano: '2026',
+            status: 'todas' as const,
+            excluirAnuladasDesatualizadas: false,
+          };
+    if (matched.length === 0) {
+      await store.ensureExamsLoadedForFilters({ instituicao: 'UEPA', ano: '2026' });
+    }
+    const finalCount = store.filterQuestions(finalFilters).length || 100;
+
+    pendingHomeEntrySourceRef.current = 'simulado_cta';
+    setRecommendedQueueIds(null);
+    setRecommendedQueueTitle(null);
     simuladoSubmitGuardRef.current.reset();
     simuladoQuestionTimesRef.current = {};
     questionStartedAtRef.current = Date.now();
     setDiagnosticQuestions(null);
     setDiagnosticIncompleteError(null);
     setIncludeAnsweredInSimulado(true);
-    setFilters(nextFilters);
+    setFilters(finalFilters);
     setMode('simulado');
     setSimuladoActive(true);
     setSimuladoFinished(false);
     setSimuladoPaused(false);
     setSimuladoDrafts({});
     setFlaggedIds([]);
-    setCustomSimuladoTitle('UEPA 2026 — Prova Completa');
+    setCustomSimuladoTitle(
+      homeIntelligence.recommendedSession.simuladoMetadata?.title ??
+        `Simulado · ${targetBoard}`
+    );
     setCustomSimuladoTopics([]);
     setCurrentIndex(0);
-    setSimuladoSecondsLeft(100 * 180);
-    setActiveTab('questoes');
-  };
-
-  const handleFilterArenaBoard = (arenaBoard: NonNullable<QuestionFilters['arenaBoard']>) => {
-    setMode('estudo');
-    setSimuladoActive(false);
-    setSimuladoFinished(false);
-    setCustomSimuladoTitle(null);
-    setCustomSimuladoTopics([]);
-    setFilters({
-      ...DEFAULT_FILTERS,
-      arenaBoard,
-      excluirAnuladasDesatualizadas: false,
-    });
-    setCurrentIndex(0);
+    setSimuladoSecondsLeft(finalCount * 180);
     setActiveTab('questoes');
   };
 
   const activeQuestion = filteredQuestions[currentIndex];
-  const arenaBoardQuestions = useMemo(
-    () => store.allQuestions.filter((question) => !CURATED_QUESTION_IDS.has(question.id)),
-    [store.allQuestions]
-  );
+
+  useEffect(() => {
+    if (
+      activeTab === 'questoes' &&
+      activeQuestion &&
+      pendingHomeEntrySourceRef.current
+    ) {
+      const source = pendingHomeEntrySourceRef.current;
+      pendingHomeEntrySourceRef.current = null;
+      recordFirstQuestionRendered(source);
+    }
+  }, [activeTab, activeQuestion]);
 
   const navigateToTab = useCallback(
     (nextTab: ActiveTab, opts?: { mode?: StudyMode }) => {
@@ -1004,7 +1142,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[#F8FAFC] text-slate-900 transition-colors duration-200 dark:bg-[#0B0F17] dark:text-[#E8EDF5]">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-[#F5F5F7] text-[#1D1D1F] transition-colors duration-200 dark:bg-[#0B0F17] dark:text-[#E8EDF5]">
       {/* Compact 48px Studio Top Bar (Medcel-style primary nav + drawer trigger) */}
       <TopBar
         activeTab={activeTab}
@@ -1155,34 +1293,64 @@ export default function App() {
                   </div>
                 )}
 
-                {/* Decoupled Top Quick-Filter Bar (available in desktop, mobile, and Focus Mode) */}
-                {!simuladoActive && (
-                  <FilterPanel
-                    variant="top"
-                    filters={filters}
-                    onChange={(next) => {
-                      setFilters(next);
-                      setCurrentIndex(0);
-                    }}
-                    onReset={() => {
-                      setFilters(DEFAULT_FILTERS);
-                      setCurrentIndex(0);
-                    }}
-                    resultCount={filteredQuestions.length}
-                    mode={mode}
-                    onChangeMode={(nextMode) => {
-                      setMode(nextMode);
-                      setSimuladoActive(false);
-                      setSimuladoFinished(false);
-                    }}
-                    onStartSimulado={handleStartSimulado}
-                    simuladoActive={simuladoActive}
-                    includeAnsweredInSimulado={includeAnsweredInSimulado}
-                    onToggleIncludeAnsweredInSimulado={setIncludeAnsweredInSimulado}
-                    questions={store.allQuestions}
-                    answers={store.answers}
-                    bookmarks={store.bookmarks}
-                  />
+                {/* Recommended Session Banner or Decoupled Top Quick-Filter Bar */}
+                {!simuladoActive && recommendedQueueIds && mode === 'estudo' ? (
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/5 bg-white px-4 py-3 shadow-[0_2px_10px_rgba(0,0,0,0.03)] dark:border-white/[0.08] dark:bg-[#131926]">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#1D1D1F] dark:text-white truncate">
+                        {recommendedQueueTitle ?? 'Sessão Recomendada'}
+                      </p>
+                      <p className="text-[11px] text-[#86868B] tabular-nums">
+                        Fila prioritária congelada · {filteredQuestions.length} questões
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRecommendedQueueIds(null);
+                        setRecommendedQueueTitle(null);
+                        setCurrentIndex(0);
+                      }}
+                      className="rounded-lg border border-black/10 bg-[#F5F5F7] px-3 py-1.5 text-xs font-medium text-[#1D1D1F] hover:bg-[#E5E5EA] dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200 transition cursor-pointer shrink-0"
+                    >
+                      Sair para Banco Livre
+                    </button>
+                  </div>
+                ) : (
+                  !simuladoActive && (
+                    <FilterPanel
+                      variant="top"
+                      filters={filters}
+                      onChange={(next) => {
+                        setRecommendedQueueIds(null);
+                        setRecommendedQueueTitle(null);
+                        setFilters(next);
+                        setCurrentIndex(0);
+                      }}
+                      onReset={() => {
+                        setRecommendedQueueIds(null);
+                        setRecommendedQueueTitle(null);
+                        setFilters(DEFAULT_FILTERS);
+                        setCurrentIndex(0);
+                      }}
+                      resultCount={filteredQuestions.length}
+                      mode={mode}
+                      onChangeMode={(nextMode) => {
+                        setRecommendedQueueIds(null);
+                        setRecommendedQueueTitle(null);
+                        setMode(nextMode);
+                        setSimuladoActive(false);
+                        setSimuladoFinished(false);
+                      }}
+                      onStartSimulado={handleStartSimulado}
+                      simuladoActive={simuladoActive}
+                      includeAnsweredInSimulado={includeAnsweredInSimulado}
+                      onToggleIncludeAnsweredInSimulado={setIncludeAnsweredInSimulado}
+                      questions={store.allQuestions}
+                      answers={store.answers}
+                      bookmarks={store.bookmarks}
+                    />
+                  )
                 )}
 
                 {/* Simulado Countdown & Navigator Bar */}
@@ -1510,28 +1678,45 @@ export default function App() {
           {/* MULTI-CARD STUDIO VIEWS (Início, Desempenho, Ranking, Caderno de Erros, Flashcards, Importar) */}
           {activeTab !== 'questoes' && (
             <div className="mx-auto w-full max-w-[1380px] px-0.5 py-0.5 sm:px-1 pb-6">
-              {/* TAB 0: INÍCIO — ARENA DE BANCAS & PERCENTIL REAL */}
+              {/* TAB 0: INÍCIO — HOME CANÔNICA */}
               {activeTab === 'inicio' && (
-                <ArenaHomeView
-                  questions={store.allQuestions}
-                  boardQuestions={arenaBoardQuestions}
-                  answers={store.answers}
-                  defaultTargetSpecialty={store.profile.targetSpecialty}
+                <CanonicalHomeView
+                  intelligence={homeIntelligence}
+                  scheduleConfig={studySchedule.config}
                   scheduleV2={studySchedule.scheduleV2}
                   planHydrated={studySchedule.planHydrated}
+                  catalogLoading={store.catalogLoading}
+                  dailyGoalAnswered={store.dailyGoal.answeredToday}
+                  dailyGoalTarget={store.dailyGoal.target}
+                  onStartRecommendedSession={handleStartRecommendedSession}
+                  onStartSimuladoToday={handleStartSimuladoToday}
+                  onGoToFlashcards={() => navigateToTab('flashcards')}
+                  onGoToQuestionBank={() => {
+                    pendingHomeEntrySourceRef.current = 'bank_shortcut';
+                    setRecommendedQueueIds(null);
+                    setRecommendedQueueTitle(null);
+                    navigateToTab('questoes', { mode: 'estudo' });
+                  }}
+                  onGoToSimulados={() => {
+                    pendingHomeEntrySourceRef.current = 'simulado_cta';
+                    setRecommendedQueueIds(null);
+                    setRecommendedQueueTitle(null);
+                    navigateToTab('questoes', { mode: 'simulado' });
+                  }}
+                  onPracticeArea={(grandeAreaId) => {
+                    pendingHomeEntrySourceRef.current = 'area_card';
+                    setRecommendedQueueIds(null);
+                    setRecommendedQueueTitle(null);
+                    handleSelectGrandeAreaFromBank(grandeAreaId);
+                  }}
+                  onPracticeTema={({ entrySource, ...payload }) => {
+                    pendingHomeEntrySourceRef.current = entrySource;
+                    setRecommendedQueueIds(null);
+                    setRecommendedQueueTitle(null);
+                    handleFilterQuestionsFromPareto(payload);
+                  }}
                   onOpenRoutineConfig={() => setRoutineModalOpen(true)}
                   onRecordTheoryCompletion={studySchedule.recordTheoryCompletion}
-                  onGoToFlashcards={() => navigateToTab('flashcards')}
-                  onStartOfficialWeeklySimulado={handleStartOfficialWeeklySimulado}
-                  onFilterBoard={handleFilterArenaBoard}
-                  onPracticeSubtema={handleFilterQuestionsFromPareto}
-                  onGoToQuestionBank={() =>
-                    navigateToTab('questoes', { mode: 'estudo' })
-                  }
-                  onGoToSimulados={() =>
-                    navigateToTab('questoes', { mode: 'simulado' })
-                  }
-                  onGoToPerformance={() => navigateToTab('desempenho')}
                 />
               )}
 
@@ -1665,12 +1850,22 @@ export default function App() {
       </div>
       <BatchFinishModal
         summary={batchFinishSummary}
+        dueFlashcardsCount={homeIntelligence.realDueFlashcardsCount}
+        onReviewDueFlashcards={() => {
+          setBatchFinishSummary(null);
+          setRecommendedQueueIds(null);
+          setRecommendedQueueTitle(null);
+          studyFinishGuardRef.current.reset();
+          navigateToTab('flashcards');
+        }}
         onClose={() => {
           setBatchFinishSummary(null);
           studyFinishGuardRef.current.reset();
         }}
         onGoToHome={() => {
           setBatchFinishSummary(null);
+          setRecommendedQueueIds(null);
+          setRecommendedQueueTitle(null);
           studyFinishGuardRef.current.reset();
           navigateToTab('inicio');
         }}

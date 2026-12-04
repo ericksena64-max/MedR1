@@ -96,6 +96,7 @@ export interface ScheduleConfigSyncPayload {
   targetExams: string[];
   examDates: Record<string, string>;
   simuladoWeekday: number | null;
+  isConfigured?: boolean;
   clientUpdatedAt: string;
 }
 

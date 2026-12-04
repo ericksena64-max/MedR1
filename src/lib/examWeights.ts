@@ -1746,7 +1746,7 @@ export interface BankBoardIncidenceProfile {
   areaShare: Map<GrandeAreaId, number>;
 }
 
-function questionMatchesTargetBoard(
+export function questionMatchesTargetBoard(
   q: MedicalQuestion,
   board: TargetExamBoard
 ): boolean {

@@ -224,6 +224,7 @@ export function useStudySchedule(
       const updatedConfig = sanitizeScheduleConfigV2({
         ...updater(prev.config),
         schemaVersion: 2,
+        isConfigured: true,
         clientUpdatedAt: nowIso,
       });
       commitState(

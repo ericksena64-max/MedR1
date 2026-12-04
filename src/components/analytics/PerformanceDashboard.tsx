@@ -49,11 +49,12 @@ import { TaxonomyAnalyticsCard } from './TaxonomyAnalyticsCard';
 import { CutoffProjectionCard } from './CutoffProjectionCard';
 import { ApprovalProbabilityCard } from './ApprovalProbabilityCard';
 import { StratifiedApprovalCard } from './StratifiedApprovalCard';
-import type { CalibrationModalTab } from './HomeExecutiveOverview';
 import {
   buildHomeIntelligenceSummary,
   readPersistedEstimatorConfig,
 } from '../../lib/homeIntelligence';
+
+export type CalibrationModalTab = 'estimador' | 'bussola' | 'psicometrico';
 import { DiagnosticGateCard } from './DiagnosticGateCard';
 import type {
   DiagnosticBoardOption,
